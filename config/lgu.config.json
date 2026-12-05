@@ -62,6 +62,7 @@
     "openLGU": false,
     "transparency": true,
     "tourism": false,
-    "statistics": false
+    "statistics": false,
+    "admin": false
   }
 }
