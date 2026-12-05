@@ -248,7 +248,7 @@ const JoinUs: FC = () => {
       </section>
 
       {/* Call to Action Section */}
-      <section className='from-kapwa-brand-600 bg-linear-to-r to-kapwa-brand-600 py-16 md:py-20'>
+      <section className='from-kapwa-brand-600 bg-linear-to-r to-kapwa-brand-800 py-16 md:py-20'>
         <div className='container mx-auto px-4 text-center'>
           <div className='mx-auto max-w-3xl'>
             <h2 className='text-kapwa-text-inverse mb-6 kapwa-heading-lg font-bold'>
