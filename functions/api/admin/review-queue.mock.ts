@@ -4,7 +4,7 @@
  * To use: Add these mock handlers to your Vite dev server
  * or create a mock server
  */
-import { lgu } from '../utils/lgu-config';
+import { lgu } from '../../utils/lgu-config';
 import type { ReviewItem } from '../../src/pages/admin/ReviewQueue';
 
 // Mock review queue data
