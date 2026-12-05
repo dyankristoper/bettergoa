@@ -17,6 +17,7 @@ interface LGUNewsResponse {
   posts: LGUNewsPost[];
   source: string;
   cached: boolean;
+  configured?: boolean;
 }
 
 const NewsSection: FC = () => {
@@ -24,13 +25,15 @@ const NewsSection: FC = () => {
   const [posts, setPosts] = useState<LGUNewsPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [configured, setConfigured] = useState(true);
 
   useEffect(() => {
     const fetchNews = async () => {
       try {
         const response = await fetch('/api/lgu-news');
         const data: LGUNewsResponse = await response.json();
-        setPosts(data.posts);
+        setPosts(data.posts ?? []);
+        setConfigured(data.configured !== false);
       } catch {
         setError('Failed to load news');
       } finally {
@@ -40,6 +43,10 @@ const NewsSection: FC = () => {
 
     fetchNews();
   }, []);
+
+  if (!configured || (!loading && (error || posts.length === 0))) {
+    return null;
+  }
 
   return (
     <section className='bg-kapwa-bg-surface py-12'>
