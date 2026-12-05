@@ -104,8 +104,10 @@ export const footerNavigation = {
         { label: 'Elected Officials', href: '/government/elected-officials' },
         { label: 'Departments', href: '/government/departments' },
         { label: 'Barangay Directory', href: '/government/barangays' },
-        { label: 'OpenLGU Portal', href: '/openlgu' },
-        { label: 'Transparency', href: '/transparency/financial' },
+        ...(config.features.openLGU
+          ? [{ label: 'OpenLGU Portal', href: '/openlgu' }]
+          : []),
+        { label: 'Transparency', href: '/transparency/procurement' },
       ],
     },
     {

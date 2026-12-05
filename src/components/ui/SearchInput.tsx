@@ -12,6 +12,7 @@ interface SearchInputProps extends Omit<
   value: string;
   onChangeValue: (value: string) => void;
   className?: string;
+  inputClassName?: string;
   placeholder?: string;
   icon?: ReactNode;
   size?: 'sm' | 'md' | 'lg';
@@ -22,6 +23,7 @@ const SearchInput = ({
   value,
   onChangeValue,
   className,
+  inputClassName,
   placeholder = 'Search...',
   icon = <SearchIcon className='text-kapwa-text-disabled h-4 w-4' />,
   size = 'md',
@@ -65,7 +67,8 @@ const SearchInput = ({
           'focus:border-kapwa-border-brand focus:ring-kapwa-border-brand/5 focus:bg-kapwa-bg-surface outline-none focus-visible:ring-4',
           sizes[size],
           'pl-11',
-          clearable && value ? 'pr-10' : 'pr-4'
+          clearable && value ? 'pr-10' : 'pr-4',
+          inputClassName
         )}
         placeholder={placeholder}
         {...props}

@@ -4,6 +4,7 @@
  * To use: Add these mock handlers to your Vite dev server
  * or create a mock server
  */
+import { lgu } from '../../utils/lgu-config';
 import type { ReviewItem } from '../../src/pages/admin/ReviewQueue';
 
 // Mock review queue data
@@ -15,7 +16,7 @@ export const mockReviewQueue: ReviewItem[] = [
     issue_type: 'low_ocr_confidence',
     description: 'OCR confidence below 50% - manual review required',
     source_type: 'pdf',
-    source_url: 'https://losbanos.gov.ph/resolutions/2024-001.pdf',
+    source_url: `${lgu.officialWebsite}/resolutions/2024-001.pdf`,
     status: 'pending',
     assigned_to: null,
     resolution: null,
@@ -36,7 +37,7 @@ export const mockReviewQueue: ReviewItem[] = [
     issue_type: 'missing_author',
     description: 'Could not match author from extracted text',
     source_type: 'pdf',
-    source_url: 'https://losbanos.gov.ph/ordinances/2025-2460.pdf',
+    source_url: `${lgu.officialWebsite}/ordinances/2025-2460.pdf`,
     status: 'in_progress',
     assigned_to: 'mock-user',
     resolution: null,
@@ -57,7 +58,7 @@ export const mockReviewQueue: ReviewItem[] = [
     issue_type: 'attendance_mismatch',
     description: 'Absent count does not match between sources',
     source_type: 'pdf',
-    source_url: 'https://losbanos.gov.ph/sessions/2025-01-15.pdf',
+    source_url: `${lgu.officialWebsite}/sessions/2025-01-15.pdf`,
     status: 'pending',
     assigned_to: null,
     resolution: null,
@@ -71,7 +72,7 @@ export const mockErrors = [
   {
     filename: 'Ordinance No. 2025-2460.pdf',
     doc_type: 'ordinance',
-    pdf_url: 'https://losbanos.gov.ph/ordinances/2025-2460.pdf',
+    pdf_url: `${lgu.officialWebsite}/ordinances/2025-2460.pdf`,
     error_type: 'extraction_failure',
     error_message: 'OCR confidence below threshold (45%)',
     timestamp: '2024-01-31T15:45:00Z',
@@ -82,7 +83,7 @@ export const mockErrors = [
   {
     filename: 'Resolution No. 2019-01.pdf',
     doc_type: 'resolution',
-    pdf_url: 'https://losbanos.gov.ph/resolutions/2019-01.pdf',
+    pdf_url: `${lgu.officialWebsite}/resolutions/2019-01.pdf`,
     error_type: 'low_quality',
     error_message: 'Low OCR confidence (48%) - may contain errors',
     timestamp: '2024-01-31T15:40:00Z',

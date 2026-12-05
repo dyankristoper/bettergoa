@@ -5,6 +5,70 @@
 @source '../node_modules/@bettergov/kapwa/dist';
 @import '@bettergov/kapwa/styles';
 
+/*
+ * --- BETTERGOA THEME: MAROON AND GOLD ---
+ * Overrides Kapwa's blue brand ramp with the Goa logo palette. Every Kapwa
+ * semantic token (text-brand, bg-brand-*, border-brand, ...) resolves to
+ * these ramps, so components pick the theme up without class changes.
+ * Must stay in @theme, after the Kapwa import, so the last definition wins.
+ *
+ * Ramps are interpolated in OKLCH with near-constant hue. Light brand steps
+ * are kept low-chroma so tints read as warm parchment, not pink or salmon.
+ *
+ * Contrast (WCAG 2.x):
+ *   brand-600 on white 9.32:1, on brand-50 8.58:1
+ *   white on brand-600 / 700 / 800: 9.32 / 11.42 / 13.53:1
+ *   brand-950 on white 17.77:1
+ *   orange-700 (text-accent-orange) on white 6.34:1, on orange-50 6.08:1
+ *   white on orange-600 (accent/warning fill) 4.87:1
+ */
+@theme {
+  /* Brand: maroon. 600 is the logo maroon #87201B. */
+  --color-kapwa-brand-50: #fcf4f0;
+  --color-kapwa-brand-100: #f8e6df;
+  --color-kapwa-brand-200: #efcfc7;
+  --color-kapwa-brand-300: #e2aea3;
+  --color-kapwa-brand-400: #cc7f73;
+  --color-kapwa-brand-500: #ac473b;
+  --color-kapwa-brand-600: #87201b;
+  --color-kapwa-brand-700: #701915;
+  --color-kapwa-brand-800: #5b1410;
+  --color-kapwa-brand-900: #48110c;
+  --color-kapwa-brand-950: #2f0d08;
+
+  /*
+   * Orange slot re-mapped to gold. 400 is the logo gold #F5BC31 (fills with
+   * dark text). 600 and up shift to bronze so white text and text-on-light
+   * pass AA. Kapwa's warning tokens also use this ramp, as before.
+   */
+  --color-kapwa-orange-50: #fffaeb;
+  --color-kapwa-orange-100: #fff2d0;
+  --color-kapwa-orange-200: #ffe4a2;
+  --color-kapwa-orange-300: #fcd06a;
+  --color-kapwa-orange-400: #f5bc31;
+  --color-kapwa-orange-500: #e4a121;
+  --color-kapwa-orange-600: #a16311;
+  --color-kapwa-orange-700: #8b5210;
+  --color-kapwa-orange-800: #744210;
+  --color-kapwa-orange-900: #5b3311;
+  --color-kapwa-orange-950: #371e0b;
+
+  /* Legacy primary ramp follows the brand maroon. */
+  --color-primary-50: #fcf4f0;
+  --color-primary-100: #f8e6df;
+  --color-primary-200: #efcfc7;
+  --color-primary-300: #e2aea3;
+  --color-primary-400: #cc7f73;
+  --color-primary-500: #ac473b;
+  --color-primary-600: #87201b;
+  --color-primary-700: #701915;
+  --color-primary-800: #5b1410;
+  --color-primary-900: #48110c;
+
+  --color-kapwa-bg-danger-hover: var(--color-kapwa-red-600);
+  --color-kapwa-bg-danger-active: var(--color-kapwa-red-800);
+}
+
 :root {
   --font-kapwa-sans:
     'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
@@ -80,16 +144,6 @@
       transform: translateY(0);
       opacity: 1;
     }
-  }
-}
-
-@layer components {
-  .sidebar-active {
-    background-color: var(--color-bg-kapwa-bg-brand-weak);
-    color: var(--color-text-kapwa-text-brand);
-    border-color: var(--color-border-kapwa-border-brand);
-    border-left-width: 2px;
-    font-weight: 600;
   }
 }
 

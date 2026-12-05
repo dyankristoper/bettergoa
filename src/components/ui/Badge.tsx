@@ -32,8 +32,7 @@ export function Badge({
 }: BadgeProps) {
   // High-contrast color mapping using Kapwa semantic tokens (WCAG 2.1 Level AA Compliant)
   const variants = {
-    primary:
-      'bg-kapwa-bg-brand-weak text-kapwa-text-brand border-kapwa-border-brand',
+    primary: 'bg-kapwa-bg-brand-weak text-kapwa-text-brand border-transparent',
     secondary:
       'bg-kapwa-bg-accent-orange-weak text-kapwa-text-accent-orange border-kapwa-border-warning',
     yellow: 'bg-kapwa-yellow-50 text-kapwa-yellow-700 border-kapwa-yellow-600',

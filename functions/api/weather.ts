@@ -9,19 +9,19 @@ import type {
   WeatherData,
   WeatherResponseData,
 } from '../types';
+import { portalOrigin } from '../utils/lgu-config';
 
 /**
  * CORS Configuration
  * Restricts API access to trusted origins only (security fix for T-059)
- * Production: betterlb.pages.dev and custom domain
+ * Production: the portal base URL from config
  * Development: localhost for local development
  */
 const ALLOWED_ORIGINS = [
-  'https://betterlb.pages.dev',
-  'https://betterlb.gov.ph', // Custom domain if configured
+  portalOrigin,
   'http://localhost:5173', // Vite dev server
   'http://localhost:8788', // Wrangler dev server
-];
+].filter((origin): origin is string => origin !== null);
 
 /**
  * Get appropriate CORS headers based on request origin
@@ -49,9 +49,9 @@ function getCorsHeaders(origin: string | null): Record<string, string> {
 
 // CONFIGURATION - Easy to change for other municipalities
 const DEFAULT_CITY: CityCoordinates = {
-  name: 'Los Baños',
-  lat: 14.1763,
-  lon: 121.2219,
+  name: 'Goa',
+  lat: 13.6983,
+  lon: 123.4889,
 };
 
 // Optional: Add more cities if needed

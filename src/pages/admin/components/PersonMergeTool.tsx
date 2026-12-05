@@ -378,7 +378,7 @@ export default function PersonMergeTool() {
                 <label
                   className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${
                     deletionMode === 'skip'
-                      ? 'border-blue-300 bg-kapwa-bg-brand-weak'
+                      ? 'border-kapwa-border-brand bg-kapwa-bg-brand-weak'
                       : 'hover:border-kapwa-border-weak border-kapwa-border-weak'
                   }`}
                 >

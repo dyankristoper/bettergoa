@@ -1,22 +1,23 @@
 {
-	"name": "betterlb",
+	"name": "bettergoa",
 	"pages_build_output_dir": "dist",
 	"compatibility_date": "2026-01-13",
+	// Placeholder IDs: replace with Goa's own Cloudflare resource IDs before any remote command.
 	"kv_namespaces": [
 		{
 			"binding": "WEATHER_KV",
-			"id": "a6daec9904a04769918521d0b3d836e3"
+			"id": "00000000000000000000000000000000"
 		}
 	],
 	"d1_databases": [
 		{
 			"binding": "BETTERLB_DB",
-			"database_name": "betterlb-openlgu",
-			"database_id": "2adbe9e2-d061-473b-8de2-8aacdae4fb0d",
+			"database_name": "bettergoa-openlgu",
+			"database_id": "00000000-0000-0000-0000-000000000000",
 			"migrations_dir": "db/migrations"
 		}
 	],
 	"vars": {
-		"GITHUB_REPO": "BetterLosBanos/betterlb",
+		"GITHUB_REPO": "dyankristoper/bettergoa",
 	}
 }

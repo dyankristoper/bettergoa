@@ -133,12 +133,16 @@ const Hero: FC = () => {
           to: '/government/elected-officials',
           icon: <GavelIcon className='w-6 h-6' />,
         },
-    {
-      title: t('hero.statistics'),
-      description: t('hero.statisticsDesc'),
-      to: '/statistics',
-      icon: <BarChart3Icon className='w-6 h-6' />,
-    },
+    ...(config.features.statistics
+      ? [
+          {
+            title: t('hero.statistics'),
+            description: t('hero.statisticsDesc'),
+            to: '/statistics',
+            icon: <BarChart3Icon className='w-6 h-6' />,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -173,7 +177,7 @@ const Hero: FC = () => {
                     : undefined
                 }
                 placeholder={t('hero.searchPlaceholder')}
-                className='bg-kapwa-bg-surface/80'
+                inputClassName='bg-kapwa-bg-surface placeholder:text-kapwa-text-support focus:border-kapwa-orange-400 focus:bg-kapwa-bg-surface focus-visible:ring-kapwa-orange-400/60'
               />
             </div>
 

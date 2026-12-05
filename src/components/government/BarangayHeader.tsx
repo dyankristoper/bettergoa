@@ -5,13 +5,13 @@ import { Badge } from '@/components/ui/Badge';
 import { toTitleCase } from '@/lib/stringUtils';
 import { lguLabels } from '@/lib/lguLabels';
 
+import type { Barangay } from '@/types/directoryTypes';
+
 interface BarangayHeaderProps {
-  barangay: {
-    barangay_name: string;
-    address?: string;
-    trunkline?: string[];
-    website?: string;
-  };
+  barangay: Pick<
+    Barangay,
+    'barangay_name' | 'address' | 'trunkline' | 'website'
+  >;
 }
 
 export function BarangayHeader({ barangay }: BarangayHeaderProps) {

@@ -11,7 +11,11 @@ import SearchInput from '@/components/ui/SearchInput';
 import { toTitleCase } from '@/lib/stringUtils';
 import { lguLabels } from '@/lib/lguLabels';
 
-import barangaysData from '@/data/directory/barangays.json';
+import type { Barangay } from '@/types/directoryTypes';
+
+import barangaysJson from '@/data/directory/barangays.json';
+
+const barangaysData = barangaysJson as Barangay[];
 
 export default function BarangaysIndex() {
   const [search, setSearch] = useState('');
@@ -29,7 +33,7 @@ export default function BarangaysIndex() {
         <SearchInput
           value={search}
           onChangeValue={setSearchTerm => setSearch(setSearchTerm)}
-          placeholder='Search by name (e.g. Mayondon)...'
+          placeholder='Search by name (e.g. Abucayan)...'
           className='md:w-72'
         />
       </PageHero>

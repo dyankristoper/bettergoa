@@ -511,7 +511,7 @@ export default function PersonDetail() {
                                 {committeesByRole.viceChairperson.map(c => (
                                   <div
                                     key={`vice-${c.id}`}
-                                    className='group flex items-center gap-3 rounded-lg border border-kapwa-border-info/50 bg-linear-to-r from-kapwa-info-weak to-kapwa-info-weak/50 px-3 py-2.5 transition-all hover:border-blue-300 hover:shadow-sm'
+                                    className='group flex items-center gap-3 rounded-lg border border-kapwa-border-info/50 bg-linear-to-r from-kapwa-info-weak to-kapwa-info-weak/50 px-3 py-2.5 transition-all hover:border-kapwa-border-brand hover:shadow-sm'
                                   >
                                     <div className='bg-kapwa-bg-info-weak text-kapwa-text-info flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-sm'>
                                       <Shield className='h-4 w-4' />

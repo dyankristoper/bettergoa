@@ -68,7 +68,7 @@ const CriticalHotlinesWidget: FC<CriticalHotlinesWidgetProps> = ({
         <div className='pt-3 mt-4 text-center border-t border-kapwa-border-weak'>
           <Link
             to='/philippines/hotlines'
-            className='inline-flex items-center text-sm font-medium text-kapwa-text-info hover:text-blue-800'
+            className='inline-flex items-center text-sm font-medium text-kapwa-text-brand hover:text-kapwa-text-brand-bold'
           >
             See all emergency hotlines
             <ChevronRightIcon className='ml-1 w-4 h-4' />

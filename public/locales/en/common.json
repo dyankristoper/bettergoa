@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "Welcome to BetterLB",
-    "subtitle": "The volunteer run portal of the Municipality of Los Baños. Find information, access government services, stay updated with the latest news about Los Baños.",
+    "title": "Welcome to BetterGoa",
+    "subtitle": "A volunteer-run, non-partisan community portal for the Municipality of Goa, Camarines Sur. Find information, access government services and stay updated with news about Goa. Not an official LGU website; the official site is goa.gov.ph.",
     "quickAccess": "Quick Access",
     "nationalId": "National ID",
     "birthCertificate": "Birth Certificate",
@@ -37,7 +37,7 @@
     "title": "Latest News & Updates"
   },
   "footer": {
-    "copyright": "2025 BetterLB.org - All content is public domain unless otherwise specified."
+    "copyright": "2025 BetterGoa - A community project under BetterGov.ph. All content is public domain unless otherwise specified."
   },
   "navbar": {
     "home": "Home",
@@ -88,8 +88,8 @@
     "registerNow": "Register Now"
   },
   "government": {
-    "title": "Local Government of the Municipality of Los Baños",
-    "description": "Learn about the key offices, councils, and local units that make up the Municipal Government of Los Baños.",
+    "title": "Local Government of the Municipality of Goa",
+    "description": "Learn about the key offices, councils, and local units that make up the Municipal Government of Goa.",
     "executiveTitle": "Executive Branch",
     "executiveDescription": "Led by the Mayor, responsible for implementing municipal policies, programs, and ordinances.",
     "legislativeTitle": "Legislative Branch",
