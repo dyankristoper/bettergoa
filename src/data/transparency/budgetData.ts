@@ -16,8 +16,12 @@ import {
 
 import raw from './sre.json';
 
+const isReportedQuarter = (q: RawFinancialQuarter) => q.period.trim() !== '';
+
 // 1. Cast raw JSON to the Raw interface
-const rawData = raw as unknown as RawFinancialQuarter[];
+const rawData = (raw as unknown as RawFinancialQuarter[]).filter(
+  isReportedQuarter
+);
 
 const budgetData: FinancialQuarter[] = rawData.map(q => {
   // ... (rest of the file remains exactly the same) ...

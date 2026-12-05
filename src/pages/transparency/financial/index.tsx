@@ -17,6 +17,7 @@ import {
 } from '@/components/navigation/Breadcrumb';
 // UI Components
 import { Badge } from '@/components/ui/Badge';
+import { EmptyState } from '@/components/ui/EmptyState';
 
 import FinancialPieChart, {
   ChartDataPoint,
@@ -27,8 +28,52 @@ import SummaryCards from '@/pages/transparency/components/SummaryCards';
 import { useFinancialData } from '@/hooks/useFinancialData';
 
 import { formatLabel } from '@/lib/budgetUtils';
+import { config } from '@/lib/lguConfig';
+
+import budgetData from '@/data/transparency/budgetData';
+
+function FinancialBreadcrumb() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbHome href='/' />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href='/transparency'>Transparency</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Financial Report</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+function FinancialEmptyState() {
+  return (
+    <div className='animate-in fade-in mx-auto max-w-7xl space-y-6 pb-20 duration-500'>
+      <FinancialBreadcrumb />
+      <EmptyState
+        icon={BarChart2Icon}
+        title='Financial Performance'
+        message={`${config.lgu.name} budget data (SRE) is not available yet.`}
+      />
+    </div>
+  );
+}
 
 export default function FinancialPage() {
+  return budgetData.length > 0 ? (
+    <FinancialDashboard />
+  ) : (
+    <FinancialEmptyState />
+  );
+}
+
+function FinancialDashboard() {
   const {
     years,
     selectedYear,
@@ -204,21 +249,7 @@ export default function FinancialPage() {
   return (
     <div className='animate-in fade-in mx-auto max-w-7xl space-y-6 pb-20 duration-500'>
       {/* 1. Standardized Breadcrumbs */}
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbHome href='/' />
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href='/transparency'>Transparency</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Financial Report</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <FinancialBreadcrumb />
 
       {/* 2. Unified Header with Controls */}
       <div className='border-kapwa-border-weak bg-kapwa-bg-surface flex flex-col gap-8 rounded-3xl border p-8 shadow-sm xl:flex-row xl:items-center xl:justify-between'>
