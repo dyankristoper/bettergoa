@@ -3,14 +3,14 @@
  * This endpoint is a simplified version that only reads from KV
  */
 import { Env } from './types';
+import { portal } from './utils/lgu-config';
 
 /**
  * CORS Configuration
  * Restricts API access to trusted origins only (security fix for T-059)
  */
 const ALLOWED_ORIGINS = [
-  'https://betterlb.pages.dev',
-  'https://betterlb.gov.ph', // Custom domain if configured
+  portal.baseUrl,
   'http://localhost:5173', // Vite dev server
   'http://localhost:8788', // Wrangler dev server
 ];

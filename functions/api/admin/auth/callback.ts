@@ -8,6 +8,7 @@ import {
   AuditActions,
   AuditTargetTypes,
 } from '../../../utils/audit-log';
+import { portal } from '../../../utils/lgu-config';
 
 const AUTHORIZED_USERS: string[] = [];
 
@@ -98,7 +99,7 @@ export async function onRequestGet(context: { request: Request; env: Env }) {
     const userResponse = await fetch('https://api.github.com/user', {
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        'User-Agent': 'BetterLB-Admin',
+        'User-Agent': `${portal.name}-Admin`,
       },
     });
 

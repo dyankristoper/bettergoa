@@ -9,16 +9,16 @@ import type {
   WeatherData,
   WeatherResponseData,
 } from '../types';
+import { portal } from '../utils/lgu-config';
 
 /**
  * CORS Configuration
  * Restricts API access to trusted origins only (security fix for T-059)
- * Production: betterlb.pages.dev and custom domain
+ * Production: the portal base URL from config
  * Development: localhost for local development
  */
 const ALLOWED_ORIGINS = [
-  'https://betterlb.pages.dev',
-  'https://betterlb.gov.ph', // Custom domain if configured
+  portal.baseUrl,
   'http://localhost:5173', // Vite dev server
   'http://localhost:8788', // Wrangler dev server
 ];

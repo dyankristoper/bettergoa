@@ -9,6 +9,7 @@ export interface Env {
   DB: D1Database; // Legacy name for backward compatibility
 
   // Environment variables
+  LGU_NEWS_SOURCE_URL?: string;
   WEATHER_API_KEY?: string;
   OPENWEATHERMAP_API_KEY?: string;
   FOREX_API_KEY?: string;
