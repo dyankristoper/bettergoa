@@ -9,8 +9,14 @@ GITHUB_CLIENT_ID=your_dev_oauth_client_id
 GITHUB_CLIENT_SECRET=your_dev_oauth_client_secret
 
 # Who may sign in (JSON array of GitHub logins). Empty = nobody (fail-closed).
-AUTHORIZED_USERS=["miconficker"]
+AUTHORIZED_USERS=["your_github_login"]
 
 # Role assignment (JSON arrays). Absent from both -> viewer (read-only).
-ADMIN_USERS=["miconficker"]
+ADMIN_USERS=["your_github_login"]
 # EDITOR_USERS=["some-volunteer"]
+
+# LGU news page scraped by /api/lgu-news. Unset = news section hidden.
+# LGU_NEWS_SOURCE_URL=https://example.gov.ph/news
+
+# OpenWeatherMap API key used by /api/weather.
+# OPENWEATHERMAP_API_KEY=your_openweathermap_api_key
