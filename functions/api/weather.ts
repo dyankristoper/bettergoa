@@ -9,7 +9,7 @@ import type {
   WeatherData,
   WeatherResponseData,
 } from '../types';
-import { portal } from '../utils/lgu-config';
+import { portalOrigin } from '../utils/lgu-config';
 
 /**
  * CORS Configuration
@@ -18,10 +18,10 @@ import { portal } from '../utils/lgu-config';
  * Development: localhost for local development
  */
 const ALLOWED_ORIGINS = [
-  portal.baseUrl,
+  portalOrigin,
   'http://localhost:5173', // Vite dev server
   'http://localhost:8788', // Wrangler dev server
-];
+].filter((origin): origin is string => origin !== null);
 
 /**
  * Get appropriate CORS headers based on request origin

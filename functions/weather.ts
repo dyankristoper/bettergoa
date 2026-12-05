@@ -3,17 +3,17 @@
  * This endpoint is a simplified version that only reads from KV
  */
 import { Env } from './types';
-import { portal } from './utils/lgu-config';
+import { portalOrigin } from './utils/lgu-config';
 
 /**
  * CORS Configuration
  * Restricts API access to trusted origins only (security fix for T-059)
  */
 const ALLOWED_ORIGINS = [
-  portal.baseUrl,
+  portalOrigin,
   'http://localhost:5173', // Vite dev server
   'http://localhost:8788', // Wrangler dev server
-];
+].filter((origin): origin is string => origin !== null);
 
 /**
  * Get appropriate CORS headers based on request origin
