@@ -6,6 +6,7 @@ import type { WeatherResponseData } from './_types.js';
 import { GET, OPTIONS } from './weather.js';
 
 const portalOrigin = new URL(lguConfig.portal.baseUrl).origin;
+const API_KEY = 'owm-test-secret-4f2a';
 
 const currentWeather = {
   name: 'Goa',
@@ -46,7 +47,7 @@ async function readWeather(response: Response): Promise<WeatherResponseData> {
 }
 
 function mockUpstream(current: Response, nextForecast?: Response) {
-  const fetchMock = vi.fn(async (input: string | URL | Request) => {
+  const fetchMock = vi.fn<typeof fetch>(async input => {
     const url = String(input);
     if (url.includes('/forecast')) return nextForecast ?? jsonOk(forecast);
     return current;
@@ -64,7 +65,7 @@ function weatherRequest(query = '?city=Goa', origin?: string): Request {
 
 describe('GET /api/weather', () => {
   beforeEach(() => {
-    vi.stubEnv('OPENWEATHERMAP_API_KEY', 'test-key');
+    vi.stubEnv('OPENWEATHERMAP_API_KEY', API_KEY);
     vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.spyOn(console, 'warn').mockImplementation(() => {});
   });
@@ -104,7 +105,7 @@ describe('GET /api/weather', () => {
       humidity: 72,
       wind_speed: 2.8,
     });
-    expect(String(fetchMock.mock.calls[0][0])).toContain('appid=test-key');
+    expect(String(fetchMock.mock.calls[0][0])).toContain(`appid=${API_KEY}`);
   });
 
   it('returns the default city when no city is given', async () => {
@@ -121,16 +122,67 @@ describe('GET /api/weather', () => {
     const response = await GET(weatherRequest('?city=Atlantis'));
 
     expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
     expect(await response.json()).toEqual({});
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('keeps current weather when only the forecast fails', async () => {
+  it('keeps current conditions when the forecast returns an error', async () => {
     mockUpstream(jsonOk(currentWeather), new Response('', { status: 500 }));
+
+    const response = await GET(weatherRequest());
+    const body = await readWeather(response);
+
+    expect(response.status).toBe(200);
+    expect(body.goa.main).toEqual(currentWeather.main);
+    expect(body.goa.weather).toEqual(currentWeather.weather);
+    expect(body.goa.hourly).toEqual([]);
+  });
+
+  it('keeps current conditions when the forecast request throws', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: string | URL | Request) => {
+        if (String(input).includes('/forecast')) {
+          throw new DOMException('timed out', 'TimeoutError');
+        }
+        return jsonOk(currentWeather);
+      })
+    );
+
+    const response = await GET(weatherRequest());
+    const body = await readWeather(response);
+
+    expect(response.status).toBe(200);
+    expect(body.goa.main).toEqual(currentWeather.main);
+    expect(body.goa.hourly).toEqual([]);
+  });
+
+  it('tolerates forecast entries without weather conditions', async () => {
+    const entryWithoutWeather = {
+      dt: forecastEntry.dt,
+      main: forecastEntry.main,
+      wind: forecastEntry.wind,
+    };
+    mockUpstream(
+      jsonOk(currentWeather),
+      jsonOk({ list: [entryWithoutWeather] })
+    );
 
     const body = await readWeather(await GET(weatherRequest()));
 
-    expect(body.goa.hourly).toEqual([]);
+    expect(body.goa.hourly[0]).toMatchObject({ icon: '', description: '' });
+  });
+
+  it('requests current weather and forecast with a timeout signal', async () => {
+    const fetchMock = mockUpstream(jsonOk(currentWeather));
+
+    await GET(weatherRequest());
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const [, init] of fetchMock.mock.calls) {
+      expect(init?.signal).toBeInstanceOf(AbortSignal);
+    }
   });
 
   it('returns 503 without calling upstream when the API key is missing', async () => {
@@ -155,7 +207,7 @@ describe('GET /api/weather', () => {
     expect(await response.json()).toEqual({ error: 'weather unavailable' });
   });
 
-  it('returns 500 with no-store when the upstream request throws', async () => {
+  it('returns 502 with no-store when the upstream request throws', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => {
@@ -165,13 +217,56 @@ describe('GET /api/weather', () => {
 
     const response = await GET(weatherRequest());
 
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(502);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
-    expect(await response.json()).toEqual({ error: 'Internal server error' });
+    expect(await response.json()).toEqual({ error: 'weather unavailable' });
+  });
+
+  it.each([
+    ['success', () => mockUpstream(jsonOk(currentWeather)), '?city=Goa'],
+    [
+      'upstream error',
+      () => mockUpstream(new Response('', { status: 401 })),
+      '?city=Goa',
+    ],
+    ['unknown city', () => mockUpstream(jsonOk(currentWeather)), '?city=X'],
+  ])('never exposes the API key in the body (%s)', async (_, mock, query) => {
+    mock();
+
+    const text = await (await GET(weatherRequest(query))).text();
+
+    expect(text).not.toContain(API_KEY);
   });
 });
 
 describe('CORS', () => {
+  beforeEach(() => {
+    vi.stubEnv('OPENWEATHERMAP_API_KEY', API_KEY);
+    mockUpstream(jsonOk(currentWeather));
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('allows the portal origin on GET', async () => {
+    const response = await GET(weatherRequest('?city=Goa', portalOrigin));
+
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe(
+      portalOrigin
+    );
+    expect(response.headers.get('Vary')).toBe('Origin');
+  });
+
+  it('omits the allow-origin header on GET from other origins', async () => {
+    const response = await GET(
+      weatherRequest('?city=Goa', 'https://evil.example')
+    );
+
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBeNull();
+  });
+
   it('allows the portal origin on preflight', () => {
     const response = OPTIONS(weatherRequest('', portalOrigin));
 

@@ -39,7 +39,7 @@ export interface OpenWeatherMapForecastResponse {
   list?: Array<{
     dt: number;
     main: { temp: number; feels_like: number; humidity: number };
-    weather: Array<{ icon: string; description: string }>;
+    weather?: Array<{ icon: string; description: string }>;
     wind: { speed: number };
   }>;
 }

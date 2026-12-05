@@ -10,6 +10,7 @@ import type {
 
 const OPENWEATHERMAP_BASE_URL = 'https://api.openweathermap.org/data/2.5';
 const FORECAST_ENTRIES = 8;
+const UPSTREAM_TIMEOUT_MS = 5000;
 const SUCCESS_CACHE_CONTROL =
   'public, s-maxage=1800, stale-while-revalidate=600';
 
@@ -96,24 +97,40 @@ function buildUrl(
   return `${OPENWEATHERMAP_BASE_URL}/${endpoint}?${params}`;
 }
 
-async function fetchHourlyForecast(
+async function fetchUpstream<T>(
+  endpoint: 'weather' | 'forecast',
   city: CityCoordinates,
   apiKey: string
-): Promise<HourlyForecast[]> {
-  const response = await fetch(buildUrl('forecast', city, apiKey));
-  if (!response.ok) {
-    console.warn(
-      `Failed to fetch forecast for ${city.name}: ${response.status}`
+): Promise<T | null> {
+  try {
+    const response = await fetch(buildUrl(endpoint, city, apiKey), {
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      console.error(
+        `OpenWeatherMap ${endpoint} failed for ${city.name}: ${response.status}`
+      );
+      return null;
+    }
+    return (await response.json()) as T;
+  } catch (error) {
+    console.error(
+      `OpenWeatherMap ${endpoint} request failed for ${city.name}:`,
+      error instanceof Error ? error.name : 'unknown error'
     );
-    return [];
+    return null;
   }
-  const forecast = (await response.json()) as OpenWeatherMapForecastResponse;
-  return (forecast.list ?? []).slice(0, FORECAST_ENTRIES).map(entry => ({
+}
+
+function toHourlyForecast(
+  forecast: OpenWeatherMapForecastResponse | null
+): HourlyForecast[] {
+  return (forecast?.list ?? []).slice(0, FORECAST_ENTRIES).map(entry => ({
     dt: entry.dt,
     temp: entry.main.temp,
     feels_like: entry.main.feels_like,
-    icon: entry.weather[0].icon,
-    description: entry.weather[0].description,
+    icon: entry.weather?.[0]?.icon ?? '',
+    description: entry.weather?.[0]?.description ?? '',
     humidity: entry.main.humidity,
     wind_speed: entry.wind.speed,
   }));
@@ -153,16 +170,12 @@ async function fetchCityWeather(
   city: CityCoordinates,
   apiKey: string
 ): Promise<WeatherData | null> {
-  const response = await fetch(buildUrl('weather', city, apiKey));
-  if (!response.ok) {
-    console.error(
-      `Failed to fetch current weather for ${city.name}: ${response.status}`
-    );
-    return null;
-  }
-  const current = (await response.json()) as OpenWeatherMapResponse;
-  const hourly = await fetchHourlyForecast(city, apiKey);
-  return toWeatherData(city, current, hourly);
+  const [current, forecast] = await Promise.all([
+    fetchUpstream<OpenWeatherMapResponse>('weather', city, apiKey),
+    fetchUpstream<OpenWeatherMapForecastResponse>('forecast', city, apiKey),
+  ]);
+  if (!current) return null;
+  return toWeatherData(city, current, toHourlyForecast(forecast));
 }
 
 async function handleWeatherRequest(
@@ -173,7 +186,7 @@ async function handleWeatherRequest(
   if (!apiKey) return errorResponse('weather not configured', 503, origin);
 
   const city = findCity(new URL(request.url).searchParams.get('city'));
-  if (!city) return jsonResponse({}, 200, SUCCESS_CACHE_CONTROL, origin);
+  if (!city) return jsonResponse({}, 200, 'no-store', origin);
 
   const data = await fetchCityWeather(city, apiKey);
   if (!data) return errorResponse('weather unavailable', 502, origin);
