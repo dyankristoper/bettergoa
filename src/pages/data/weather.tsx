@@ -2,7 +2,10 @@ import { FC, useEffect, useState } from 'react';
 
 import * as LucideIcons from 'lucide-react';
 
-import { fetchWeatherData } from '../../lib/weather';
+import {
+  WEATHER_UNAVAILABLE_MESSAGE,
+  fetchWeatherData,
+} from '../../lib/weather';
 import { WeatherData } from '../../types';
 
 const WeatherPage: FC = () => {
@@ -33,11 +36,7 @@ const WeatherPage: FC = () => {
         }
       } catch (error) {
         console.error('Error fetching weather data:', error);
-        setError(
-          error instanceof Error
-            ? error.message
-            : 'Failed to fetch weather data'
-        );
+        setError(WEATHER_UNAVAILABLE_MESSAGE);
       } finally {
         setIsLoading(false);
       }

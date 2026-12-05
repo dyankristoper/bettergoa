@@ -4,7 +4,10 @@ import * as LucideIcons from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { fetchForexData } from '../../lib/forex';
-import { fetchWeatherData } from '../../lib/weather';
+import {
+  WEATHER_UNAVAILABLE_MESSAGE,
+  fetchWeatherData,
+} from '../../lib/weather';
 import { ForexRate, WeatherData } from '../../types';
 import { Card, CardContent, CardHeader } from '../ui/Card';
 import CriticalHotlinesWidget from '../widgets/CriticalHotlinesWidget';
@@ -35,11 +38,7 @@ const InfoWidgets: FC = () => {
         setWeatherData(transformedData);
       } catch (error) {
         console.error('Error fetching weather data:', error);
-        setWeatherError(
-          error instanceof Error
-            ? error.message
-            : 'Failed to fetch weather data'
-        );
+        setWeatherError(WEATHER_UNAVAILABLE_MESSAGE);
       } finally {
         setIsLoadingWeather(false);
       }

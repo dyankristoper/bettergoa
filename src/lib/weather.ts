@@ -29,10 +29,30 @@ export const mapWeatherIconToLucide = (iconCode: string): string => {
   return iconMap[iconCode] || 'Cloud';
 };
 
+export const WEATHER_UNAVAILABLE_MESSAGE =
+  'Weather data is temporarily unavailable.';
+
+export class WeatherUnavailableError extends Error {
+  constructor() {
+    super(WEATHER_UNAVAILABLE_MESSAGE);
+    this.name = 'WeatherUnavailableError';
+  }
+}
+
 /**
- * Fetch weather data for configured LGU and transform to frontend type
+ * Fetch weather data for configured LGU and transform to frontend type.
+ * Any failure is rethrown as a WeatherUnavailableError with a friendly message.
  */
 export const fetchWeatherData = async (): Promise<WeatherData[]> => {
+  try {
+    return await loadWeatherData();
+  } catch (error) {
+    console.error('Weather data request failed:', error);
+    throw new WeatherUnavailableError();
+  }
+};
+
+const loadWeatherData = async (): Promise<WeatherData[]> => {
   // Normalize city name for API call (handle special characters)
   const cityName = config.location.weather.defaultCity;
   const cityKey = config.lgu.name

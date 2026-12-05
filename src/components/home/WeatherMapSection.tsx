@@ -26,7 +26,7 @@ import {
 import { Card, CardContent } from '@/components/ui/Card';
 
 import { config } from '@/lib/lguConfig';
-import { fetchWeatherData } from '@/lib/weather';
+import { WEATHER_UNAVAILABLE_MESSAGE, fetchWeatherData } from '@/lib/weather';
 
 const DefaultIcon = L.icon({
   iconUrl: icon,
@@ -68,7 +68,7 @@ export default function WeatherMapSection() {
         setWeather(data[0] ?? null);
       } catch (err: unknown) {
         console.error('Error fetching weather data:', err);
-        setError('Weather data is temporarily unavailable.');
+        setError(WEATHER_UNAVAILABLE_MESSAGE);
       } finally {
         setLoading(false);
       }
