@@ -20,39 +20,39 @@ BetterGov.ph is an open-source platform that centralizes LGU government informat
 Directory of local government officials and departments:
 
 #### Executive Branch
-- Office of the Mayor (https://bettergov.ph/government/executive/office-of-the-mayor)
-- Office of the Vice Mayor (https://bettergov.ph/government/executive/office-of-the-vice-mayor)
-- Executive Officials (https://bettergov.ph/government/executive/executive-officials)
+- Office of the Mayor (https://bettergoa.vercel.app/government/executive/office-of-the-mayor)
+- Office of the Vice Mayor (https://bettergoa.vercel.app/government/executive/office-of-the-vice-mayor)
+- Executive Officials (https://bettergoa.vercel.app/government/executive/executive-officials)
 
 #### Government Departments
-- MUNICIPAL TREASURER'S OFFICE (https://bettergov.ph/government/departments/municipal-treasurers-office)
-- MUNICIPAL ASSESSOR'S OFFICE (https://bettergov.ph/government/departments/municipal-assessors-office)
-- MUNICIPAL ACCOUNTING OFFICE (https://bettergov.ph/government/departments/municipal-accounting-office)
-- MUNICIPAL BUDGET OFFICE (https://bettergov.ph/government/departments/municipal-budget-office)
-- MUNICIPAL PLANNING AND DEVELOPMENT OFFICE (https://bettergov.ph/government/departments/municipal-planning-and-development-office)
-- MUNICIPAL ENGINEERING OFFICE (https://bettergov.ph/government/departments/municipal-engineering-office)
-- MUNICIPAL HEALTH OFFICE (https://bettergov.ph/government/departments/municipal-health-office)
-- LOCAL CIVIL REGISTRY OFFICE (https://bettergov.ph/government/departments/local-civil-registry-office)
-- MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE (https://bettergov.ph/government/departments/municipal-social-welfare-development-office)
-- MUNICIPAL DISASTER RISK REDUCTION AND MANAGEMENT OFFICE (https://bettergov.ph/government/departments/municipal-mdrrmo-office)
-- ... and 1 more departments (https://bettergov.ph/government/departments)
+- MUNICIPAL TREASURER'S OFFICE (https://bettergoa.vercel.app/government/departments/municipal-treasurers-office)
+- MUNICIPAL ASSESSOR'S OFFICE (https://bettergoa.vercel.app/government/departments/municipal-assessors-office)
+- MUNICIPAL ACCOUNTING OFFICE (https://bettergoa.vercel.app/government/departments/municipal-accounting-office)
+- MUNICIPAL BUDGET OFFICE (https://bettergoa.vercel.app/government/departments/municipal-budget-office)
+- MUNICIPAL PLANNING AND DEVELOPMENT OFFICE (https://bettergoa.vercel.app/government/departments/municipal-planning-and-development-office)
+- MUNICIPAL ENGINEERING OFFICE (https://bettergoa.vercel.app/government/departments/municipal-engineering-office)
+- MUNICIPAL HEALTH OFFICE (https://bettergoa.vercel.app/government/departments/municipal-health-office)
+- LOCAL CIVIL REGISTRY OFFICE (https://bettergoa.vercel.app/government/departments/local-civil-registry-office)
+- MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE (https://bettergoa.vercel.app/government/departments/municipal-social-welfare-development-office)
+- MUNICIPAL DISASTER RISK REDUCTION AND MANAGEMENT OFFICE (https://bettergoa.vercel.app/government/departments/municipal-mdrrmo-office)
+- ... and 1 more departments (https://bettergoa.vercel.app/government/departments)
 
 #### Legislative Branch
-- Sangguniang Bayan / City Council (https://bettergov.ph/government/legislative)
+- Sangguniang Bayan / City Council (https://bettergoa.vercel.app/government/legislative)
 
 
 ### Services Directory
 Comprehensive services organized by category:
-- Certificates & Vital Records (https://bettergov.ph/services?category=certificates-vital-records)
-- Business, Trade & Investment (https://bettergov.ph/services?category=business-trade-investment)
-- Social Services & Assistance (https://bettergov.ph/services?category=social-services-assistance)
-- Health & Wellness (https://bettergov.ph/services?category=health-wellness)
-- Taxation & Payments (https://bettergov.ph/services?category=taxation-payments)
-- Agriculture & Economic Development (https://bettergov.ph/services?category=agriculture-economic-development)
-- Infrastructure & Public Works (https://bettergov.ph/services?category=infrastructure-public-works)
-- Education & Scholarship (https://bettergov.ph/services?category=education-scholarship)
-- Public Safety & Security (https://bettergov.ph/services?category=public-safety-security)
-- Environment & Natural Resources (https://bettergov.ph/services?category=environment-natural-resources)
+- Certificates & Vital Records (https://bettergoa.vercel.app/services?category=certificates-vital-records)
+- Business, Trade & Investment (https://bettergoa.vercel.app/services?category=business-trade-investment)
+- Social Services & Assistance (https://bettergoa.vercel.app/services?category=social-services-assistance)
+- Health & Wellness (https://bettergoa.vercel.app/services?category=health-wellness)
+- Taxation & Payments (https://bettergoa.vercel.app/services?category=taxation-payments)
+- Agriculture & Economic Development (https://bettergoa.vercel.app/services?category=agriculture-economic-development)
+- Infrastructure & Public Works (https://bettergoa.vercel.app/services?category=infrastructure-public-works)
+- Education & Scholarship (https://bettergoa.vercel.app/services?category=education-scholarship)
+- Public Safety & Security (https://bettergoa.vercel.app/services?category=public-safety-security)
+- Environment & Natural Resources (https://bettergoa.vercel.app/services?category=environment-natural-resources)
 
 ### Local Information
 - About the Municipality/City
@@ -65,53 +65,53 @@ Comprehensive services organized by category:
 - Flood control project data and visualization
 
 ## Sitemap
-https://bettergov.ph/
-https://bettergov.ph/about
-https://bettergov.ph/government
-https://bettergov.ph/government/departments
-https://bettergov.ph/government/departments/business-permit-and-licensing-office
-https://bettergov.ph/government/departments/local-civil-registry-office
-https://bettergov.ph/government/departments/municipal-accounting-office
-https://bettergov.ph/government/departments/municipal-assessors-office
-https://bettergov.ph/government/departments/municipal-budget-office
-https://bettergov.ph/government/departments/municipal-engineering-office
-https://bettergov.ph/government/departments/municipal-health-office
-https://bettergov.ph/government/departments/municipal-mdrrmo-office
-https://bettergov.ph/government/departments/municipal-planning-and-development-office
-https://bettergov.ph/government/departments/municipal-social-welfare-development-office
-https://bettergov.ph/government/departments/municipal-treasurers-office
-https://bettergov.ph/government/executive
-https://bettergov.ph/government/executive/executive-officials
-https://bettergov.ph/government/executive/office-of-the-mayor
-https://bettergov.ph/government/executive/office-of-the-vice-mayor
-https://bettergov.ph/government/legislative
-https://bettergov.ph/government/legislative/house-members
-https://bettergov.ph/government/legislative/sangguniang-bayan
-https://bettergov.ph/government/legislative/senate-committees
-https://bettergov.ph/philippines
-https://bettergov.ph/philippines/about
-https://bettergov.ph/philippines/history
-https://bettergov.ph/philippines/holidays
-https://bettergov.ph/philippines/hotlines
-https://bettergov.ph/philippines/map
-https://bettergov.ph/philippines/regions
-https://bettergov.ph/search
-https://bettergov.ph/services
-https://bettergov.ph/services?category=agriculture-economic-development
-https://bettergov.ph/services?category=business-trade-investment
-https://bettergov.ph/services?category=certificates-vital-records
-https://bettergov.ph/services?category=education-scholarship
-https://bettergov.ph/services?category=environment-natural-resources
-https://bettergov.ph/services?category=health-wellness
-https://bettergov.ph/services?category=infrastructure-public-works
-https://bettergov.ph/services?category=public-safety-security
-https://bettergov.ph/services?category=social-services-assistance
-https://bettergov.ph/services?category=taxation-payments
-https://bettergov.ph/sitemap
-https://bettergov.ph/travel
-https://bettergov.ph/travel/visa
-https://bettergov.ph/travel/visa-types
-https://bettergov.ph/travel/visa-types/swp-c
+https://bettergoa.vercel.app/
+https://bettergoa.vercel.app/about
+https://bettergoa.vercel.app/government
+https://bettergoa.vercel.app/government/departments
+https://bettergoa.vercel.app/government/departments/business-permit-and-licensing-office
+https://bettergoa.vercel.app/government/departments/local-civil-registry-office
+https://bettergoa.vercel.app/government/departments/municipal-accounting-office
+https://bettergoa.vercel.app/government/departments/municipal-assessors-office
+https://bettergoa.vercel.app/government/departments/municipal-budget-office
+https://bettergoa.vercel.app/government/departments/municipal-engineering-office
+https://bettergoa.vercel.app/government/departments/municipal-health-office
+https://bettergoa.vercel.app/government/departments/municipal-mdrrmo-office
+https://bettergoa.vercel.app/government/departments/municipal-planning-and-development-office
+https://bettergoa.vercel.app/government/departments/municipal-social-welfare-development-office
+https://bettergoa.vercel.app/government/departments/municipal-treasurers-office
+https://bettergoa.vercel.app/government/executive
+https://bettergoa.vercel.app/government/executive/executive-officials
+https://bettergoa.vercel.app/government/executive/office-of-the-mayor
+https://bettergoa.vercel.app/government/executive/office-of-the-vice-mayor
+https://bettergoa.vercel.app/government/legislative
+https://bettergoa.vercel.app/government/legislative/house-members
+https://bettergoa.vercel.app/government/legislative/sangguniang-bayan
+https://bettergoa.vercel.app/government/legislative/senate-committees
+https://bettergoa.vercel.app/philippines
+https://bettergoa.vercel.app/philippines/about
+https://bettergoa.vercel.app/philippines/history
+https://bettergoa.vercel.app/philippines/holidays
+https://bettergoa.vercel.app/philippines/hotlines
+https://bettergoa.vercel.app/philippines/map
+https://bettergoa.vercel.app/philippines/regions
+https://bettergoa.vercel.app/search
+https://bettergoa.vercel.app/services
+https://bettergoa.vercel.app/services?category=agriculture-economic-development
+https://bettergoa.vercel.app/services?category=business-trade-investment
+https://bettergoa.vercel.app/services?category=certificates-vital-records
+https://bettergoa.vercel.app/services?category=education-scholarship
+https://bettergoa.vercel.app/services?category=environment-natural-resources
+https://bettergoa.vercel.app/services?category=health-wellness
+https://bettergoa.vercel.app/services?category=infrastructure-public-works
+https://bettergoa.vercel.app/services?category=public-safety-security
+https://bettergoa.vercel.app/services?category=social-services-assistance
+https://bettergoa.vercel.app/services?category=taxation-payments
+https://bettergoa.vercel.app/sitemap
+https://bettergoa.vercel.app/travel
+https://bettergoa.vercel.app/travel/visa
+https://bettergoa.vercel.app/travel/visa-types
+https://bettergoa.vercel.app/travel/visa-types/swp-c
 
 ## Technology Stack
 - Frontend: React 19, TypeScript, Vite, Tailwind CSS

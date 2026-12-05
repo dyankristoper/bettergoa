@@ -9,7 +9,10 @@ import {
 } from 'lucide-react';
 
 import { fetchForexData, getCurrencyIconName } from '../../lib/forex';
-import { fetchWeatherData } from '../../lib/weather';
+import {
+  WEATHER_UNAVAILABLE_MESSAGE,
+  fetchWeatherData,
+} from '../../lib/weather';
 import { ForexRate, WeatherData } from '../../types';
 
 const getCurrencyIcon = (code: string) => {
@@ -72,11 +75,7 @@ const Ticker: FC = () => {
         setWeatherData(data);
       } catch (error) {
         console.error('Error fetching weather data:', error);
-        setWeatherError(
-          error instanceof Error
-            ? error.message
-            : 'Failed to fetch weather data'
-        );
+        setWeatherError(WEATHER_UNAVAILABLE_MESSAGE);
       } finally {
         setWeatherLoading(false);
       }

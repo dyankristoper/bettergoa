@@ -149,7 +149,8 @@ function App() {
 
 function AppContent() {
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith('/admin');
+  const isAdminRoute =
+    config.features.admin && location.pathname.startsWith('/admin');
 
   return (
     <div className='flex flex-col min-h-screen'>
@@ -279,24 +280,26 @@ function AppContent() {
             {/* Community Contribution Flow */}
             <Route path='contribute' element={<ContributePage />} />
 
-            {/* Admin Routes */}
-            <Route path='/admin' element={<AdminLayout />}>
-              <Route index element={<AdminDashboard />} />
-              <Route path='documents' element={<AdminDocuments />} />
-              <Route path='persons/merge' element={<PersonMergeTool />} />
-              <Route
-                path='persons/deletion-queue'
-                element={<DeletionQueue />}
-              />
-              <Route path='errors' element={<AdminErrorLog />} />
-              <Route path='audit-logs' element={<AdminAuditLog />} />
-              <Route path='review-queue' element={<AdminReviewQueue />} />
-              <Route path='reconcile' element={<AdminReconcile />} />
-              <Route
-                path='openlgu/workbench'
-                element={<AdminOpenLguWorkbench />}
-              />
-            </Route>
+            {/* Admin Routes — feature gated */}
+            {config.features.admin && (
+              <Route path='/admin' element={<AdminLayout />}>
+                <Route index element={<AdminDashboard />} />
+                <Route path='documents' element={<AdminDocuments />} />
+                <Route path='persons/merge' element={<PersonMergeTool />} />
+                <Route
+                  path='persons/deletion-queue'
+                  element={<DeletionQueue />}
+                />
+                <Route path='errors' element={<AdminErrorLog />} />
+                <Route path='audit-logs' element={<AdminAuditLog />} />
+                <Route path='review-queue' element={<AdminReviewQueue />} />
+                <Route path='reconcile' element={<AdminReconcile />} />
+                <Route
+                  path='openlgu/workbench'
+                  element={<AdminOpenLguWorkbench />}
+                />
+              </Route>
+            )}
 
             {/* Catch-all 404 */}
             <Route path='*' element={<NotFound />} />

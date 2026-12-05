@@ -13,8 +13,8 @@
   },
   "portal": {
     "name": "BetterGoa",
-    "domain": "bettergoa.org",
-    "baseUrl": "https://bettergoa.org",
+    "domain": "bettergoa.vercel.app",
+    "baseUrl": "https://bettergoa.vercel.app",
     "tagline": "Community Powered Goa Portal",
     "description": "Community-powered portal of the Municipality of Goa.",
     "brandColor": "#87201b",
@@ -62,6 +62,7 @@
     "openLGU": false,
     "transparency": true,
     "tourism": false,
-    "statistics": false
+    "statistics": false,
+    "admin": false
   }
 }

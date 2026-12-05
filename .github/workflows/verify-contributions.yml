@@ -1,14 +1,15 @@
 name: Verify and Commit Service
+# Disabled: it commits service data from issues, and Goa has no services data yet.
+# To re-enable, restore the `issues: labeled` trigger and the job's `verified` label check.
 on:
-  issues:
-    types: [labeled]
+  workflow_dispatch:
 
 permissions:
   contents: write # Allows the bot to push code changes
 
 jobs:
   update-data:
-    if: github.event.label.name == 'verified'
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
