@@ -67,17 +67,8 @@ export default function WeatherMapSection() {
         const data = await fetchWeatherData(); // WeatherData[]
         setWeather(data[0] ?? null);
       } catch (err: unknown) {
-        const message =
-          err instanceof Error ? err.message : 'Failed to fetch weather data';
-        if (
-          message.includes('503') ||
-          message.includes('API unavailable') ||
-          message.toLowerCase().includes('offline')
-        ) {
-          setError('Weather data is temporarily unavailable.');
-        } else {
-          setError(message);
-        }
+        console.error('Error fetching weather data:', err);
+        setError('Weather data is temporarily unavailable.');
       } finally {
         setLoading(false);
       }
