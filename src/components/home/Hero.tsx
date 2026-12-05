@@ -133,12 +133,16 @@ const Hero: FC = () => {
           to: '/government/elected-officials',
           icon: <GavelIcon className='w-6 h-6' />,
         },
-    {
-      title: t('hero.statistics'),
-      description: t('hero.statisticsDesc'),
-      to: '/statistics',
-      icon: <BarChart3Icon className='w-6 h-6' />,
-    },
+    ...(config.features.statistics
+      ? [
+          {
+            title: t('hero.statistics'),
+            description: t('hero.statisticsDesc'),
+            to: '/statistics',
+            icon: <BarChart3Icon className='w-6 h-6' />,
+          },
+        ]
+      : []),
   ];
 
   return (
