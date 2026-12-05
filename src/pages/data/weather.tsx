@@ -64,18 +64,18 @@ const WeatherPage: FC = () => {
   const getWeatherBackground = (condition: string) => {
     const lowerCondition = condition.toLowerCase();
     if (lowerCondition.includes('clear'))
-      return 'bg-linear-to-br from-kapwa-brand-400 to-kapwa-brand-600';
+      return 'bg-linear-to-br from-kapwa-blue-400 to-kapwa-blue-600';
     if (lowerCondition.includes('cloud'))
       return 'bg-linear-to-br from-gray-300 to-gray-500 text-black';
     if (lowerCondition.includes('rain') || lowerCondition.includes('drizzle'))
-      return 'bg-linear-to-br from-kapwa-brand-600 to-kapwa-brand-800';
+      return 'bg-linear-to-br from-kapwa-blue-600 to-kapwa-blue-800';
     if (lowerCondition.includes('thunder'))
       return 'bg-linear-to-br from-gray-700 to-gray-900 text-black';
     if (lowerCondition.includes('snow'))
-      return 'bg-linear-to-br from-kapwa-brand-100 to-kapwa-brand-300';
+      return 'bg-linear-to-br from-kapwa-blue-100 to-kapwa-blue-300';
     if (lowerCondition.includes('mist') || lowerCondition.includes('fog'))
       return 'bg-linear-to-br from-gray-400 to-gray-600';
-    return 'bg-linear-to-br from-kapwa-brand-500 to-kapwa-brand-700';
+    return 'bg-linear-to-br from-kapwa-blue-500 to-kapwa-blue-700';
   };
 
   return (
