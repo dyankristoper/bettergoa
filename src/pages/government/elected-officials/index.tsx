@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 
 import { Link } from 'react-router-dom';
 
+import { config } from '@/lib/lguConfig';
+
 import { SiFacebook } from '@icons-pack/react-simple-icons';
 import { Button } from '@bettergov/kapwa/button';
 import {
@@ -114,7 +116,7 @@ function ElectedLeaderCard({ leader }: { leader: ExecutiveOfficial }) {
           </div>
         )}
 
-        {leader.personId && (
+        {leader.personId && config.features.openLGU && (
           <div className='border-kapwa-border-weak w-full border-t pt-4'>
             <span className='text-kapwa-text-brand text-sm font-bold'>
               View Full Profile →
@@ -125,7 +127,7 @@ function ElectedLeaderCard({ leader }: { leader: ExecutiveOfficial }) {
     </Card>
   );
 
-  return leader.personId ? (
+  return leader.personId && config.features.openLGU ? (
     <Link
       to={`/openlgu/person/${leader.personId}`}
       className='group block h-full'
@@ -225,7 +227,7 @@ function CouncilMemberCard({
     </Card>
   );
 
-  return member.personId ? (
+  return member.personId && config.features.openLGU ? (
     <Link to={`/openlgu/person/${member.personId}`} className='block group'>
       {card}
     </Link>

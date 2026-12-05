@@ -59,7 +59,7 @@
     "services": "src/data/services"
   },
   "features": {
-    "openLGU": true,
+    "openLGU": false,
     "transparency": true,
     "tourism": false,
     "statistics": true
