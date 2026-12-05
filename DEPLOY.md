@@ -31,6 +31,13 @@ Set it for Production and Preview in Project Settings, then redeploy.
 - Procurement and infrastructure data come from the BetterGov Meilisearch, and
   forex rates from `api.bettergov.ph`. The browser calls both directly.
 
+## Testing the weather function locally
+
+`npm run dev` still proxies `/api` to Wrangler on port 8788, which runs the old
+Cloudflare function in `functions/`, not `api/weather.ts`. To test the Vercel
+function, run its unit tests (`npx vitest run api`), or use `vercel dev`, which
+needs a Vercel login.
+
 ## What is not deployed
 
 The Cloudflare backend in `functions/`, `wrangler.jsonc` and `db/` stays in the
@@ -50,6 +57,4 @@ Turning those flags on without deploying the backend leaves broken pages.
 3. Regenerate the SEO files and commit them:
    - `npm run generate:sitemap` (writes `public/sitemap.xml` and `public/robots.txt`)
    - `node scripts/generate-llms-txt.js` (writes `public/llms.txt`)
-
-The weather endpoint allows cross-origin calls from `portal.baseUrl`, so it
-picks up the new domain after the next deploy.
+4. Redeploy. The weather endpoint's CORS allowlist reads `portal.baseUrl`.
