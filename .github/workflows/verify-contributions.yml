@@ -1,7 +1,7 @@
 name: Verify and Commit Service
+# Disabled: it commits service data from issues, and Goa has no services data yet.
 on:
-  issues:
-    types: [labeled]
+  workflow_dispatch:
 
 permissions:
   contents: write # Allows the bot to push code changes
