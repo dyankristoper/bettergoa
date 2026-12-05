@@ -11,18 +11,11 @@ import SearchInput from '@/components/ui/SearchInput';
 
 import { toTitleCase } from '@/lib/stringUtils';
 
-import legislativeData from '@/data/directory/legislative.json';
+import type { LegislativeBody } from '@/types/directoryTypes';
 
-interface CommitteeMember {
-  name: string;
-  role?: string;
-}
+import legislativeJson from '@/data/directory/legislative.json';
 
-interface Committee {
-  committee: string;
-  chairperson: string;
-  members?: CommitteeMember[];
-}
+const legislativeData = legislativeJson as LegislativeBody[];
 
 export default function MunicipalCommitteesPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -32,7 +25,7 @@ export default function MunicipalCommitteesPage() {
   );
 
   const committees = useMemo(
-    () => (sbData?.permanent_committees ?? []) as Committee[],
+    () => sbData?.permanent_committees ?? [],
     [sbData]
   );
 

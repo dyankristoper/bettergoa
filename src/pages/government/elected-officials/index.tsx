@@ -29,8 +29,16 @@ import { Card, CardContent } from '@/components/ui/Card';
 
 import { toTitleCase } from '@/lib/stringUtils';
 
+import type {
+  Committee,
+  DirectoryOfficial,
+  LegislativeBody,
+} from '@/types/directoryTypes';
+
 import executiveData from '@/data/directory/executive.json';
-import legislativeData from '@/data/directory/legislative.json';
+import legislativeJson from '@/data/directory/legislative.json';
+
+const legislativeData = legislativeJson as LegislativeBody[];
 
 // --- Types ---
 interface ExecutiveOfficial {
@@ -43,19 +51,6 @@ interface ExecutiveOfficial {
   email?: string;
   website?: string;
   isElected: boolean;
-  personId?: string;
-}
-
-interface Committee {
-  committee: string;
-  chairperson: string;
-}
-
-interface CouncilMember {
-  name: string;
-  role: string;
-  contact?: string;
-  website?: string;
   personId?: string;
 }
 
@@ -143,7 +138,7 @@ function CouncilMemberCard({
   member,
   chairedCommittees,
 }: {
-  member: CouncilMember;
+  member: DirectoryOfficial;
   chairedCommittees: Committee[];
 }) {
   const card = (
@@ -250,10 +245,13 @@ export default function ElectedOfficialsPage() {
     item => item.slug === 'sangguniang-bayan'
   );
 
+  const committees = sbData?.permanent_committees ?? [];
+  const councilMembers = sbData?.officials ?? [];
+
   const getChairedCommittees = (memberName: string): Committee[] =>
-    (sbData?.permanent_committees ?? []).filter(
+    committees.filter(
       c => c.chairperson?.toLowerCase() === memberName.toLowerCase()
-    ) as Committee[];
+    );
 
   const websiteUrl = sbData?.website
     ? sbData.website.startsWith('http')
@@ -348,42 +346,44 @@ export default function ElectedOfficialsPage() {
             </div>
           )}
 
-          {/* Council members grid */}
-          <div className='grid grid-cols-1 gap-4 items-stretch md:grid-cols-2 xl:grid-cols-3'>
-            {(sbData.officials as CouncilMember[]).map(member => (
-              <CouncilMemberCard
-                key={member.name}
-                member={member}
-                chairedCommittees={getChairedCommittees(member.name)}
-              />
-            ))}
-          </div>
-
-          {/* Link to committees */}
-          <div className='border-kapwa-border-weak mt-6 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row'>
-            <div className='flex items-center gap-3'>
-              <BookOpenIcon className='text-kapwa-text-disabled h-5 w-5 shrink-0' />
-              <div>
-                <p className='text-kapwa-text-strong text-sm font-bold'>
-                  Standing Committees
-                </p>
-                <p className='text-kapwa-text-disabled text-xs'>
-                  {sbData.permanent_committees?.length ?? 0} active committees
-                  with full member listings
-                </p>
-              </div>
+          {councilMembers.length > 0 && (
+            <div className='grid grid-cols-1 gap-4 items-stretch md:grid-cols-2 xl:grid-cols-3'>
+              {councilMembers.map(member => (
+                <CouncilMemberCard
+                  key={member.name}
+                  member={member}
+                  chairedCommittees={getChairedCommittees(member.name)}
+                />
+              ))}
             </div>
-            <Link to='/government/elected-officials/committees'>
-              <Button
-                variant='outline'
-                size='sm'
-                className='text-[10px] font-bold tracking-widest uppercase'
-                rightIcon={<ArrowRight className='h-3 w-3' />}
-              >
-                View Committees
-              </Button>
-            </Link>
-          </div>
+          )}
+
+          {committees.length > 0 && (
+            <div className='border-kapwa-border-weak mt-6 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row'>
+              <div className='flex items-center gap-3'>
+                <BookOpenIcon className='text-kapwa-text-disabled h-5 w-5 shrink-0' />
+                <div>
+                  <p className='text-kapwa-text-strong text-sm font-bold'>
+                    Standing Committees
+                  </p>
+                  <p className='text-kapwa-text-disabled text-xs'>
+                    {committees.length} active committees with full member
+                    listings
+                  </p>
+                </div>
+              </div>
+              <Link to='/government/elected-officials/committees'>
+                <Button
+                  variant='outline'
+                  size='sm'
+                  className='text-[10px] font-bold tracking-widest uppercase'
+                  rightIcon={<ArrowRight className='h-3 w-3' />}
+                >
+                  View Committees
+                </Button>
+              </Link>
+            </div>
+          )}
         </DetailSection>
       )}
 
