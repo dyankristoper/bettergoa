@@ -13,6 +13,8 @@ interface LGUNewsPost {
   imageUrl: string;
 }
 
+const isHttpUrl = (url: string) => /^https?:\/\//i.test(url);
+
 interface LGUNewsResponse {
   posts: LGUNewsPost[];
   source: string;
@@ -25,7 +27,7 @@ const NewsSection: FC = () => {
   const [posts, setPosts] = useState<LGUNewsPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [configured, setConfigured] = useState(true);
+  const [configured, setConfigured] = useState(false);
 
   useEffect(() => {
     const fetchNews = async () => {
@@ -90,7 +92,7 @@ const NewsSection: FC = () => {
           <CardGrid columns={3}>
             {(posts ?? []).map(post => (
               <Card
-                key={post.url}
+                key={post.url || post.title}
                 className='overflow-hidden transition-shadow hover:shadow-lg'
               >
                 <CardImage src={post.imageUrl} alt={post.title} />
@@ -106,15 +108,17 @@ const NewsSection: FC = () => {
                   <p className='mt-1 line-clamp-3 text-sm text-kapwa-text-muted'>
                     {post.excerpt}
                   </p>
-                  <a
-                    href={post.url}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='mt-3 inline-flex items-center text-sm font-medium text-kapwa-text-brand hover:underline'
-                  >
-                    Read More
-                    <ExternalLinkIcon className='ml-1 h-3.5 w-3.5' />
-                  </a>
+                  {isHttpUrl(post.url) && (
+                    <a
+                      href={post.url}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='mt-3 inline-flex items-center text-sm font-medium text-kapwa-text-brand hover:underline'
+                    >
+                      Read More
+                      <ExternalLinkIcon className='ml-1 h-3.5 w-3.5' />
+                    </a>
+                  )}
                 </CardContent>
               </Card>
             ))}
