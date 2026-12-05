@@ -37,6 +37,17 @@ interface LGUNewsResponse {
   configured?: boolean;
 }
 
+function toHttpUrl(rawUrl: string, baseUrl: string): string {
+  try {
+    const url = new URL(rawUrl, baseUrl);
+    return url.protocol === 'http:' || url.protocol === 'https:'
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Fetch and parse LGU homepage HTML to extract recent news posts
  */
@@ -73,7 +84,7 @@ async function fetchAndParse(sourceUrl: string): Promise<LGUNewsResponse> {
       if (!titleMatch) continue;
 
       const title = titleMatch[2].trim();
-      let url = titleMatch[1];
+      const url = toHttpUrl(titleMatch[1], sourceUrl);
 
       // Extract date from <small> tag
       const dateMatch = block.match(/<small[^>]*>([^<]*)<\/small>/);
@@ -118,9 +129,6 @@ async function fetchAndParse(sourceUrl: string): Promise<LGUNewsResponse> {
       }
 
       // Prepend base URL to relative paths
-      if (url.startsWith('/')) {
-        url = sourceOrigin + url;
-      }
       if (imageUrl.startsWith('/')) {
         imageUrl = sourceOrigin + imageUrl;
       }
@@ -178,7 +186,7 @@ export async function onRequestGet(context: {
     // Use KV cache with 15-minute TTL
     const kvCache = createKVCache(env);
     const result = await kvCache.get<LGUNewsResponse>(
-      'lgu-news:homepage',
+      `lgu-news:${new URL(sourceUrl).host}:homepage`,
       async () => {
         const data = await fetchAndParse(sourceUrl);
         return data;
