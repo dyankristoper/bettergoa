@@ -11,6 +11,11 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const lguConfig = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '../config/lgu.config.json'), 'utf8')
+);
+const siteUrl = lguConfig.portal.baseUrl.replace(/\/$/, '');
+
 // Import data paths
 const serviceCategoriesPath = path.join(
   __dirname,
@@ -119,13 +124,13 @@ function generateGovernmentDirectory(governmentData) {
   // Executive Branch (Updated for LGU Structure)
   sections.push('#### Executive Branch');
   sections.push(
-    '- Office of the Mayor (https://bettergov.ph/government/executive/office-of-the-mayor)'
+    `- Office of the Mayor (${siteUrl}/government/executive/office-of-the-mayor)`
   );
   sections.push(
-    '- Office of the Vice Mayor (https://bettergov.ph/government/executive/office-of-the-vice-mayor)'
+    `- Office of the Vice Mayor (${siteUrl}/government/executive/office-of-the-vice-mayor)`
   );
   sections.push(
-    '- Executive Officials (https://bettergov.ph/government/executive/executive-officials)'
+    `- Executive Officials (${siteUrl}/government/executive/executive-officials)`
   );
   sections.push('');
 
@@ -136,13 +141,13 @@ function generateGovernmentDirectory(governmentData) {
     majorDepartments.forEach(dept => {
       if (dept.slug && dept.office_name) {
         sections.push(
-          `- ${dept.office_name} (https://bettergov.ph/government/departments/${encodeURIComponent(dept.slug)})`
+          `- ${dept.office_name} (${siteUrl}/government/departments/${encodeURIComponent(dept.slug)})`
         );
       }
     });
     if (governmentData.departments.length > 10) {
       sections.push(
-        `- ... and ${governmentData.departments.length - 10} more departments (https://bettergov.ph/government/departments)`
+        `- ... and ${governmentData.departments.length - 10} more departments (${siteUrl}/government/departments)`
       );
     }
   }
@@ -151,7 +156,7 @@ function generateGovernmentDirectory(governmentData) {
   // Legislative Branch
   sections.push('#### Legislative Branch');
   sections.push(
-    '- Sangguniang Bayan / City Council (https://bettergov.ph/government/legislative)'
+    `- Sangguniang Bayan / City Council (${siteUrl}/government/legislative)`
   );
   sections.push('');
 
@@ -160,7 +165,6 @@ function generateGovernmentDirectory(governmentData) {
 
 // Function to generate enhanced sitemap URLs
 function generateSitemap(mainNavigation, governmentData) {
-  const siteUrl = 'https://bettergov.ph';
   const pages = new Set();
 
   // Add main pages
@@ -237,7 +241,7 @@ function generateServicesDirectory(serviceCategories) {
     const label = category.name || category.category;
     if (label && category.slug) {
       servicesList.push(
-        `- ${label} (https://bettergov.ph/services?category=${category.slug})`
+        `- ${label} (${siteUrl}/services?category=${category.slug})`
       );
     }
   });
@@ -252,7 +256,6 @@ function generateLlmsContent(
   governmentData
 ) {
   const siteName = 'BetterGov.ph';
-  const siteUrl = 'https://bettergov.ph';
   const description =
     'A comprehensive portal for Local Government Unit (LGU) services, information, and resources';
 
