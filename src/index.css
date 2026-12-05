@@ -65,7 +65,7 @@
   --color-primary-800: #5b1410;
   --color-primary-900: #48110c;
 
-  --color-kapwa-bg-danger-hover: var(--color-kapwa-red-700);
+  --color-kapwa-bg-danger-hover: var(--color-kapwa-red-600);
   --color-kapwa-bg-danger-active: var(--color-kapwa-red-800);
 }
 
