@@ -107,7 +107,7 @@ export const footerNavigation = {
         ...(config.features.openLGU
           ? [{ label: 'OpenLGU Portal', href: '/openlgu' }]
           : []),
-        { label: 'Transparency', href: '/transparency/financial' },
+        { label: 'Transparency', href: '/transparency/procurement' },
       ],
     },
     {
