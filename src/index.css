@@ -64,6 +64,9 @@
   --color-primary-700: #701915;
   --color-primary-800: #5b1410;
   --color-primary-900: #48110c;
+
+  --color-kapwa-bg-danger-hover: var(--color-kapwa-red-700);
+  --color-kapwa-bg-danger-active: var(--color-kapwa-red-800);
 }
 
 :root {
@@ -141,16 +144,6 @@
       transform: translateY(0);
       opacity: 1;
     }
-  }
-}
-
-@layer components {
-  .sidebar-active {
-    background-color: var(--color-bg-kapwa-bg-brand-weak);
-    color: var(--color-text-kapwa-text-brand);
-    border-color: var(--color-border-kapwa-border-brand);
-    border-left-width: 2px;
-    font-weight: 600;
   }
 }
 

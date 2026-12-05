@@ -177,7 +177,7 @@ const Hero: FC = () => {
                     : undefined
                 }
                 placeholder={t('hero.searchPlaceholder')}
-                className='bg-kapwa-bg-surface/80'
+                inputClassName='bg-kapwa-bg-surface placeholder:text-kapwa-text-support focus:border-kapwa-orange-400 focus:bg-kapwa-bg-surface focus-visible:ring-kapwa-orange-400/60'
               />
             </div>
 
