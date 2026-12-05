@@ -26,7 +26,7 @@ import { cn } from '@/lib/utils';
 import cmciData from '@/data/statistics/cmci.json';
 
 const PILLAR_COLORS: Record<string, string> = {
-  Overall: '#0066eb',
+  Overall: 'var(--color-kapwa-brand-600)',
   'Economic Dynamism': '#cc3e00',
   'Government Efficiency': '#059669',
   Infrastructure: '#4f46e5',
