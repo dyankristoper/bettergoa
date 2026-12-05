@@ -22,14 +22,14 @@ import { SEO } from '@/components/layout/SEO';
 
 const JoinUs: FC = () => {
   return (
-    <div className='min-h-screen bg-linear-to-br from-kapwa-blue-50 via-white to-kapwa-purple-50'>
+    <div className='min-h-screen bg-linear-to-br from-kapwa-brand-50 via-white to-kapwa-orange-50'>
       <SEO
         title='Join Us'
         description='A volunteer-led civic tech initiative building open-source tools to make government more transparent, efficient, and accessible.'
       />
 
       {/* Hero Section */}
-      <section className='from-kapwa-brand-600 text-kapwa-text-inverse relative overflow-hidden bg-linear-to-r via-kapwa-blue-700 to-kapwa-purple-700'>
+      <section className='from-kapwa-brand-600 text-kapwa-text-inverse relative overflow-hidden bg-linear-to-r via-kapwa-brand-700 to-kapwa-brand-900'>
         <div className='bg-kapwa-bg-surface-bold absolute inset-0 opacity-10'></div>
         <div className='relative z-10 container mx-auto px-4 py-16 md:py-24'>
           <div className='mx-auto max-w-4xl text-center'>
@@ -38,7 +38,7 @@ const JoinUs: FC = () => {
                 <UsersIcon className='text-kapwa-text-inverse h-12 w-12' />
               </div>
             </div>
-            <h1 className='text-kapwa-text-strong kapwa-heading-xl font-extrabold leading-tight'>
+            <h1 className='text-kapwa-text-inverse kapwa-heading-xl font-extrabold leading-tight'>
               Join the{' '}
               <span className='text-kapwa-text-accent-yellow'>#CivicTech</span>{' '}
               Revolution
@@ -98,7 +98,7 @@ const JoinUs: FC = () => {
           </div>
 
           <div className='mx-auto max-w-4xl'>
-            <div className='from-kapwa-brand-50 mb-8 rounded-2xl bg-linear-to-r to-kapwa-blue-50 p-8 md:p-12'>
+            <div className='from-kapwa-brand-50 mb-8 rounded-2xl bg-linear-to-r to-kapwa-orange-50 p-8 md:p-12'>
               <p className='text-kapwa-text-support mb-6 text-lg leading-relaxed'>
                 BetterGov is a <strong>volunteer-led tech initiative</strong>{' '}
                 committed to creating
@@ -183,7 +183,7 @@ const JoinUs: FC = () => {
       </section>
 
       {/* Personal Message Section */}
-      <section className='text-kapwa-text-inverse relative overflow-hidden bg-linear-to-r from-kapwa-red-900 via-kapwa-gray-900 to-kapwa-purple-900 py-16 md:py-20'>
+      <section className='text-kapwa-text-inverse relative overflow-hidden bg-linear-to-r from-kapwa-brand-950 via-kapwa-gray-900 to-kapwa-brand-900 py-16 md:py-20'>
         <div className='bg-kapwa-bg-surface-bold/30 absolute inset-0'></div>
         <div className='relative z-10 container mx-auto px-4'>
           <div className='mx-auto max-w-5xl text-center'>
@@ -213,7 +213,7 @@ const JoinUs: FC = () => {
                   </span>{' '}
                   together.
                 </p>
-                <p className='text-xl font-black text-kapwa-text-accent-orange uppercase md:text-2xl'>
+                <p className='text-xl font-black text-kapwa-orange-300 uppercase md:text-2xl'>
                   GRASSROOTS STYLE. OPEN SOURCE. NO PERMISSION NEEDED.
                 </p>
                 <p className='text-kapwa-text-inverse text-lg md:text-xl'>
