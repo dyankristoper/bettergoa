@@ -96,19 +96,47 @@ create_schema_table() {
     log_success "Schema migrations table created"
 }
 
+# Print the "name" column of wrangler --json query output, one per line
+parse_names_json() {
+    node -e '
+        let input = "";
+        process.stdin.on("data", chunk => (input += chunk));
+        process.stdin.on("end", () => {
+            for (const statement of JSON.parse(input)) {
+                for (const row of statement.results ?? []) console.log(row.name);
+            }
+        });
+    '
+}
+
 # Get applied migrations
 get_applied_migrations() {
     local local_flag=$1
+    local sql="SELECT name FROM schema_migrations ORDER BY name;"
+    local output
 
-    if check_schema_table "$local_flag"; then
-        if [ "$local_flag" = "--local" ]; then
-            ${WRANGLER_CMD} ${DB_BINDING} --local --command="SELECT name FROM schema_migrations ORDER BY name;" 2>/dev/null | grep -v "^─" | tail -n +3 | sed 's/^| //' | sed 's/ |$//' || echo ""
-        else
-            ${WRANGLER_CMD} ${DB_NAME} --remote --command="SELECT name FROM schema_migrations ORDER BY name;" 2>/dev/null | grep -v "^─" | tail -n +3 | sed 's/^| //' | sed 's/ |$//' || echo ""
-        fi
-    else
+    if ! check_schema_table "$local_flag"; then
         echo ""
+        return
     fi
+
+    if [ "$local_flag" = "--local" ]; then
+        output=$(${WRANGLER_CMD} ${DB_BINDING} --local --json --command="$sql" 2>/dev/null)
+    else
+        output=$(${WRANGLER_CMD} ${DB_NAME} --remote --json --command="$sql" 2>/dev/null)
+    fi
+
+    echo "$output" | parse_names_json
+}
+
+# Migration files may record themselves in schema_migrations (002 also
+# records 001), so make those inserts tolerate rows that already exist.
+tolerant_migration_copy() {
+    local migration_file=$1
+    local copy
+    copy=$(mktemp "${TMPDIR:-/tmp}/migration.XXXXXX")
+    sed 's/INSERT INTO schema_migrations/INSERT OR IGNORE INTO schema_migrations/g' "$migration_file" > "$copy"
+    echo "$copy"
 }
 
 # Run a single migration file
@@ -119,15 +147,19 @@ run_migration() {
 
     log_info "Applying migration: $migration_name"
 
+    local sql_file
+    sql_file=$(tolerant_migration_copy "$migration_file")
+
     # Read and execute migration
     if [ "$local_flag" = "--local" ]; then
-        ${WRANGLER_CMD} ${DB_BINDING} --local --file="$migration_file"
+        ${WRANGLER_CMD} ${DB_BINDING} --local --file="$sql_file"
     else
-        ${WRANGLER_CMD} ${DB_NAME} --remote --file="$migration_file"
+        ${WRANGLER_CMD} ${DB_NAME} --remote --file="$sql_file"
     fi
+    rm -f "$sql_file"
 
     # Record migration
-    local sql="INSERT INTO schema_migrations (name) VALUES ('$migration_name');"
+    local sql="INSERT OR IGNORE INTO schema_migrations (name) VALUES ('$migration_name');"
 
     if [ "$local_flag" = "--local" ]; then
         ${WRANGLER_CMD} ${DB_BINDING} --local --command="$sql" > /dev/null
@@ -154,7 +186,11 @@ run_migrations() {
     fi
 
     # Get applied migrations
-    local applied=$(get_applied_migrations "$local_flag")
+    local applied
+    if ! applied=$(get_applied_migrations "$local_flag"); then
+        log_error "Could not read applied migrations"
+        exit 1
+    fi
 
     # Get all migration files
     local migrations=$(get_migrations)
