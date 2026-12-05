@@ -247,7 +247,7 @@ export default function ElectedOfficialsPage() {
   );
 
   const sbData = legislativeData.find(
-    item => item.slug === '12th-sangguniang-bayan'
+    item => item.slug === 'sangguniang-bayan'
   );
 
   const getChairedCommittees = (memberName: string): Committee[] =>
