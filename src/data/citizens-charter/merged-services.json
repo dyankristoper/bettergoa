@@ -69,7 +69,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Parents/minor parents of LB-born illegitimate children; document owner with missing entry in COLB",
+    "whoMayAvail": "Parents/minor parents of Goa-born illegitimate children; document owner with missing entry in COLB",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -203,7 +203,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Residents (Marriageable Age: at least 18 years old)",
+    "whoMayAvail": "Goa Residents (Marriageable Age: at least 18 years old)",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -213,7 +213,7 @@
         "where_to_secure": "Contact the office"
       },
       {
-        "document": "Government-issued/Valid Identification Card with LB address",
+        "document": "Government-issued/Valid Identification Card with Goa address",
         "from_agency": "",
         "where_to_secure": "Contact the office"
       },
@@ -420,7 +420,7 @@
             "if_unavailable": null
           },
           {
-            "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+            "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
             "document": "Other clearance/permit from other agencies",
             "where_to_secure": "Various agencies",
             "copies": null,
@@ -532,7 +532,7 @@
             "if_unavailable": null
           },
           {
-            "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+            "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
             "document": "Other clearance/permit from other agencies",
             "where_to_secure": "Various agencies",
             "copies": null,
@@ -923,7 +923,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Constituents, Non-LB residents, immediate family member, Funeral Home, Barangay Chairman",
+    "whoMayAvail": "Goa Constituents, Non-Goa residents, immediate family member, Funeral Home, Barangay Chairman",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -987,7 +987,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB constituents, Non-LB Residents (who were married in LB)",
+    "whoMayAvail": "Goa constituents, Non-Goa Residents (who were married in Goa)",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -1240,11 +1240,7 @@
       "slug": "environment-natural-resources"
     },
     "steps": [
-      "Monday & Thursday: Batong Malake, San Antonio, Maahas (Biodegradable)",
-      "Tuesday & Friday: Bayog, Mayondon, Malinta (Biodegradable)",
-      "Wednesday: All Barangays (Non-Biodegradable / Recyclables)",
-      "Saturday: Special collection for Market area",
-      "Sunday: No Collection"
+      "Collection schedules differ per barangay. Contact the Municipal Environment and Natural Resources Office (MENRO) or your barangay hall for your area's schedule."
     ],
     "requirements": [
       "Please ensure waste is segregated before putting it out.",
@@ -1551,8 +1547,8 @@
         "category": "Clearances"
       },
       {
-        "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-        "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+        "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+        "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
         "category": "Clearances"
       }
     ],
@@ -1712,8 +1708,8 @@
         "category": "Clearances"
       },
       {
-        "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-        "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+        "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+        "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
         "category": "Clearances"
       }
     ],
@@ -2894,7 +2890,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Parents/minor parents of LB-born illegitimate children; document owner with missing entry in COLB",
+    "whoMayAvail": "Parents/minor parents of Goa-born illegitimate children; document owner with missing entry in COLB",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3807,7 +3803,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Constituents, Non-LB residents, immediate family member, Funeral Home, Barangay Chairman",
+    "whoMayAvail": "Goa Constituents, Non-Goa residents, immediate family member, Funeral Home, Barangay Chairman",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3936,7 +3932,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB constituents, Non-LB Residents (who were married in LB)",
+    "whoMayAvail": "Goa constituents, Non-Goa Residents (who were married in Goa)",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3996,7 +3992,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB residents, Non-LB residents",
+    "whoMayAvail": "Goa residents, Non-Goa residents",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -4065,7 +4061,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Constituents, Non-LB residents",
+    "whoMayAvail": "Constituents, Non-Goa residents",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -4121,7 +4117,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB residents, Non-LB residents",
+    "whoMayAvail": "Goa residents, Non-Goa residents",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -4162,7 +4158,7 @@
     ],
     "fees": {
       "amount": "₱500.00, ₱1,000.00, ₱100.00",
-      "description": "Cremation Permit Fee - LB Resident, Cremation Permit Fee - Non LB Resident, Transfer Permit Fee"
+      "description": "Cremation Permit Fee - Goa Resident, Cremation Permit Fee - Non Goa Resident, Transfer Permit Fee"
     },
     "processingTime": "~12 minutes",
     "plainLanguageName": "Apply for Cremation Permit"
@@ -4181,7 +4177,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Constituents, Non-LB residents whose deceased family member was buried in cemeteries in LB",
+    "whoMayAvail": "Goa Constituents, Non-Goa residents whose deceased family member was buried in cemeteries in Goa",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -4230,10 +4226,7 @@
       "slug": "health-wellness"
     },
     "steps": [
-      "RHU 1: Main Health Center, Municipal Hall Compound, Brgy. Timugan",
-      "RHU 2: Brgy. Batong Malake (Near Barangay Hall)",
-      "RHU 3: Brgy. Mayondon (Purok 3)",
-      "Animal Bite Center: Municipal Hall Compound"
+      "Rural Health Unit (RHU): contact the Municipal Health Office for locations and clinic hours."
     ],
     "requirements": [],
     "relatedServices": ["health-certificate"],

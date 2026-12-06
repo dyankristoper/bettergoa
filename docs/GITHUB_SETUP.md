@@ -32,7 +32,7 @@ If a sync PR is open, merge it before promoting. When `main` moves (a Release Pl
 | `release-please.yml`       | push to `main`                           | Opens and updates the release PR; merging it tags the release and writes `CHANGELOG.md`          |
 | `sync-staging.yml`         | push to `main`, manual                   | Opens a PR from `main` into `staging` when `staging` lacks commits from `main`. Uses `RELEASE_PLEASE_TOKEN` and skips with a notice when it is missing or `staging` doesn't exist |
 | `stale.yml`                | daily                                    | Labels and closes inactive issues and PRs                                                        |
-| `e2e.yml`                  | manual only                              | Playwright suite. Off until the tests are ported from Los Baños to Goa                           |
+| `e2e.yml`                  | manual only                              | Playwright suite. Off until the tests are ported from Goa to Goa                           |
 | `verify-contributions.yml` | manual only, job disabled                | Turns verified contribution issues into service data commits. Off until Goa has services data   |
 
 Every workflow pins actions to a full commit SHA, applies least-privilege `permissions` at the workflow or job level, disables persisted checkout credentials, and has a `timeout-minutes` on each job. Dependabot keeps the SHAs current.
@@ -117,7 +117,7 @@ Settings → Code security:
 
 `sync-staging.yml` reuses the same `RELEASE_PLEASE_TOKEN` to open the sync PR, so the token needs **Pull requests: Read and write** and **Contents: Read** on this repository (the permissions above cover both).
 
-Releases start from the commit set as `bootstrap-sha` in `release-please-config.json`, so the first changelog doesn't replay the upstream Los Baños history. While the version is below 1.0.0, `feat` bumps the minor version and `fix` bumps the patch version.
+Releases start from the commit set as `bootstrap-sha` in `release-please-config.json`, so the first changelog doesn't replay the upstream Goa history. While the version is below 1.0.0, `feat` bumps the minor version and `fix` bumps the patch version.
 
 ## Issues and the project board
 

@@ -70,7 +70,7 @@
               "if_unavailable": null
             },
             {
-              "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+              "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
               "document": "Other clearance/permit from other agencies",
               "where_to_secure": "Various agencies",
               "copies": null,
@@ -192,7 +192,7 @@
               "if_unavailable": null
             },
             {
-              "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+              "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
               "document": "Other clearance/permit from other agencies",
               "where_to_secure": "Various agencies",
               "copies": null,
@@ -1190,8 +1190,8 @@
           "category": "Clearances"
         },
         {
-          "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-          "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+          "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+          "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
           "category": "Clearances"
         }
       ],
@@ -1348,8 +1348,8 @@
           "category": "Clearances"
         },
         {
-          "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-          "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+          "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+          "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
           "category": "Clearances"
         }
       ],
@@ -2014,7 +2014,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB residents, Non-LB residents",
+      "who_may_avail": "Goa residents, Non-Goa residents",
       "requirements": [
         {
           "requirement": "Certified copy of Certificate of Death",
@@ -2053,7 +2053,7 @@
       ],
       "fees": {
         "amount": "₱500.00, ₱1,000.00, ₱100.00",
-        "description": "Cremation Permit Fee - LB Resident, Cremation Permit Fee - Non LB Resident, Transfer Permit Fee"
+        "description": "Cremation Permit Fee - Goa Resident, Cremation Permit Fee - Non Goa Resident, Transfer Permit Fee"
       },
       "processing_time": "~12 minutes",
       "turnaround_time": "",
@@ -2065,7 +2065,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB residents, Non-LB residents",
+      "who_may_avail": "Goa residents, Non-Goa residents",
       "requirements": [
         {
           "requirement": "Request Form for Birth/Death/Marriage Certificate",
@@ -2125,7 +2125,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "Parents/minor parents of LB-born illegitimate children; document owner with missing entry in COLB",
+      "who_may_avail": "Parents/minor parents of Goa-born illegitimate children; document owner with missing entry in COLB",
       "requirements": [
         {
           "requirement": "Certificate of No Previous Marriage (CENOMAR) of both parents",
@@ -2192,7 +2192,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Complex",
       "type_of_transaction": "G2C",
-      "who_may_avail": "Parents/minor parents of LB-born illegitimate children; document owner with missing entry in COLB",
+      "who_may_avail": "Parents/minor parents of Goa-born illegitimate children; document owner with missing entry in COLB",
       "requirements": [
         {
           "requirement": "Certificate of No Previous Marriage (CENOMAR) of both parents",
@@ -2628,7 +2628,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Complex",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB Residents (Marriageable Age: at least 18 years old)",
+      "who_may_avail": "Goa Residents (Marriageable Age: at least 18 years old)",
       "requirements": [
         {
           "document": "Marriage License Application Form",
@@ -2636,7 +2636,7 @@
           "where_to_secure": "Contact the office"
         },
         {
-          "document": "Government-issued/Valid Identification Card with LB address",
+          "document": "Government-issued/Valid Identification Card with Goa address",
           "from_agency": "",
           "where_to_secure": "Contact the office"
         },
@@ -2770,7 +2770,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB constituents, Non-LB Residents (who were married in LB)",
+      "who_may_avail": "Goa constituents, Non-Goa Residents (who were married in Goa)",
       "requirements": [
         {
           "requirement": "Certificate of Marriage (4 copies) signed by the solemnizing officer",
@@ -2821,7 +2821,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Complex",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB constituents, Non-LB Residents (who were married in LB)",
+      "who_may_avail": "Goa constituents, Non-Goa Residents (who were married in Goa)",
       "requirements": [
         {
           "requirement": "Certificate of Marriage (4 copies) signed by solemnizing officer with Notarized Affidavit for Delayed Registration at back",
@@ -2872,7 +2872,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB Constituents, Non-LB residents, immediate family member, Funeral Home, Barangay Chairman",
+      "who_may_avail": "Goa Constituents, Non-Goa residents, immediate family member, Funeral Home, Barangay Chairman",
       "requirements": [
         {
           "requirement": "Original Certificate of Death (4 copies)",
@@ -2915,7 +2915,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Complex",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB Constituents, Non-LB residents, immediate family member, Funeral Home, Barangay Chairman",
+      "who_may_avail": "Goa Constituents, Non-Goa residents, immediate family member, Funeral Home, Barangay Chairman",
       "requirements": [
         {
           "requirement": "Original Certificate of Death (4 copies) with Notarized Affidavit for Delayed Registration at back",
@@ -2970,7 +2970,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "LB Constituents, Non-LB residents whose deceased family member was buried in cemeteries in LB",
+      "who_may_avail": "Goa Constituents, Non-Goa residents whose deceased family member was buried in cemeteries in Goa",
       "requirements": [
         {
           "requirement": "Exhumation Letter",
@@ -3013,7 +3013,7 @@
       "office_division": "LOCAL CIVIL REGISTRY OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "Constituents, Non-LB residents",
+      "who_may_avail": "Constituents, Non-Goa residents",
       "requirements": [
         {
           "requirement": "Certified copy of Certificate of Death",

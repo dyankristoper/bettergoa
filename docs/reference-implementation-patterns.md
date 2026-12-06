@@ -1,6 +1,6 @@
-# BetterLB Reference Implementation Patterns
+# BetterGoa Reference Implementation Patterns
 
-Reusable architecture, patterns, and conventions extracted from the BetterLB civic tech portal. Each section includes rationale and source file references for copying into new projects.
+Reusable architecture, patterns, and conventions extracted from the BetterGoa civic tech portal. Each section includes rationale and source file references for copying into new projects.
 
 ---
 
@@ -48,7 +48,7 @@ project-root/
     hooks/                    # Custom React hooks
     lib/                      # Business logic, API client, utilities
     data/                     # Static JSON data (per-entity subdirectories)
-      lgu/losbanos/           # Config-driven data paths
+      lgu/goa/           # Config-driven data paths
     types/                    # TypeScript type definitions
       index.ts
   functions/                  # Cloudflare Pages Functions (backend)
@@ -97,29 +97,29 @@ A single JSON file parameterizes the entire portal. Swap this file and the porta
 ```json
 {
   "lgu": {
-    "name": "Los Baños",
-    "fullName": "Municipality of Los Baños",
-    "province": "Laguna",
-    "region": "Region IV-A",
-    "regionCode": "CALABARZON",
+    "name": "Goa",
+    "fullName": "Municipality of Goa",
+    "province": "Camarines Sur",
+    "region": "Region V",
+    "regionCode": "Bicol Region",
     "type": "municipality",
-    "logoPath": "/logos/png/betterlb-blue.png",
-    "officialWebsite": "https://losbanos.gov.ph"
+    "logoPath": "/logos/png/bettergoa-blue.png",
+    "officialWebsite": "https://www.facebook.com/lgugoaofficial"
   },
   "portal": {
-    "name": "BetterLB",
-    "domain": "betterlb.org",
+    "name": "BetterGoa",
+    "domain": "bettergoa.vercel.app",
     "brandColor": "#0066eb",
-    "tagline": "Community Powered Los Baños Portal"
+    "tagline": "Community Powered Goa Portal"
   },
   "location": {
     "coordinates": { "lat": 14.1763, "lon": 121.2219 },
-    "weather": { "defaultCity": "Los Baños" }
+    "weather": { "defaultCity": "Goa" }
   },
   "dataPaths": {
-    "departments": "src/data/lgu/losbanos/directory/departments.json",
-    "barangays": "src/data/lgu/losbanos/directory/barangays.json",
-    "services": "src/data/lgu/losbanos/services/categories"
+    "departments": "src/data/lgu/goa/directory/departments.json",
+    "barangays": "src/data/lgu/goa/directory/barangays.json",
+    "services": "src/data/lgu/goa/services/categories"
   },
   "features": {
     "openLGU": true,

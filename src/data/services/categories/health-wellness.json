@@ -10,10 +10,7 @@
       "slug": "health-wellness"
     },
     "steps": [
-      "RHU 1: Main Health Center, Municipal Hall Compound, Brgy. Timugan",
-      "RHU 2: Brgy. Batong Malake (Near Barangay Hall)",
-      "RHU 3: Brgy. Mayondon (Purok 3)",
-      "Animal Bite Center: Municipal Hall Compound"
+      "Rural Health Unit (RHU): contact the Municipal Health Office for locations and clinic hours."
     ],
     "requirements": [],
     "relatedServices": ["health-certificate"],
