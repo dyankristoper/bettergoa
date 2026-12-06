@@ -69,7 +69,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Parents/minor parents of LB-born illegitimate children; document owner with missing entry in COLB",
+    "whoMayAvail": "Parents/minor parents of Goa-born illegitimate children; document owner with missing entry in COLB",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -203,7 +203,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Residents (Marriageable Age: at least 18 years old)",
+    "whoMayAvail": "Goa Residents (Marriageable Age: at least 18 years old)",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -213,7 +213,7 @@
         "where_to_secure": "Contact the office"
       },
       {
-        "document": "Government-issued/Valid Identification Card with LB address",
+        "document": "Government-issued/Valid Identification Card with Goa address",
         "from_agency": "",
         "where_to_secure": "Contact the office"
       },
@@ -923,7 +923,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Constituents, Non-LB residents, immediate family member, Funeral Home, Barangay Chairman",
+    "whoMayAvail": "Goa Constituents, Non-Goa residents, immediate family member, Funeral Home, Barangay Chairman",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -987,7 +987,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB constituents, Non-LB Residents (who were married in LB)",
+    "whoMayAvail": "Goa constituents, Non-Goa Residents (who were married in Goa)",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -2890,7 +2890,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Parents/minor parents of LB-born illegitimate children; document owner with missing entry in COLB",
+    "whoMayAvail": "Parents/minor parents of Goa-born illegitimate children; document owner with missing entry in COLB",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3803,7 +3803,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Constituents, Non-LB residents, immediate family member, Funeral Home, Barangay Chairman",
+    "whoMayAvail": "Goa Constituents, Non-Goa residents, immediate family member, Funeral Home, Barangay Chairman",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3932,7 +3932,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB constituents, Non-LB Residents (who were married in LB)",
+    "whoMayAvail": "Goa constituents, Non-Goa Residents (who were married in Goa)",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3992,7 +3992,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB residents, Non-LB residents",
+    "whoMayAvail": "Goa residents, Non-Goa residents",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -4061,7 +4061,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Constituents, Non-LB residents",
+    "whoMayAvail": "Constituents, Non-Goa residents",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -4117,7 +4117,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB residents, Non-LB residents",
+    "whoMayAvail": "Goa residents, Non-Goa residents",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -4158,7 +4158,7 @@
     ],
     "fees": {
       "amount": "₱500.00, ₱1,000.00, ₱100.00",
-      "description": "Cremation Permit Fee - LB Resident, Cremation Permit Fee - Non LB Resident, Transfer Permit Fee"
+      "description": "Cremation Permit Fee - Goa Resident, Cremation Permit Fee - Non Goa Resident, Transfer Permit Fee"
     },
     "processingTime": "~12 minutes",
     "plainLanguageName": "Apply for Cremation Permit"
@@ -4177,7 +4177,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "LB Constituents, Non-LB residents whose deceased family member was buried in cemeteries in LB",
+    "whoMayAvail": "Goa Constituents, Non-Goa residents whose deceased family member was buried in cemeteries in Goa",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [

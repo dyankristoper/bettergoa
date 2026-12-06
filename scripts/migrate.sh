@@ -20,7 +20,7 @@ NC='\033[0m' # No Color
 
 # Configuration
 MIGRATIONS_DIR="db/migrations"
-DB_BINDING="BETTERLB_DB"
+DB_BINDING="BETTERGOA_DB"
 DB_NAME="bettergoa-openlgu"
 WRANGLER_CMD="npx wrangler d1 execute"
 

@@ -363,7 +363,7 @@ export const CardDescription = ({
  * <CardContactInfo
  *   contact={{
  *     address: "123 Main St",
- *     phone: ["(049) 123-4567", "(049) 765-4321"],
+ *     phone: ["(054) 123-4567", "(054) 765-4321"],
  *     email: "info@example.gov.ph"
  *   }}
  * />

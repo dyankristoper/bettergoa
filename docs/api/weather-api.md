@@ -1,10 +1,10 @@
 # Weather API
 
-The Weather API provides current weather conditions and 3-hour forecasts for Los Baños, Philippines using the OpenWeatherMap API.
+The Weather API provides current weather conditions and 3-hour forecasts for Goa, Philippines using the OpenWeatherMap API.
 
 ## Overview
 
-- **Base URL:** `https://betterlb.gov.ph/api/weather`
+- **Base URL:** `https://bettergoa.vercel.app/api/weather`
 - **Authentication:** None required
 - **Data Source:** OpenWeatherMap API
 - **Cache Duration:** 1 hour (3,600 seconds)
@@ -14,7 +14,7 @@ The Weather API provides current weather conditions and 3-hour forecasts for Los
 
 - Current weather conditions (temperature, humidity, wind, visibility)
 - 3-hour forecast for the next 24 hours (8 data points)
-- Multi-city support (currently Los Baños, extensible to other municipalities)
+- Multi-city support (currently Goa, extensible to other municipalities)
 - KV caching with automatic refresh
 - CORS-protected for authorized origins
 - Force update option for manual refresh
@@ -44,11 +44,11 @@ Retrieves current weather and 3-hour forecast data. Returns cached data if avail
 
 ```json
 {
-  "los_banos": {
-    "name": "Los Baños",
+  "goa": {
+    "name": "Goa",
     "coordinates": {
-      "lat": 14.1763,
-      "lon": 121.2219
+      "lat": 13.6983,
+      "lon": 123.4889
     },
     "weather": [
       {
@@ -145,7 +145,7 @@ Retrieves current weather and 3-hour forecast data. Returns cached data if avail
 
 ```json
 {
-  "los_banos": {}
+  "goa": {}
 }
 ```
 
@@ -164,42 +164,42 @@ Retrieves current weather and 3-hour forecast data. Returns cached data if avail
 ### Get All Cities
 
 ```bash
-curl https://betterlb.gov.ph/api/weather
+curl https://bettergoa.vercel.app/api/weather
 ```
 
 ### Get Specific City
 
 ```bash
-curl "https://betterlb.gov.ph/api/weather?city=Los Baños"
+curl "https://bettergoa.vercel.app/api/weather?city=Goa"
 ```
 
 ### Force Update (Bypass Cache)
 
 ```bash
-curl "https://betterlb.gov.ph/api/weather?update=true"
+curl "https://bettergoa.vercel.app/api/weather?update=true"
 ```
 
 ### Get Specific City with Force Update
 
 ```bash
-curl "https://betterlb.gov.ph/api/weather?city=Los Baños&update=true"
+curl "https://bettergoa.vercel.app/api/weather?city=Goa&update=true"
 ```
 
 ### JavaScript/TypeScript Example
 
 ```typescript
 // Fetch weather data
-const response = await fetch('https://betterlb.gov.ph/api/weather');
+const response = await fetch('https://bettergoa.vercel.app/api/weather');
 const weather = await response.json();
 
-// Access Los Baños weather
-const losBanos = weather.los_banos;
-console.log(`Temperature: ${losBanos.main.temp}°C`);
-console.log(`Humidity: ${losBanos.main.humidity}%`);
-console.log(`Description: ${losBanos.weather[0].description}`);
+// Access Goa weather
+const goaWeather = weather.goa;
+console.log(`Temperature: ${goaWeather.main.temp}°C`);
+console.log(`Humidity: ${goaWeather.main.humidity}%`);
+console.log(`Description: ${goaWeather.weather[0].description}`);
 
 // Access hourly forecast
-losBanos.hourly.forEach((hour, index) => {
+goaWeather.hourly.forEach((hour, index) => {
   console.log(`Hour ${index + 1}: ${hour.temp}°C - ${hour.description}`);
 });
 ```
@@ -210,7 +210,7 @@ losBanos.hourly.forEach((hour, index) => {
 import { useState, useEffect } from 'react';
 
 interface WeatherData {
-  los_banos: {
+  goa: {
     main: { temp: number; humidity: number };
     weather: Array<{ description: string; icon: string }>;
     hourly: Array<{ temp: number; description: string }>;
@@ -224,7 +224,7 @@ export function WeatherWidget() {
   useEffect(() => {
     async function fetchWeather() {
       try {
-        const response = await fetch('https://betterlb.gov.ph/api/weather');
+        const response = await fetch('https://bettergoa.vercel.app/api/weather');
         const data = await response.json();
         setWeather(data);
       } catch (error) {
@@ -240,11 +240,11 @@ export function WeatherWidget() {
   if (loading) return <div>Loading weather...</div>;
   if (!weather) return <div>Weather unavailable</div>;
 
-  const current = weather.los_banos;
+  const current = weather.goa;
 
   return (
     <div>
-      <h2>Los Baños Weather</h2>
+      <h2>Goa Weather</h2>
       <p>Temperature: {current.main.temp}°C</p>
       <p>Humidity: {current.main.humidity}%</p>
       <p>Conditions: {current.weather[0].description}</p>
@@ -268,18 +268,18 @@ export function WeatherWidget() {
 
 ### Supported Cities
 
-The API is configured for **Los Baños** by default. Additional cities can be added in `functions/api/weather.ts`:
+The API is configured for **Goa** by default. Additional cities can be added in `functions/api/weather.ts`:
 
 ```typescript
 const DEFAULT_CITY: CityCoordinates = {
-  name: 'Los Baños',
-  lat: 14.1763,
-  lon: 121.2219,
+  name: 'Goa',
+  lat: 13.6983,
+  lon: 123.4889,
 };
 
 const ADDITIONAL_CITIES: CityCoordinates[] = [
-  // { name: 'Bay', lat: 14.1833, lon: 121.2833 },
-  // { name: 'Calamba', lat: 14.2167, lon: 121.1667 },
+  // { name: 'Tigaon', lat: 13.6333, lon: 123.5 },
+  // { name: 'Lagonoy', lat: 13.7333, lon: 123.5167 },
 ];
 ```
 
@@ -345,8 +345,8 @@ export async function scheduled(controller: ScheduledController, env: Env) {
 The API implements CORS protection for security:
 
 **Allowed Origins:**
-- `https://betterlb.pages.dev` (production)
-- `https://betterlb.gov.ph` (custom domain)
+- `https://bettergoa.pages.dev` (production)
+- `https://bettergoa.vercel.app` (custom domain)
 - `http://localhost:5173` (Vite dev server)
 - `http://localhost:8788` (Wrangler dev server)
 
@@ -427,19 +427,19 @@ The API is designed to support multiple cities:
 
 ```bash
 # Test basic request
-curl https://betterlb.gov.ph/api/weather
+curl https://bettergoa.vercel.app/api/weather
 
 # Test city filtering
-curl "https://betterlb.gov.ph/api/weather?city=Los Baños"
+curl "https://bettergoa.vercel.app/api/weather?city=Goa"
 
 # Test force update
-curl "https://betterlb.gov.ph/api/weather?update=true"
+curl "https://bettergoa.vercel.app/api/weather?update=true"
 
 # Test case insensitivity
-curl "https://betterlb.gov.ph/api/weather?city=los_banos"
+curl "https://bettergoa.vercel.app/api/weather?city=goa"
 
 # Test OPTIONS preflight
-curl -X OPTIONS https://betterlb.gov.ph/api/weather \
+curl -X OPTIONS https://bettergoa.vercel.app/api/weather \
   -H "Origin: http://localhost:5173" \
   -v
 ```
@@ -451,9 +451,9 @@ curl -X OPTIONS https://betterlb.gov.ph/api/weather \
 const response = await fetch('http://localhost:8788/api/weather');
 const data = await response.json();
 
-assert(data.los_banos);
-assert(data.los_banos.main.temp > 0);
-assert(data.los_banos.hourly.length === 8);
+assert(data.goa);
+assert(data.goa.main.temp > 0);
+assert(data.goa.hourly.length === 8);
 ```
 
 ---
@@ -468,4 +468,4 @@ assert(data.los_banos.hourly.length === 8);
 
 **Last Updated:** 2026-02-28
 **API Version:** 1.0.0
-**Maintained By:** BetterLB Development Team
+**Maintained By:** BetterGoa Development Team
