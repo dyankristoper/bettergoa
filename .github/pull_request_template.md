@@ -1,4 +1,4 @@
-<!-- PR title must be a Conventional Commit, e.g. "fix(directory): correct barangay captain names". It becomes the squash commit. -->
+<!-- PR title must be a Conventional Commit, e.g. "fix(directory): correct barangay captain names". Feature and fix PRs target `staging` and are squash-merged, so the title becomes the commit. Release PRs (`staging` to `main`) and sync PRs (`main` to `staging`) use a merge commit. Hotfixes target `main`. -->
 
 ## Summary
 
