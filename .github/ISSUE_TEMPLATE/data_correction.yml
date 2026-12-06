@@ -1,0 +1,62 @@
+name: Data correction
+description: Report wrong or outdated information about officials, barangays, contacts or services
+title: '[Data] '
+labels: ['type: data', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every correction needs an official or public source so it can be verified before it is published.
+
+  - type: dropdown
+    id: data-type
+    attributes:
+      label: What kind of information is wrong?
+      options:
+        - Official (mayor, vice mayor, Sangguniang Bayan member)
+        - Barangay
+        - Contact information (phone, email, address, office hours)
+        - Service information (requirements, fees, steps)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL
+      description: The portal page that shows the wrong information
+      placeholder: https://bettergoa.vercel.app/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: What the page says now
+    validations:
+      required: true
+
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Official government source, public notice or social media post that confirms the correct information
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional notes
+      description: Effective date of the change or any other context
+    validations:
+      required: false
