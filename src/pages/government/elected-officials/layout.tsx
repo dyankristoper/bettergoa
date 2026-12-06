@@ -15,6 +15,8 @@ export default function ElectedOfficialsLayout() {
       sidebar={<ElectedOfficialsSidebar />}
       collapsible={true}
       defaultCollapsed={isDeepPage}
+      contentVariant={isDeepPage ? 'plain' : 'card'}
+      nested
     >
       <Outlet />
     </SidebarLayout>

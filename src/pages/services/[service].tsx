@@ -23,15 +23,7 @@ import {
 } from 'lucide-react';
 
 import { DetailSection, useBreadcrumbs } from '@/components/layout';
-import {
-  Breadcrumb,
-  BreadcrumbHome,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/navigation/Breadcrumb';
+import { BreadcrumbTrail } from '@/components/navigation/Breadcrumb';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { RequirementGrid } from './components/RequirementGrid';
@@ -72,7 +64,7 @@ export default function ServiceDetail() {
   const service = getServiceBySlug(decodeURIComponent(serviceSlug));
   if (!service)
     return (
-      <div className='text-kapwa-text-disabled p-20 text-center font-bold tracking-widest uppercase'>
+      <div className='text-kapwa-text-support p-20 text-center font-bold tracking-widest uppercase'>
         Service not found
       </div>
     );
@@ -149,37 +141,13 @@ export default function ServiceDetail() {
 
   return (
     <div className='animate-in fade-in mx-auto max-w-7xl space-y-6 duration-500'>
-      <Breadcrumb>
-        <BreadcrumbList>
-          {breadcrumbs.map((crumb, index) => {
-            const isLast = index === breadcrumbs.length - 1;
-            return (
-              <div key={crumb.href} className='flex items-center gap-2'>
-                {index === 0 ? (
-                  <BreadcrumbItem>
-                    <BreadcrumbHome href={crumb.href} />
-                  </BreadcrumbItem>
-                ) : (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      {isLast ? (
-                        <BreadcrumbPage>
-                          {service.plainLanguageName || service.service}
-                        </BreadcrumbPage>
-                      ) : (
-                        <BreadcrumbLink href={crumb.href}>
-                          {crumb.label}
-                        </BreadcrumbLink>
-                      )}
-                    </BreadcrumbItem>
-                  </>
-                )}
-              </div>
-            );
-          })}
-        </BreadcrumbList>
-      </Breadcrumb>
+      <BreadcrumbTrail
+        items={breadcrumbs.map((crumb, index) =>
+          index === breadcrumbs.length - 1
+            ? { ...crumb, label: service.plainLanguageName || service.service }
+            : crumb
+        )}
+      />
 
       {/* HEADER */}
       <header
@@ -236,7 +204,7 @@ export default function ServiceDetail() {
               href={service.website}
               target='_blank'
               rel='noreferrer'
-              className='bg-kapwa-bg-brand-default hover:bg-kapwa-bg-brand-weak text-kapwa-text-inverse inline-flex min-h-[48px] items-center gap-3 rounded-xl px-6 py-3 font-semibold shadow-sm transition-all'
+              className='bg-kapwa-bg-brand-default hover:bg-kapwa-bg-brand-hover active:bg-kapwa-bg-brand-active text-kapwa-text-inverse inline-flex min-h-[48px] items-center gap-3 rounded-xl px-6 py-3 font-semibold shadow-sm transition-all'
             >
               Access Online Portal
               <ExternalLink className='h-4 w-4 transition-transform group-hover:translate-x-0.5' />
@@ -247,7 +215,7 @@ export default function ServiceDetail() {
               href={service.url}
               target='_blank'
               rel='noreferrer'
-              className='bg-kapwa-bg-brand-default hover:bg-kapwa-bg-brand-weak text-kapwa-text-inverse inline-flex min-h-[48px] items-center gap-3 rounded-xl px-6 py-3 font-semibold shadow-sm transition-all'
+              className='bg-kapwa-bg-brand-default hover:bg-kapwa-bg-brand-hover active:bg-kapwa-bg-brand-active text-kapwa-text-inverse inline-flex min-h-[48px] items-center gap-3 rounded-xl px-6 py-3 font-semibold shadow-sm transition-all'
             >
               {isTransaction ? 'Access Online Portal' : 'View Full Document'}
               <ExternalLink className='h-4 w-4 transition-transform group-hover:translate-x-0.5' />
@@ -271,7 +239,7 @@ export default function ServiceDetail() {
                     <info.icon className='h-4 w-4' />
                   </div>
                   <div>
-                    <p className='text-kapwa-text-disabled mb-1 text-[10px] font-bold tracking-widest uppercase'>
+                    <p className='text-kapwa-text-support mb-1 text-[10px] font-bold tracking-widest uppercase'>
                       {info.label}
                     </p>
                     <p className='text-kapwa-text-strong text-xs font-bold'>
@@ -368,7 +336,7 @@ export default function ServiceDetail() {
                     <info.icon className='h-4 w-4' />
                   </div>
                   <div>
-                    <p className='text-kapwa-text-disabled mb-1 text-[10px] font-bold tracking-widest uppercase'>
+                    <p className='text-kapwa-text-support mb-1 text-[10px] font-bold tracking-widest uppercase'>
                       {info.label}
                     </p>
                     <p className='text-kapwa-text-strong text-xs font-bold'>
@@ -389,11 +357,11 @@ export default function ServiceDetail() {
                     key={idx}
                     className='hover:border-kapwa-border-brand group border-kapwa-border-weak bg-kapwa-bg-surface-raised/50 flex items-start gap-3 rounded-xl border p-4 transition-all'
                   >
-                    <div className='group-hover:text-kapwa-text-brand bg-kapwa-bg-surface text-kapwa-text-disabled rounded-lg p-2 shadow-sm'>
+                    <div className='group-hover:text-kapwa-text-brand bg-kapwa-bg-surface text-kapwa-text-support rounded-lg p-2 shadow-sm'>
                       <LinkIcon className='h-3.5 w-3.5' />
                     </div>
                     <div className='flex flex-col'>
-                      <p className='text-kapwa-text-disabled mb-1 text-[10px] font-bold tracking-widest uppercase'>
+                      <p className='text-kapwa-text-support mb-1 text-[10px] font-bold tracking-widest uppercase'>
                         Reference
                       </p>
                       {source.url ? (
@@ -431,7 +399,7 @@ export default function ServiceDetail() {
             }`}
           >
             <div className='flex items-center justify-between'>
-              <p className='text-kapwa-text-disabled text-[10px] font-bold tracking-widest uppercase'>
+              <p className='text-kapwa-text-support text-[10px] font-bold tracking-widest uppercase'>
                 Data Integrity
               </p>
               {isOfficialSource || isVerified ? (
@@ -462,7 +430,7 @@ export default function ServiceDetail() {
                       ? 'Verified Information'
                       : 'Unverified Data'}
                 </p>
-                <p className='text-kapwa-text-disabled text-[11px] font-medium'>
+                <p className='text-kapwa-text-support text-[11px] font-medium'>
                   {isOfficialSource
                     ? 'From Citizens Charter document'
                     : isVerified
@@ -532,7 +500,7 @@ export default function ServiceDetail() {
               rel='noopener noreferrer'
               className='group border-kapwa-border-weak text-kapwa-text-support hover:border-kapwa-border-weak hover:bg-kapwa-bg-surface-raised flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-bold transition-all'
             >
-              <Edit3 className='group-hover:text-kapwa-text-accent-orange text-kapwa-text-disabled h-4 w-4 transition-colors' />
+              <Edit3 className='group-hover:text-kapwa-text-accent-orange text-kapwa-text-support h-4 w-4 transition-colors' />
               Suggest an Edit
             </a>
           </Card>

@@ -33,6 +33,8 @@ export interface StatCardProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
   /** Enable hover effect */
   hover?: boolean;
+  /** Show a placeholder instead of the value while data loads */
+  loading?: boolean;
 }
 
 /**
@@ -55,6 +57,7 @@ export function StatCard(props: StatCardProps) {
     iconBg,
     children,
     hover = true,
+    loading = false,
     className,
     // variant is reserved for future use, extracted to avoid unused warning
   } = props;
@@ -75,34 +78,42 @@ export function StatCard(props: StatCardProps) {
         )}
       >
         <div className='flex min-w-0 flex-1 flex-col gap-1'>
-          <p className='text-kapwa-text-disabled truncate text-[10px] font-bold tracking-widest uppercase'>
+          <p className='text-kapwa-text-support text-xs font-bold tracking-wide uppercase'>
             {label}
           </p>
-          <div className='text-kapwa-text-strong flex items-center gap-2 text-3xl font-black'>
-            <span className='truncate'>
-              {typeof value === 'number' ? value.toLocaleString() : value}
-            </span>
+          {loading ? (
             <span
-              className={cn(
-                'inline-flex items-center text-lg font-semibold',
-                trend ? trendColor : 'invisible'
-              )}
-            >
-              <span role='presentation'>
-                <TrendIcon className='h-4 w-4' />
+              className='bg-kapwa-bg-surface-raised my-1 block h-8 w-24 animate-pulse rounded-md'
+              role='status'
+              aria-label={`Loading ${label}`}
+            />
+          ) : (
+            <div className='text-kapwa-text-strong flex items-center gap-2 text-2xl font-bold tabular-nums'>
+              <span className='min-w-0 break-words'>
+                {typeof value === 'number' ? value.toLocaleString() : value}
               </span>
-              <span className='ml-0.5'>
-                {/* Trend values arrive as unrounded floats (YoY deltas):
-                    show one decimal, trimmed of a trailing .0 */}
-                {trend
-                  ? Math.abs(trend.value).toFixed(1).replace(/\.0$/, '')
-                  : 0}
-                %
+              <span
+                className={cn(
+                  'inline-flex items-center text-lg font-semibold',
+                  trend ? trendColor : 'invisible'
+                )}
+              >
+                <span role='presentation'>
+                  <TrendIcon className='h-4 w-4' />
+                </span>
+                <span className='ml-0.5'>
+                  {/* Trend values arrive as unrounded floats (YoY deltas):
+                      show one decimal, trimmed of a trailing .0 */}
+                  {trend
+                    ? Math.abs(trend.value).toFixed(1).replace(/\.0$/, '')
+                    : 0}
+                  %
+                </span>
               </span>
-            </span>
-          </div>
+            </div>
+          )}
           {subtext && (
-            <span className='text-kapwa-text-disabled truncate text-xs font-medium'>
+            <span className='text-kapwa-text-support text-xs font-medium'>
               {subtext}
             </span>
           )}

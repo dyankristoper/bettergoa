@@ -15,6 +15,8 @@ export default function DepartmentsPageLayout() {
       sidebar={<DepartmentsSidebar />}
       collapsible={true}
       defaultCollapsed={isDeepPage}
+      contentVariant={isDeepPage ? 'plain' : 'card'}
+      nested
     >
       <Outlet />
     </SidebarLayout>

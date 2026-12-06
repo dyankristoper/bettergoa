@@ -16,7 +16,6 @@ import {
 import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHeader } from '@/components/layout/PageLayouts';
 import { Badge } from '@/components/ui/Badge';
-import { CardGrid } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { PaginationControls } from '@/components/ui/Pagination';
 import SearchInput from '@/components/ui/SearchInput';
@@ -242,6 +241,7 @@ export default function ProcurementPage() {
   return (
     <div className='animate-in fade-in mx-auto max-w-full space-y-8 px-4 pb-20 duration-500 md:px-8'>
       <ModuleHeader
+        titleAs='h1'
         title='Procurement Transparency'
         description={`Real-time database of bids and awards from the ${lguLabels.fullName}.`}
       >
@@ -266,8 +266,9 @@ export default function ProcurementPage() {
       </ModuleHeader>
 
       {/* --- STATS GRID --- */}
-      <CardGrid columns={4}>
+      <div className='grid grid-cols-2 gap-4 lg:grid-cols-4'>
         <StatCard
+          loading={loading}
           icon={Tags}
           label='Categories'
           value={detailedStats.uniqueCategories}
@@ -276,6 +277,7 @@ export default function ProcurementPage() {
         />
 
         <StatCard
+          loading={loading}
           icon={Briefcase}
           label='Total Value'
           value={
@@ -286,6 +288,7 @@ export default function ProcurementPage() {
         />
 
         <StatCard
+          loading={loading}
           icon={TrendingUp}
           label='Average'
           value={formatPesoAdaptive(detailedStats.averageCost).fullString}
@@ -294,13 +297,14 @@ export default function ProcurementPage() {
         />
 
         <StatCard
+          loading={loading}
           icon={FileText}
           label='Volume'
           value={detailedStats.totalContractCount.toLocaleString()}
           subtext='Total Contracts'
           iconBg='bg-kapwa-bg-surface-raised text-kapwa-text-strong'
         />
-      </CardGrid>
+      </div>
 
       {/* --- RESULTS TABLE --- */}
       {loading ? (
@@ -322,7 +326,7 @@ export default function ProcurementPage() {
         <div className='border-kapwa-border-weak bg-kapwa-bg-surface overflow-hidden rounded-xl border shadow-sm'>
           <div className='overflow-x-auto'>
             <table className='w-full text-left text-sm'>
-              <thead className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-disabled border-b text-xs font-bold tracking-wider uppercase'>
+              <thead className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-support border-b text-xs font-bold tracking-wider uppercase'>
                 <tr>
                   <th className='hidden w-32 px-3 py-3 md:table-cell md:px-6 md:py-4'>
                     Ref ID
@@ -345,7 +349,7 @@ export default function ProcurementPage() {
                     key={row.id}
                     className='group hover:bg-kapwa-bg-surface-raised/50 transition-colors'
                   >
-                    <td className='group-hover:text-kapwa-text-brand text-kapwa-text-disabled hidden px-3 py-3 font-mono text-xs transition-colors md:table-cell md:px-6 md:py-4'>
+                    <td className='group-hover:text-kapwa-text-brand text-kapwa-text-support hidden px-3 py-3 font-mono text-xs transition-colors md:table-cell md:px-6 md:py-4'>
                       {row.reference_id}
                     </td>
                     <td className='px-3 py-3 sm:px-6 sm:py-4'>
@@ -360,7 +364,7 @@ export default function ProcurementPage() {
                           variant={getBusinessCategoryBadgeVariant(
                             row.business_category
                           )}
-                          className='max-w-full text-[9px] sm:h-4 sm:px-1.5 sm:py-0'
+                          className='max-w-full text-xs sm:h-4 sm:px-1.5 sm:py-0'
                         >
                           <span className='truncate max-w-[100px] sm:max-w-[150px]'>
                             {row.business_category}
@@ -368,7 +372,7 @@ export default function ProcurementPage() {
                         </Badge>
                         {row.awardee_name && (
                           <span
-                            className='text-kapwa-text-disabled max-w-[150px] truncate text-xs sm:max-w-[200px]'
+                            className='text-kapwa-text-support max-w-[150px] truncate text-xs sm:max-w-[200px]'
                             title={row.awardee_name}
                           >
                             • {row.awardee_name}
@@ -416,14 +420,14 @@ export default function ProcurementPage() {
         {/* Link 1: Local Analytics */}
         <div className='hover:border-kapwa-border-brand border-kapwa-border-weak bg-kapwa-bg-surface flex h-full flex-col justify-between rounded-xl border p-6 shadow-sm transition-all'>
           <div className='mb-4 flex items-start gap-4'>
-            <div className='bg-kapwa-blue-50 text-kapwa-blue-600 shrink-0 rounded-xl p-3'>
+            <div className='bg-kapwa-bg-brand-weak text-kapwa-text-brand shrink-0 rounded-xl p-3'>
               <BarChart3 className='h-6 w-6' />
             </div>
             <div>
               <h4 className='text-kapwa-text-strong mb-1 font-bold'>
                 Advanced Analytics
               </h4>
-              <p className='text-kapwa-text-disabled text-xs leading-relaxed'>
+              <p className='text-kapwa-text-support text-xs leading-relaxed'>
                 View detailed spending charts, top supplier breakdowns, and
                 historical procurement trends for {lguLabels.name}.
               </p>
@@ -449,7 +453,7 @@ export default function ProcurementPage() {
               <h4 className='text-kapwa-text-strong mb-1 font-bold'>
                 Transparency Dashboard
               </h4>
-              <p className='text-kapwa-text-disabled text-xs leading-relaxed'>
+              <p className='text-kapwa-text-support text-xs leading-relaxed'>
                 Access the full Philippine procurement database to compare local
                 spending against national averages.
               </p>
