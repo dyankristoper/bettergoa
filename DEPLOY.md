@@ -3,6 +3,11 @@
 BetterGoa runs on Vercel at https://bettergoa.vercel.app. Vercel builds and
 deploys every push through its Git integration. GitHub Actions only run checks.
 
+| Environment | Branch    | URL                                       | Access  |
+| ----------- | --------- | ----------------------------------------- | ------- |
+| Production  | `main`    | https://bettergoa.vercel.app              | Public  |
+| Staging     | `staging` | https://staging-bettergoa.vercel.app      | Private |
+
 ## Vercel project settings
 
 `vercel.json` already sets most of these. Check them when you create the project:
