@@ -79,7 +79,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-border-kapwa-border-weak, currentcolor);
+    border-color: var(--color-kapwa-border-weak, currentcolor);
   }
 
   body {
@@ -114,7 +114,7 @@
   line-height: 1.5 !important;
   font-family: var(--font-kapwa-sans) !important;
   font-size: 14px !important;
-  color: var(--color-text-kapwa-text-support) !important;
+  color: var(--color-kapwa-text-support) !important;
   padding: 16px;
   min-width: 280px;
 }
@@ -125,7 +125,7 @@
 }
 
 .leaflet-popup-close-button {
-  color: var(--color-text-kapwa-text-disabled) !important;
+  color: var(--color-kapwa-text-support) !important;
   padding: 8px !important;
 }
 
