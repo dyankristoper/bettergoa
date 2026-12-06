@@ -82,9 +82,9 @@ export default function MunicipalCommitteesPage() {
         />
       ) : (
         <div className='grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3'>
-          {filteredCommittees.map((committee, index) => (
+          {filteredCommittees.map(committee => (
             <Card
-              key={index}
+              key={committee.committee}
               hover
               className='border-kapwa-border-weak flex h-full flex-col shadow-xs'
             >
@@ -129,9 +129,9 @@ export default function MunicipalCommitteesPage() {
                       </p>
                     </div>
                     <div className='space-y-1.5'>
-                      {committee.members.map((member, i) => (
+                      {committee.members.map(member => (
                         <div
-                          key={i}
+                          key={member.name}
                           className='flex items-center justify-between gap-2'
                         >
                           <p className='text-kapwa-text-support truncate text-[11px] font-medium'>

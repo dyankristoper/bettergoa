@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 
-import * as LucideIcons from 'lucide-react';
+import { weatherIcons } from '@/lib/dataIcons';
 
 import {
   WEATHER_UNAVAILABLE_MESSAGE,
@@ -16,7 +16,7 @@ const WeatherPage: FC = () => {
 
   // Function to get weather icon component
   const getWeatherIcon = (iconName: string, size = 'h-8 w-8') => {
-    const Icon = LucideIcons[iconName as keyof typeof LucideIcons];
+    const Icon = weatherIcons[iconName];
     return Icon ? <Icon className={size} /> : null;
   };
 

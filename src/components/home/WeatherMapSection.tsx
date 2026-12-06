@@ -233,11 +233,11 @@ export default function WeatherMapSection() {
 
                   {/* Bottom: Hourly forecast */}
                   <div className='flex justify-between gap-2'>
-                    {hourlyForecast.map((h, idx) => {
+                    {hourlyForecast.map(h => {
                       const IconComp = lucideIconMap[h.icon] || Sun;
                       return (
                         <div
-                          key={idx}
+                          key={h.hour}
                           className='hover:bg-kapwa-bg-surface-brand bg-kapwa-bg-hover flex w-full flex-col items-center gap-1.5 rounded-xl p-2 transition-all duration-200 hover:-translate-y-0.5 sm:flex-1 sm:p-3'
                         >
                           <IconComp className='text-kapwa-text-brand h-6 w-6' />

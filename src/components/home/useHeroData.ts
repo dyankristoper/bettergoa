@@ -1,9 +1,6 @@
-import { useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import Fuse from 'fuse.js';
-
-import servicesData from '@/data/services/services.json';
-import mergedServicesData from '@/data/citizens-charter/merged-services.json';
+import type Fuse from 'fuse.js';
 
 export interface SearchableService {
   slug: string;
@@ -33,36 +30,69 @@ const SEARCH_KEYS = [
   'subcategory.name',
 ];
 
-function pickFeatured(services: FeaturedService[]): FeaturedService[] {
-  return services.filter(s => s.plainLanguageName).slice(0, FEATURED_COUNT);
+let searchIndexPromise: Promise<Fuse<SearchableService>> | null = null;
+
+function loadSearchIndex(): Promise<Fuse<SearchableService>> {
+  searchIndexPromise ??= Promise.all([
+    import('fuse.js'),
+    import('@/data/services/services.json'),
+  ]).then(
+    ([{ default: FuseClass }, { default: services }]) =>
+      new FuseClass(services as SearchableService[], {
+        keys: SEARCH_KEYS,
+        threshold: 0.3,
+      })
+  );
+  return searchIndexPromise;
+}
+
+async function loadFeaturedServices(): Promise<FeaturedService[]> {
+  const { default: services } =
+    await import('@/data/citizens-charter/merged-services.json');
+  return (services as FeaturedService[])
+    .filter(s => s.plainLanguageName)
+    .slice(0, FEATURED_COUNT);
 }
 
 export function useServiceSearch(query: string) {
-  const fuse = useMemo(
-    () =>
-      new Fuse(servicesData as SearchableService[], {
-        keys: SEARCH_KEYS,
-        threshold: 0.3,
-      }),
-    []
-  );
+  const [fuse, setFuse] = useState<Fuse<SearchableService> | null>(null);
+
+  const prepare = useCallback(() => {
+    if (fuse) return;
+    loadSearchIndex()
+      .then(setFuse)
+      .catch(() => {
+        searchIndexPromise = null;
+      });
+  }, [fuse]);
 
   const results = useMemo(
-    () => (query.trim() ? fuse.search(query).map(r => r.item) : []),
+    () => (fuse && query.trim() ? fuse.search(query).map(r => r.item) : []),
     [query, fuse]
   );
 
   return {
-    ready: true,
+    ready: fuse !== null,
     results,
     visibleResults: results.slice(0, MAX_RESULTS),
-    prepare: () => {},
+    prepare,
   };
 }
 
 export function useFeaturedServices(): FeaturedService[] {
-  return useMemo(
-    () => pickFeatured(mergedServicesData as FeaturedService[]),
-    []
-  );
+  const [featured, setFeatured] = useState<FeaturedService[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    loadFeaturedServices()
+      .then(result => {
+        if (active) setFeatured(result);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return featured;
 }

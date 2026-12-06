@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import { LucideIcon, UserIcon } from 'lucide-react';
 
 import { Badge } from '@/components/ui/Badge';
@@ -14,7 +16,7 @@ interface OfficialCardProps {
   icon: LucideIcon;
 }
 
-export function OfficialCard({
+export const OfficialCard = memo(function OfficialCard({
   official,
   role,
   icon: Icon,
@@ -44,7 +46,7 @@ export function OfficialCard({
       </CardContent>
     </Card>
   );
-}
+});
 
 interface PunongBarangayCardProps {
   official: {

@@ -44,15 +44,15 @@ const CriticalHotlinesWidget: FC<CriticalHotlinesWidgetProps> = ({
 
       <div className='p-4'>
         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
-          {displayedHotlines.map((hotline, index) => (
-            <div key={index} className='flex flex-col'>
+          {displayedHotlines.map(hotline => (
+            <div key={hotline.name} className='flex flex-col'>
               <span className='font-medium text-kapwa-text-strong'>
                 {hotline.name}
               </span>
               <div className='mt-1 space-y-1'>
-                {hotline.numbers.map((number, idx) => (
+                {hotline.numbers.map(number => (
                   <a
-                    key={idx}
+                    key={number}
                     href={`tel:${number.replace(/\D/g, '')}`}
                     className='flex items-center text-kapwa-text-info hover:underline'
                   >

@@ -83,7 +83,7 @@ export default function TimelineSection() {
               <div className='space-y-6'>
                 {visibleHistory.map((event, idx) => (
                   <div
-                    key={idx}
+                    key={`${event.year}-${event.title}`}
                     className='relative pl-12 duration-300 group animate-in fade-in slide-in-from-left-4'
                     style={{ animationDelay: `${idx * 50}ms` }}
                   >
@@ -118,7 +118,7 @@ export default function TimelineSection() {
                 const Icon = ICON_MAP[item.icon] || Waves;
                 return (
                   <div
-                    key={idx}
+                    key={item.title}
                     className='duration-300 group animate-in fade-in slide-in-from-right-4'
                     style={{ animationDelay: `${idx * 50}ms` }}
                   >
