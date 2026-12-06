@@ -9,20 +9,12 @@ import {
   useCallback,
 } from 'react';
 
-import { HomeIcon } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 
 import { cn } from '@/lib/utils';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types/components';
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../navigation/Breadcrumb';
+import { BreadcrumbTrail } from '../navigation/Breadcrumb';
 
 // ============================================================================
 // TYPES
@@ -60,6 +52,8 @@ export interface PageHeaderProps {
   description?: string;
   /** Header variant */
   variant?: 'hero' | 'centered' | 'compact';
+  /** Element for the title; use 'p' when the page below owns the h1 */
+  titleAs?: 'h1' | 'p';
   /** Optional action buttons/inputs */
   actions?: ReactNode;
   /** Optional custom breadcrumb element */
@@ -336,6 +330,7 @@ export function PageHeader({
   title,
   description,
   variant = 'centered',
+  titleAs: Title = 'h1',
   actions,
   breadcrumbs,
   badges,
@@ -351,57 +346,25 @@ export function PageHeader({
     if (breadcrumbs) return breadcrumbs;
     if (!autoBreadcrumbs) return null;
 
-    return (
-      <Breadcrumb className='mb-4'>
-        <BreadcrumbList>
-          {generatedBreadcrumbs.map((crumb, index) => {
-            const isLast = index === generatedBreadcrumbs.length - 1;
-            return (
-              <div key={crumb.href} className='flex gap-2 items-center'>
-                {index === 0 ? (
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href={crumb.href}>
-                      <HomeIcon className='w-4 h-4' />
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                ) : (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      {isLast ? (
-                        <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
-                      ) : (
-                        <BreadcrumbLink href={crumb.href}>
-                          {crumb.label}
-                        </BreadcrumbLink>
-                      )}
-                    </BreadcrumbItem>
-                  </>
-                )}
-              </div>
-            );
-          })}
-        </BreadcrumbList>
-      </Breadcrumb>
-    );
+    return <BreadcrumbTrail items={generatedBreadcrumbs} className='mb-4' />;
   }, [generatedBreadcrumbs, autoBreadcrumbs, breadcrumbs]);
 
   if (variant === 'hero') {
     return (
       <header
         className={cn(
-          'py-12 bg-linear-to-b from-kapwa-bg-surface-raised to-kapwa-bg-surface md:py-16',
+          'py-12 bg-kapwa-bg-surface md:py-16',
           'duration-700 animate-in fade-in',
           className
         )}
       >
         <div className='container px-4 mx-auto'>
           <div className='flex flex-col items-center text-center'>
-            <h1 className='mb-4 font-bold tracking-tight text-kapwa-text-strong kapwa-heading-xl'>
+            <Title className='mb-4 font-bold tracking-tight text-kapwa-text-strong kapwa-heading-xl'>
               {title}
-            </h1>
+            </Title>
             {description && (
-              <p className='mx-auto max-w-2xl text-sm leading-relaxed text-kapwa-text-disabled md:text-base'>
+              <p className='mx-auto max-w-2xl text-sm leading-relaxed text-kapwa-text-support md:text-base'>
                 {description}
               </p>
             )}
@@ -425,11 +388,11 @@ export function PageHeader({
         <div className='container px-4 mx-auto'>
           <div className='flex flex-col items-center text-center'>
             {breadcrumbContent}
-            <h1 className='mb-4 font-bold tracking-tight text-kapwa-text-strong kapwa-heading-xl'>
+            <Title className='mb-4 font-bold tracking-tight text-kapwa-text-strong kapwa-heading-xl'>
               {title}
-            </h1>
+            </Title>
             {description && (
-              <p className='mx-auto max-w-2xl text-sm leading-relaxed text-kapwa-text-disabled md:text-base'>
+              <p className='mx-auto max-w-2xl text-sm leading-relaxed text-kapwa-text-support md:text-base'>
                 {description}
               </p>
             )}
@@ -453,11 +416,11 @@ export function PageHeader({
         {breadcrumbContent}
         <div className='flex flex-col gap-4 justify-between md:flex-row md:items-start'>
           <div className='max-w-2xl'>
-            <h1 className='font-extrabold tracking-tight text-kapwa-text-strong kapwa-heading-xl'>
+            <Title className='font-extrabold tracking-tight text-kapwa-text-strong kapwa-heading-xl'>
               {title}
-            </h1>
+            </Title>
             {description && (
-              <p className='mt-1 text-sm text-kapwa-text-disabled md:text-base'>
+              <p className='mt-1 text-sm text-kapwa-text-support md:text-base'>
                 {description}
               </p>
             )}
