@@ -15,7 +15,10 @@ import {
 } from 'lucide-react';
 
 import { config } from '@/lib/lguConfig';
+import { cn } from '@/lib/utils';
 import { SEO } from '@/components/layout/SEO';
+
+const portalName = config.portal.name;
 
 const ContactUs: FC = () => {
   const allContactMethods = [
@@ -40,7 +43,7 @@ const ContactUs: FC = () => {
     {
       icon: <UsersIcon className='h-8 w-8' />,
       title: 'Volunteer With Us',
-      description: 'Help us build better digital services for Filipinos',
+      description: `Help us build better digital services for ${config.lgu.name}`,
       contact: 'Become a Volunteer',
       action: '/join-us',
       color: 'bg-kapwa-bg-brand-weak text-kapwa-text-brand',
@@ -58,15 +61,14 @@ const ContactUs: FC = () => {
 
   const faqs = [
     {
-      question: 'How can I volunteer for BetterGov?',
+      question: `How can I volunteer for ${portalName}?`,
       answer:
-        'We welcome volunteers with various skills! Check out our Join Us page to see current opportunities and fill out our volunteer form.',
+        'We welcome volunteers with various skills. Check out our Join Us page to see current opportunities.',
       link: { text: 'Join Us page', href: '/join-us' },
     },
     {
-      question: 'Is BetterGov affiliated with the Philippine government?',
-      answer:
-        'No, BetterGov is an independent volunteer-led initiative. We work alongside government agencies but are not officially part of the Philippine government.',
+      question: `Is ${portalName} affiliated with the government?`,
+      answer: `No. ${portalName} is an independent, volunteer-led initiative. It is not an official LGU website; the official site of the ${config.lgu.fullName} is goa.gov.ph.`,
     },
     {
       question: 'How do I report a bug or request a feature?',
@@ -78,12 +80,11 @@ const ContactUs: FC = () => {
       },
     },
     {
-      question: 'Can I use BetterGov content for my project?',
-      answer:
-        'Yes! BetterGov is released under Creative Commons CC0, meaning our content is in the public domain and can be used freely for any purpose.',
+      question: `Can I use ${portalName} content for my project?`,
+      answer: `Yes. ${portalName} is released under Creative Commons CC0, meaning our content is in the public domain and can be used freely for any purpose.`,
     },
     {
-      question: 'Where does the data on BetterGov come from?',
+      question: `Where does the data on ${portalName} come from?`,
       answer:
         'Our data is aggregated from various publicly available government sources. We use custom scripts and tools to collect, process, and display this information in a way that is easy for citizens to access and understand.',
     },
@@ -104,8 +105,11 @@ const ContactUs: FC = () => {
         <div className='bg-kapwa-bg-surface border-kapwa-border-weak mt-4 rounded-lg border p-6 shadow-xs md:p-8 md:py-16'>
           <div className='mx-auto max-w-4xl text-center'>
             <div className='mb-6 flex justify-center'>
-              <div className='bg-kapwa-bg-info-weak rounded-full p-4'>
-                <HeartHandshakeIcon className='text-kapwa-text-info h-12 w-12' />
+              <div className='bg-kapwa-bg-brand-weak rounded-full p-4'>
+                <HeartHandshakeIcon
+                  aria-hidden='true'
+                  className='text-kapwa-text-brand h-12 w-12'
+                />
               </div>
             </div>
             <h1 className='text-kapwa-text-strong kapwa-heading-xl font-extrabold'>
@@ -113,15 +117,20 @@ const ContactUs: FC = () => {
             </h1>
             <p className='text-kapwa-text-support mx-auto mb-8 max-w-3xl text-lg md:text-xl'>
               We&apos;re a passionate community of volunteers, developers, and
-              designers dedicated to improving digital public services in the
-              Philippines. Whether you have a question, a suggestion, or want to
-              join our mission, we&apos;d love to hear from you.
+              designers dedicated to improving digital public services in{' '}
+              {config.lgu.name}. Whether you have a question, a suggestion, or
+              want to join our mission, we&apos;d love to hear from you.
             </p>
           </div>
         </div>
 
         {/* Contact Methods Grid */}
-        <div className='mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4'>
+        <div
+          className={cn(
+            'mt-8 grid grid-cols-1 gap-6 md:grid-cols-2',
+            contactMethods.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+          )}
+        >
           {contactMethods.map((method, index) => (
             <div
               key={index}
@@ -130,9 +139,9 @@ const ContactUs: FC = () => {
               <div className={`${method.color} mb-4 w-fit rounded-lg p-3`}>
                 {method.icon}
               </div>
-              <h3 className='text-kapwa-text-strong mb-2 text-lg font-semibold'>
+              <h2 className='text-kapwa-text-strong mb-2 text-lg font-semibold'>
                 {method.title}
-              </h3>
+              </h2>
               <p className='text-kapwa-text-support mb-4 text-sm'>
                 {method.description}
               </p>
@@ -162,7 +171,7 @@ const ContactUs: FC = () => {
                 Frequently Asked Questions
               </h2>
               <p className='text-kapwa-text-support'>
-                Find answers to common questions about BetterGov
+                Find answers to common questions about {portalName}
               </p>
             </div>
 
@@ -171,15 +180,16 @@ const ContactUs: FC = () => {
                 <div key={index} className='rounded-lg border'>
                   <button
                     onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                    aria-expanded={openFaq === index}
                     className='flex w-full items-center justify-between p-4 text-left'
                   >
-                    <h3 className='text-kapwa-text-support flex-1 font-semibold'>
+                    <h3 className='text-kapwa-text-strong flex-1 font-semibold'>
                       {faq.question}
                     </h3>
                     {openFaq === index ? (
-                      <ChevronUpIcon className='text-kapwa-text-disabled h-5 w-5' />
+                      <ChevronUpIcon className='text-kapwa-text-support h-5 w-5' />
                     ) : (
-                      <ChevronDownIcon className='text-kapwa-text-disabled h-5 w-5' />
+                      <ChevronDownIcon className='text-kapwa-text-support h-5 w-5' />
                     )}
                   </button>
                   {openFaq === index && (
@@ -191,7 +201,7 @@ const ContactUs: FC = () => {
                             {' '}
                             <Link
                               to={faq.link.href}
-                              className='text-kapwa-text-info font-medium hover:text-kapwa-text-link-hover'
+                              className='text-kapwa-text-link hover:text-kapwa-text-link-hover font-medium underline underline-offset-2'
                               target={
                                 faq.link.href.startsWith('http')
                                   ? '_blank'
@@ -217,23 +227,22 @@ const ContactUs: FC = () => {
           </div>
         </div>
 
-        {/* Call to Action */}
-        <div className='from-kapwa-brand-600 to-kapwa-purple-600 bg-linear-to-r mt-8 rounded-lg p-8 text-center'>
-          <h3 className='text-kapwa-text-inverse mb-4 kapwa-heading-md font-bold'>
-            Ready to Make a Difference?
-          </h3>
-          <p className='text-kapwa-text-inverse/80 mx-auto mb-6 max-w-2xl'>
+        <section className='bg-kapwa-bg-brand-default mt-8 rounded-lg p-8 text-center'>
+          <h2 className='text-kapwa-text-inverse kapwa-heading-md mb-3 font-bold'>
+            Get involved
+          </h2>
+          <p className='text-kapwa-text-inverse mx-auto mb-6 max-w-2xl text-base'>
             Join our community of volunteers building better digital services
-            for the Philippines.
+            for {config.lgu.name}.
           </p>
           <Link
             to='/join-us'
-            className='bg-kapwa-bg-surface text-kapwa-text-info hover:bg-kapwa-bg-surface-raised inline-flex items-center rounded-lg px-6 py-3 font-semibold transition-colors'
+            className='bg-kapwa-bg-surface text-kapwa-text-brand hover:bg-kapwa-bg-brand-weak inline-flex min-h-12 items-center rounded-lg px-6 py-3 font-semibold transition-colors'
           >
             Become a Volunteer
-            <ArrowRightIcon className='ml-2 h-5 w-5' />
+            <ArrowRightIcon aria-hidden='true' className='ml-2 h-5 w-5' />
           </Link>
-        </div>
+        </section>
       </div>
     </div>
   );
