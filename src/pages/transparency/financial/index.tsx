@@ -259,8 +259,8 @@ function FinancialDashboard() {
               Verified Audit
             </Badge>
             <Badge variant='slate'>FY {selectedYear}</Badge>
-            <div className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-disabled flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[10px] font-bold tracking-widest uppercase'>
-              <Info className='text-kapwa-text-disabled h-3.5 w-3.5' />
+            <div className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-support flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[10px] font-bold tracking-widest uppercase'>
+              <Info className='text-kapwa-text-support h-3.5 w-3.5' />
               <span>Millions (PHP)</span>
             </div>
           </div>
@@ -268,7 +268,7 @@ function FinancialDashboard() {
             <BarChart2Icon className='h-8 w-8 text-kapwa-text-success' />
             Financial Performance
           </h1>
-          <p className='text-kapwa-text-disabled max-w-xl text-sm leading-relaxed font-medium'>
+          <p className='text-kapwa-text-support max-w-xl text-sm leading-relaxed font-medium'>
             Independent visualization of the municipal budget, including current
             operating income and expenditures.
           </p>
@@ -336,7 +336,7 @@ function FinancialDashboard() {
       <footer className='pt-10 text-center'>
         <div className='border-kapwa-border-weak bg-kapwa-bg-surface inline-flex items-center gap-2 rounded-full border px-4 py-2 shadow-sm'>
           <ShieldCheck className='h-4 w-4 text-kapwa-text-success' />
-          <span className='text-kapwa-text-disabled text-[10px] font-bold tracking-widest uppercase'>
+          <span className='text-kapwa-text-support text-[10px] font-bold tracking-widest uppercase'>
             Source: LGU SRE via BLGF and Full Disclosure Policy Portal
           </span>
         </div>

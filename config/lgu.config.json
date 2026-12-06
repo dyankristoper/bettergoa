@@ -8,8 +8,8 @@
     "region": "Region V",
     "regionCode": "Bicol Region",
     "type": "municipality",
-    "officialWebsite": "https://goa.gov.ph",
-    "provinceWebsite": "https://camarinessur.gov.ph"
+    "officialWebsite": "https://www.facebook.com/lgugoaofficial",
+    "provinceWebsite": "https://camarinessur.gov.ph/"
   },
   "portal": {
     "name": "BetterGoa",
@@ -29,7 +29,7 @@
     "appleTouchIconPath": "/logos/png/goa-banner-inverted.png",
     "githubUrl": "https://github.com/dyankristoper/bettergoa",
     "discordUrl": "",
-    "facebookUrl": "",
+    "facebookUrl": "https://www.facebook.com/lgugoaofficial",
     "contactEmail": "volunteers@bettergov.ph"
   },
   "location": {

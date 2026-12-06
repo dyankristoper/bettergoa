@@ -149,7 +149,7 @@ export const footerNavigation = {
       title: 'Resources',
       links: [
         {
-          label: `${config.lgu.name} Gov.ph`,
+          label: `${config.lgu.name} Official Page`,
           href: config.lgu.officialWebsite,
           target: '_blank',
         },
@@ -164,7 +164,7 @@ export const footerNavigation = {
           target: '_blank',
         },
         {
-          label: `Province of ${config.lgu.province}`,
+          label: `${config.lgu.province} Official Page`,
           href: config.lgu.provinceWebsite,
           target: '_blank',
         },
@@ -189,5 +189,5 @@ export const footerNavigation = {
       href: config.portal.githubUrl,
       target: '_blank',
     },
-  ],
+  ].filter(link => link.href),
 };

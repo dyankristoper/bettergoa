@@ -62,7 +62,7 @@ export default function ServicesLayout() {
     <SidebarLayout
       collapsible={true}
       defaultCollapsed={!isIndexPage}
-      // Unified header using PageHeader component
+      contentVariant={isIndexPage ? 'card' : 'plain'}
       headerNode={
         isIndexPage ? (
           <PageHeader
@@ -78,14 +78,7 @@ export default function ServicesLayout() {
               />
             }
           />
-        ) : (
-          <PageHeader
-            variant='compact'
-            title='Service Directory'
-            description='Browse requirements and procedures.'
-            autoBreadcrumbs={true}
-          />
-        )
+        ) : undefined
       }
       sidebar={
         <ServicesSidebar

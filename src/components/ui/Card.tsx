@@ -203,7 +203,7 @@ export const CardFooter = ({
  * - Fixed height of 192px (h-48)
  * - Uses object-cover for proper image scaling
  * - Lazy loading enabled for performance
- * - Fallback alt text provided for accessibility
+ * - Treated as decorative (empty alt) unless an alt is passed
  */
 export const CardImage = ({
   className,
@@ -217,7 +217,7 @@ export const CardImage = ({
       )}
       loading='lazy'
       {...props}
-      alt={props.alt || 'Card visualization'}
+      alt={props.alt ?? ''}
     />
   </div>
 );
@@ -258,7 +258,7 @@ export const CardAvatar = ({
   return (
     <div
       className={cn(
-        'bg-kapwa-bg-surface-raised text-kapwa-text-disabled flex shrink-0 items-center justify-center rounded-2xl font-black uppercase shadow-inner',
+        'bg-kapwa-bg-surface-raised text-kapwa-text-support flex shrink-0 items-center justify-center rounded-2xl font-black uppercase shadow-inner',
         sizes[size],
         className
       )}
@@ -388,7 +388,7 @@ export const CardContactInfo = ({
       {contact.address && (
         <div className='flex items-start gap-2'>
           <MapPinIcon
-            className={cn('text-kapwa-text-disabled mt-0.5 shrink-0', iconSize)}
+            className={cn('text-kapwa-text-support mt-0.5 shrink-0', iconSize)}
             aria-hidden='true'
           />
           <span className='leading-snug'>{contact.address}</span>
@@ -397,7 +397,7 @@ export const CardContactInfo = ({
       {contact.phone && (
         <div className='flex items-start gap-2'>
           <PhoneIcon
-            className={cn('text-kapwa-text-disabled mt-0.5 shrink-0', iconSize)}
+            className={cn('text-kapwa-text-support mt-0.5 shrink-0', iconSize)}
             aria-hidden='true'
           />
           <span className='font-medium tabular-nums'>
@@ -408,7 +408,7 @@ export const CardContactInfo = ({
       {contact.email && (
         <div className='flex items-start gap-2'>
           <MailIcon
-            className={cn('text-kapwa-text-disabled mt-0.5 shrink-0', iconSize)}
+            className={cn('text-kapwa-text-support mt-0.5 shrink-0', iconSize)}
             aria-hidden='true'
           />
           <a
@@ -422,7 +422,7 @@ export const CardContactInfo = ({
       {contact.website && (
         <div className='flex items-start gap-2'>
           <ExternalLinkIcon
-            className={cn('text-kapwa-text-disabled mt-0.5 shrink-0', iconSize)}
+            className={cn('text-kapwa-text-support mt-0.5 shrink-0', iconSize)}
             aria-hidden='true'
           />
           <a

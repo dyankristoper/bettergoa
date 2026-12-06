@@ -101,14 +101,16 @@ interface HitProps {
 
 const Hit: FC<HitProps> = ({ hit }) => {
   const title = hit.service || hit.name || hit.office_name || hit.office;
-  const link = hit.url || `/directory/${hit.slug}`;
+  const link = hit.url || `/services/${hit.slug}`;
+  const isExternal = Boolean(hit.url);
 
   return (
     <article className='hit-item border-kapwa-border-weak hover:bg-kapwa-bg-surface-raised border-b p-4'>
       <a
         href={link}
-        target='_blank'
-        rel='noopener noreferrer'
+        {...(isExternal
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {})}
         className='block'
       >
         <h2 className='text-kapwa-text-info text-lg font-semibold hover:underline'>
@@ -227,7 +229,7 @@ const MeilisearchInstantSearch: FC = () => {
               submit:
                 'absolute top-0 right-0 h-full px-3 text-kapwa-text-strong hover:text-kapwa-text-info',
               reset:
-                'absolute top-0 right-8 h-full px-3 text-kapwa-text-disabled hover:text-kapwa-text-support',
+                'absolute top-0 right-8 h-full px-3 text-kapwa-text-support hover:text-kapwa-text-support',
             }}
           />
 

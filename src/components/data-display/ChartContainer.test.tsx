@@ -344,7 +344,7 @@ describe('ChartContainer Component', () => {
     it('sets font size from CHART_THEME', () => {
       render(<ChartContainer title='Test'>{mockChart}</ChartContainer>);
       const container = screen.getByTestId('responsive-container');
-      expect(container).toHaveStyle({ fontSize: '10px' });
+      expect(container).toHaveStyle({ fontSize: '12px' });
     });
 
     it('sets width to 100%', () => {
@@ -448,7 +448,7 @@ describe('ResponsiveChart Component', () => {
     it('sets font size from CHART_THEME', () => {
       render(<ResponsiveChart height={300}>{mockChart}</ResponsiveChart>);
       const container = screen.getByTestId('responsive-container');
-      expect(container).toHaveStyle({ fontSize: '10px' });
+      expect(container).toHaveStyle({ fontSize: '12px' });
     });
   });
 

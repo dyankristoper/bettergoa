@@ -65,16 +65,18 @@
   --color-primary-800: #5b1410;
   --color-primary-900: #48110c;
 
+  /* Links and focus follow the brand. brand-600 on white 9.32:1, 700 11.42:1. */
+  --color-kapwa-text-link: var(--color-kapwa-brand-600);
+  --color-kapwa-text-link-hover: var(--color-kapwa-brand-700);
+  --color-kapwa-text-link-visited: var(--color-kapwa-brand-800);
+  --color-kapwa-border-focus: var(--color-kapwa-brand-600);
+
   --color-kapwa-bg-danger-hover: var(--color-kapwa-red-600);
   --color-kapwa-bg-danger-active: var(--color-kapwa-red-800);
 }
 
 :root {
-  --font-kapwa-sans:
-    'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    sans-serif;
-  --font-kapwa-mono:
-    'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --site-header-height: 6.5rem;
 }
 
 @layer base {
@@ -83,7 +85,27 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-border-kapwa-border-weak, currentcolor);
+    border-color: var(--color-kapwa-border-weak, currentcolor);
+    /* Kapwa's base sets a 50% grey outline that transition-colors fades from on focus. */
+    outline-color: var(--color-kapwa-border-brand);
+  }
+
+  body {
+    font-family: var(--font-kapwa-sans);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-kapwa-mono);
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--site-header-height) + 1rem);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-kapwa-border-brand);
+    outline-offset: 2px;
   }
 }
 
@@ -98,9 +120,9 @@
 .leaflet-popup-content {
   margin: 0 !important;
   line-height: 1.5 !important;
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-kapwa-sans) !important;
   font-size: 14px !important;
-  color: var(--color-text-kapwa-text-support) !important;
+  color: var(--color-kapwa-text-support) !important;
   padding: 16px;
   min-width: 280px;
 }
@@ -111,7 +133,7 @@
 }
 
 .leaflet-popup-close-button {
-  color: var(--color-text-kapwa-text-disabled) !important;
+  color: var(--color-kapwa-text-support) !important;
   padding: 8px !important;
 }
 

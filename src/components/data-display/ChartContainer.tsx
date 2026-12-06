@@ -81,7 +81,7 @@ export function ChartTooltip({
           ))}
         </div>
 
-        <div className='text-kapwa-text-support mt-2 flex items-center justify-between border-t border-kapwa-border-weak pt-2 text-[9px] font-bold tracking-tight uppercase'>
+        <div className='text-kapwa-text-support mt-2 flex items-center justify-between border-t border-kapwa-border-weak pt-2 text-xs font-bold tracking-tight uppercase'>
           <span>Ranked by Value</span>
           <div className='w-1 h-1 rounded-full bg-kapwa-bg-active' />
         </div>

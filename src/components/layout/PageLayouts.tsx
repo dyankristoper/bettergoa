@@ -1,11 +1,11 @@
 import { ComponentType, ReactNode } from 'react';
 
+import { BreadcrumbTrail } from '@/components/navigation/Breadcrumb';
 import { cn } from '@/lib/utils';
 import type { BreadcrumbItem } from '@/types/components';
 
 /**
  * 1. PageHero: Used in Layout files (centered, large)
- * Matches the "Portal" header style of BetterGov.ph
  */
 
 export function PageHero({
@@ -24,38 +24,16 @@ export function PageHero({
   return (
     <header className='animate-in fade-in flex flex-col justify-center py-8 text-center duration-700 md:py-12'>
       {breadcrumb && breadcrumb.length > 0 && (
-        <nav className='mb-4' aria-label='Breadcrumb'>
-          <ol className='flex items-center justify-center gap-2 text-sm'>
-            {breadcrumb.map((crumb, index) => (
-              <li key={crumb.href} className='flex items-center gap-2'>
-                {index > 0 && (
-                  <span className='text-kapwa-text-weak' aria-hidden='true'>
-                    /
-                  </span>
-                )}
-                <a
-                  href={crumb.href}
-                  className={`${
-                    index === breadcrumb.length - 1
-                      ? 'text-kapwa-text-strong font-medium'
-                      : 'text-kapwa-text-weak hover:text-kapwa-text-link'
-                  }`}
-                  aria-current={
-                    index === breadcrumb.length - 1 ? 'page' : undefined
-                  }
-                >
-                  {crumb.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <BreadcrumbTrail
+          items={breadcrumb}
+          className='mb-4 flex justify-center'
+        />
       )}
       <h1 className='text-kapwa-text-strong mb-4 kapwa-heading-xl font-bold tracking-tight'>
         {title}
       </h1>
       {description && (
-        <p className='text-kapwa-text-on-disabled mx-auto max-w-2xl text-sm leading-relaxed md:text-base'>
+        <p className='text-kapwa-text-support mx-auto max-w-2xl text-sm leading-relaxed md:text-base'>
           {description}
         </p>
       )}
@@ -77,20 +55,22 @@ export function ModuleHeader({
   title,
   description,
   children,
+  titleAs: Title = 'h2',
 }: {
   title: string;
   description?: string;
   children?: ReactNode;
+  titleAs?: 'h1' | 'h2';
 }) {
   return (
     <div className='border-kapwa-border-weak mb-8 border-b pb-6'>
       <div className='flex flex-col justify-between gap-4 md:flex-row md:items-end'>
         <div className='max-w-2xl'>
-          <h2 className='text-kapwa-text-strong kapwa-heading-lg font-extrabold tracking-tight'>
+          <Title className='text-kapwa-text-strong kapwa-heading-lg font-extrabold tracking-tight'>
             {title}
-          </h2>
+          </Title>
           {description && (
-            <p className='text-kapwa-text-disabled mt-1 text-sm md:text-base'>
+            <p className='text-kapwa-text-support mt-1 text-sm md:text-base'>
               {description}
             </p>
           )}
@@ -146,7 +126,7 @@ export function DetailSection({
         )}
       >
         {Icon && <Icon className='text-kapwa-text-brand h-4 w-4' />}
-        <div className='text-kapwa-text-disabled flex flex-1 items-center justify-between text-[10px] font-bold tracking-widest uppercase'>
+        <div className='text-kapwa-text-support flex flex-1 items-center justify-between text-xs font-bold tracking-wide uppercase'>
           {title}
         </div>
       </div>

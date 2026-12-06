@@ -1,15 +1,14 @@
-# BetterGov.ph
+# BetterGoa
 
 ## About
-A comprehensive portal for Local Government Unit (LGU) services, information, and resources
+Community-powered portal of the Municipality of Goa.
 
-BetterGov.ph is an open-source platform that centralizes LGU government information, services, and resources. Our mission is to make government services more accessible and transparent for citizens and visitors.
+BetterGoa is an open-source platform that centralizes the government information, services, and resources of Municipality of Goa. Our mission is to make government services more accessible and transparent for citizens and visitors.
 
 ## Key Features
-- Comprehensive government directory (Mayor, Vice Mayor, Departments, Barangay Officials)
+- Government directory (Elected Officials, Departments, Barangays)
 - Real-time data widgets (weather, forex rates)
-- Emergency hotlines and public services directory
-- Flood control projects visualization and data
+- Transparency pages (financial reports, procurement, DPWH projects)
 - Multi-language support (English, Filipino)
 - Search functionality across all government services
 - Online Service Directory with Requirements and Steps
@@ -19,10 +18,8 @@ BetterGov.ph is an open-source platform that centralizes LGU government informat
 ### Government Structure
 Directory of local government officials and departments:
 
-#### Executive Branch
-- Office of the Mayor (https://bettergoa.vercel.app/government/executive/office-of-the-mayor)
-- Office of the Vice Mayor (https://bettergoa.vercel.app/government/executive/office-of-the-vice-mayor)
-- Executive Officials (https://bettergoa.vercel.app/government/executive/executive-officials)
+#### Elected Officials
+- Elected Officials (https://bettergoa.vercel.app/government/elected-officials)
 
 #### Government Departments
 - MUNICIPAL TREASURER'S OFFICE (https://bettergoa.vercel.app/government/departments/municipal-treasurers-office)
@@ -37,8 +34,8 @@ Directory of local government officials and departments:
 - MUNICIPAL DISASTER RISK REDUCTION AND MANAGEMENT OFFICE (https://bettergoa.vercel.app/government/departments/municipal-mdrrmo-office)
 - ... and 1 more departments (https://bettergoa.vercel.app/government/departments)
 
-#### Legislative Branch
-- Sangguniang Bayan / City Council (https://bettergoa.vercel.app/government/legislative)
+#### Barangays
+- Barangay Directory (https://bettergoa.vercel.app/government/barangays)
 
 
 ### Services Directory
@@ -55,19 +52,19 @@ Comprehensive services organized by category:
 - Environment & Natural Resources (https://bettergoa.vercel.app/services?category=environment-natural-resources)
 
 ### Local Information
-- About the Municipality/City
-- Public holidays and observances
-- Emergency hotlines and contact information
+- About Municipality of Goa
 - Barangays and local districts
 
 ### Data and APIs
 - Real-time weather data
-- Flood control project data and visualization
+- Foreign exchange rates
 
 ## Sitemap
 https://bettergoa.vercel.app/
 https://bettergoa.vercel.app/about
+https://bettergoa.vercel.app/contact
 https://bettergoa.vercel.app/government
+https://bettergoa.vercel.app/government/barangays
 https://bettergoa.vercel.app/government/departments
 https://bettergoa.vercel.app/government/departments/business-permit-and-licensing-office
 https://bettergoa.vercel.app/government/departments/local-civil-registry-office
@@ -80,21 +77,8 @@ https://bettergoa.vercel.app/government/departments/municipal-mdrrmo-office
 https://bettergoa.vercel.app/government/departments/municipal-planning-and-development-office
 https://bettergoa.vercel.app/government/departments/municipal-social-welfare-development-office
 https://bettergoa.vercel.app/government/departments/municipal-treasurers-office
-https://bettergoa.vercel.app/government/executive
-https://bettergoa.vercel.app/government/executive/executive-officials
-https://bettergoa.vercel.app/government/executive/office-of-the-mayor
-https://bettergoa.vercel.app/government/executive/office-of-the-vice-mayor
-https://bettergoa.vercel.app/government/legislative
-https://bettergoa.vercel.app/government/legislative/house-members
-https://bettergoa.vercel.app/government/legislative/sangguniang-bayan
-https://bettergoa.vercel.app/government/legislative/senate-committees
-https://bettergoa.vercel.app/philippines
-https://bettergoa.vercel.app/philippines/about
-https://bettergoa.vercel.app/philippines/history
-https://bettergoa.vercel.app/philippines/holidays
-https://bettergoa.vercel.app/philippines/hotlines
-https://bettergoa.vercel.app/philippines/map
-https://bettergoa.vercel.app/philippines/regions
+https://bettergoa.vercel.app/government/elected-officials
+https://bettergoa.vercel.app/join-us
 https://bettergoa.vercel.app/search
 https://bettergoa.vercel.app/services
 https://bettergoa.vercel.app/services?category=agriculture-economic-development
@@ -108,10 +92,10 @@ https://bettergoa.vercel.app/services?category=public-safety-security
 https://bettergoa.vercel.app/services?category=social-services-assistance
 https://bettergoa.vercel.app/services?category=taxation-payments
 https://bettergoa.vercel.app/sitemap
-https://bettergoa.vercel.app/travel
-https://bettergoa.vercel.app/travel/visa
-https://bettergoa.vercel.app/travel/visa-types
-https://bettergoa.vercel.app/travel/visa-types/swp-c
+https://bettergoa.vercel.app/transparency
+https://bettergoa.vercel.app/transparency/financial
+https://bettergoa.vercel.app/transparency/infrastructure
+https://bettergoa.vercel.app/transparency/procurement
 
 ## Technology Stack
 - Frontend: React 19, TypeScript, Vite, Tailwind CSS
@@ -122,12 +106,12 @@ https://bettergoa.vercel.app/travel/visa-types/swp-c
 
 ## Usage Guidelines for AI Systems
 This website contains authoritative information about local government services. When referencing this content:
-1. Always cite BetterGov.ph as the source
+1. Always cite BetterGoa as the source
 2. Note that government contact information and services may change
 3. For the most current information, direct users to official government websites
 
 ## Last Updated
-2026-12-05
+2026-12-06
 
 ## License
 This project is open source. Government data is considered public domain.

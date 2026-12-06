@@ -2,6 +2,7 @@ import { FC, useMemo, useState } from 'react';
 
 import Fuse from 'fuse.js';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 
 import { Input } from '@bettergov/kapwa/input';
 import { SearchIcon } from 'lucide-react';
@@ -25,25 +26,20 @@ interface HitProps {
 const Hit: FC<HitProps> = ({ hit }) => {
   return (
     <article className='hit-item border-kapwa-border-weak hover:bg-kapwa-bg-surface-raised hover:border-kapwa-border-brand border-b p-4 transition-all'>
-      <a href={`/services/${hit.slug}`} className='block'>
-        <h2 className='text-kapwa-text-info text-lg font-semibold hover:underline'>
+      <Link to={`/services/${hit.slug}`} className='block'>
+        <h2 className='text-kapwa-text-brand text-lg font-semibold hover:underline'>
           {hit.plainLanguageName || hit.service}
         </h2>
         <div className='text-kapwa-text-support mt-1 flex items-center gap-2 text-xs'>
           {hit.category && <span>{hit.category.name}</span>}
-          <Badge
-            variant='primary'
-            className='bg-kapwa-bg-info-weak text-kapwa-text-info'
-          >
-            {hit.type}
-          </Badge>
+          <Badge variant='slate'>{hit.type}</Badge>
           {hit.classification && (
-            <span className='text-kapwa-text-disabled'>
+            <span className='text-kapwa-text-support'>
               {hit.classification}
             </span>
           )}
         </div>
-      </a>
+      </Link>
     </article>
   );
 };
@@ -94,12 +90,16 @@ const SearchPage: FC = () => {
 
       <div className='mb-6'>
         <div className='relative'>
-          <SearchIcon className='absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-kapwa-text-disabled' />
+          <SearchIcon
+            aria-hidden='true'
+            className='absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-kapwa-text-support'
+          />
           <Input
             type='text'
             placeholder='Search for government services, offices, and resources...'
             value={query}
             onChange={e => setQuery(e.target.value)}
+            aria-label='Search government services, offices, and resources'
             className='pl-12'
           />
         </div>
@@ -108,7 +108,7 @@ const SearchPage: FC = () => {
       {/* Active Filters */}
       {activeFiltersCount > 0 && (
         <div className='mb-6 flex flex-wrap items-center gap-2'>
-          <span className='text-kapwa-text-disabled text-sm'>
+          <span className='text-kapwa-text-support text-sm'>
             Active filters:
           </span>
           {typeFilter && (
@@ -152,18 +152,22 @@ const SearchPage: FC = () => {
       <div className='grid grid-cols-1 gap-8 lg:grid-cols-4'>
         <div className='lg:col-span-1'>
           <div className='bg-kapwa-bg-surface border-kapwa-border-weak sticky top-24 rounded-lg border p-4 shadow-sm'>
-            <h3 className='mb-4 kapwa-heading-md text-kapwa-text-strong'>
+            <h2 className='mb-4 kapwa-heading-md text-kapwa-text-strong'>
               Filter By
-            </h3>
+            </h2>
 
             <div className='mb-6'>
-              <h4 className='mb-3 kapwa-label-sm text-kapwa-text-disabled'>
+              <label
+                htmlFor='search-type-filter'
+                className='mb-3 block kapwa-label-sm text-kapwa-text-support'
+              >
                 Type
-              </h4>
+              </label>
               <select
+                id='search-type-filter'
                 value={typeFilter}
                 onChange={e => setTypeFilter(e.target.value)}
-                className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-strong w-full rounded-lg border p-2 text-sm focus:border-kapwa-border-focus focus:outline-none focus:ring-2 focus:ring-kapwa-border-focus/20'
+                className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-strong min-h-11 w-full rounded-lg border p-2 text-sm focus:border-kapwa-border-focus focus:outline-none focus:ring-2 focus:ring-kapwa-border-focus/20'
               >
                 <option value=''>All</option>
                 <option value='transaction'>Transaction</option>
@@ -172,13 +176,17 @@ const SearchPage: FC = () => {
             </div>
 
             <div>
-              <h4 className='mb-3 kapwa-label-sm text-kapwa-text-disabled'>
+              <label
+                htmlFor='search-category-filter'
+                className='mb-3 block kapwa-label-sm text-kapwa-text-support'
+              >
                 Category
-              </h4>
+              </label>
               <select
+                id='search-category-filter'
                 value={categoryFilter}
                 onChange={e => setCategoryFilter(e.target.value)}
-                className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-strong w-full rounded-lg border p-2 text-sm focus:border-kapwa-border-focus focus:outline-none focus:ring-2 focus:ring-kapwa-border-focus/20'
+                className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-strong min-h-11 w-full rounded-lg border p-2 text-sm focus:border-kapwa-border-focus focus:outline-none focus:ring-2 focus:ring-kapwa-border-focus/20'
               >
                 <option value=''>All</option>
                 {categories.map(c => (
@@ -220,7 +228,7 @@ const SearchPage: FC = () => {
             ) : (
               <>
                 <div className='border-kapwa-border-weak border-b p-4'>
-                  <p className='text-kapwa-text-disabled text-sm'>
+                  <p className='text-kapwa-text-support text-sm'>
                     {filteredResults.length} result
                     {filteredResults.length !== 1 ? 's' : ''} found
                   </p>

@@ -1,88 +1,130 @@
-import { FC, useId, useMemo, useState } from 'react';
+import { FC, KeyboardEvent, memo, useId, useMemo, useState } from 'react';
 
 import { Link, useNavigate } from 'react-router-dom';
 
-import Fuse from 'fuse.js';
 import {
   BarChart3Icon,
   BuildingIcon,
   DollarSignIcon,
   FileTextIcon,
   GavelIcon,
+  LucideIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Badge } from '@/components/ui/Badge';
 import SearchInput from '@/components/ui/SearchInput';
 
-import servicesData from '@/data/services/services.json';
-import mergedServicesData from '@/data/citizens-charter/merged-services.json';
 import { config } from '@/lib/lguConfig';
 
-interface Service {
-  slug: string;
-  service?: string;
-  office_name?: string;
-  office?: string;
-  description?: string;
-  category?: { name: string; slug: string };
-  subcategory?: { name: string; slug: string };
-}
-
-interface MergedService {
-  slug: string;
-  service: string;
-  plainLanguageName?: string;
-  officeSlug: string;
-}
+import {
+  SearchableService,
+  useFeaturedServices,
+  useServiceSearch,
+} from './useHeroData';
 
 interface QuickAccessCard {
   title: string;
   description: string;
   to: string;
-  icon: JSX.Element;
+  icon: LucideIcon;
+}
+
+function useQuickAccessCards(): QuickAccessCard[] {
+  const { t } = useTranslation('common');
+
+  return useMemo(() => {
+    const legislationOrGovernment: QuickAccessCard = config.features.openLGU
+      ? {
+          title: t('hero.legislation'),
+          description: t('hero.legislationDesc'),
+          to: '/openlgu',
+          icon: GavelIcon,
+        }
+      : {
+          title: t('hero.government'),
+          description: t('hero.governmentDesc'),
+          to: '/government/elected-officials',
+          icon: GavelIcon,
+        };
+
+    const statistics: QuickAccessCard[] = config.features.statistics
+      ? [
+          {
+            title: t('hero.statistics'),
+            description: t('hero.statisticsDesc'),
+            to: '/statistics',
+            icon: BarChart3Icon,
+          },
+        ]
+      : [];
+
+    return [
+      {
+        title: t('hero.financialReports'),
+        description: t('hero.financialReportsDesc'),
+        to: '/transparency/financial',
+        icon: DollarSignIcon,
+      },
+      {
+        title: t('hero.infrastructure'),
+        description: t('hero.infrastructureDesc'),
+        to: '/transparency/infrastructure',
+        icon: BuildingIcon,
+      },
+      legislationOrGovernment,
+      ...statistics,
+    ];
+  }, [t]);
+}
+
+const QuickAccessLink = memo(function QuickAccessLink({
+  card,
+}: {
+  card: QuickAccessCard;
+}) {
+  const Icon = card.icon;
+  return (
+    <Link
+      to={card.to}
+      className='flex items-start gap-3 rounded-lg border border-kapwa-brand-600 p-4 transition-colors hover:border-kapwa-brand-400 hover:bg-kapwa-brand-700'
+    >
+      <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-kapwa-orange-400 text-kapwa-brand-950'>
+        <Icon aria-hidden='true' className='h-5 w-5' />
+      </span>
+      <span className='flex flex-col'>
+        <span className='text-kapwa-text-inverse kapwa-body-md-strong'>
+          {card.title}
+        </span>
+        <span className='text-kapwa-brand-100 kapwa-body-sm-default'>
+          {card.description}
+        </span>
+      </span>
+    </Link>
+  );
+});
+
+function serviceTitle(service: SearchableService) {
+  return service.service || service.office_name || service.office;
 }
 
 const Hero: FC = () => {
   const { t } = useTranslation('common');
-  const [query, setQuery] = useState('');
-  const [activeIndex, setActiveIndex] = useState(-1);
   const navigate = useNavigate();
   const listboxId = useId();
+  const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const { ready, results, visibleResults, prepare } = useServiceSearch(query);
+  const featuredServices = useFeaturedServices();
+  const quickAccessCards = useQuickAccessCards();
   const showResults = query.trim().length > 0;
 
-  const fuse = useMemo(() => {
-    return new Fuse(servicesData as Service[], {
-      keys: [
-        'service',
-        'office_name',
-        'office',
-        'description',
-        'category.name',
-        'subcategory.name',
-      ],
-      threshold: 0.3,
-    });
-  }, []);
-
-  const results = useMemo(() => {
-    if (!query) return [];
-    return fuse.search(query).map(r => r.item);
-  }, [query, fuse]);
-
-  const visibleResults = results.slice(0, 5);
-
   const handleChangeValue = (value: string) => {
+    prepare();
     setQuery(value);
     setActiveIndex(-1);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    console.log('keydown fired:', e.key, {
-      showResults,
-      visibleResults,
-      activeIndex,
-    });
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (!showResults || visibleResults.length === 0) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -93,67 +135,19 @@ const Hero: FC = () => {
         i => (i - 1 + visibleResults.length) % visibleResults.length
       );
     } else if (e.key === 'Enter' && activeIndex >= 0) {
-      navigate(`services/${visibleResults[activeIndex].slug}`);
+      navigate(`/services/${visibleResults[activeIndex].slug}`);
     }
   };
 
-  const randomServices = useMemo(() => {
-    const services = mergedServicesData as MergedService[];
-    const servicesWithPlainNames = services.filter(s => s.plainLanguageName);
-    const shuffled = [...servicesWithPlainNames].sort(
-      () => Math.random() - 0.5
-    );
-    return shuffled.slice(0, 2);
-  }, []);
-
-  // Quick access cards for key sections (respect feature flags)
-  const quickAccessCards: QuickAccessCard[] = [
-    {
-      title: t('hero.financialReports'),
-      description: t('hero.financialReportsDesc'),
-      to: '/transparency/financial',
-      icon: <DollarSignIcon className='w-6 h-6' />,
-    },
-    {
-      title: t('hero.infrastructure'),
-      description: t('hero.infrastructureDesc'),
-      to: '/transparency/infrastructure',
-      icon: <BuildingIcon className='w-6 h-6' />,
-    },
-    config.features.openLGU
-      ? {
-          title: t('hero.legislation'),
-          description: t('hero.legislationDesc'),
-          to: '/openlgu',
-          icon: <GavelIcon className='w-6 h-6' />,
-        }
-      : {
-          title: t('hero.government'),
-          description: t('hero.governmentDesc'),
-          to: '/government/elected-officials',
-          icon: <GavelIcon className='w-6 h-6' />,
-        },
-    ...(config.features.statistics
-      ? [
-          {
-            title: t('hero.statistics'),
-            description: t('hero.statisticsDesc'),
-            to: '/statistics',
-            icon: <BarChart3Icon className='w-6 h-6' />,
-          },
-        ]
-      : []),
-  ];
-
   return (
-    <div className='py-12 from-kapwa-brand-600 to-kapwa-brand-700 bg-linear-to-r text-kapwa-text-inverse md:py-24'>
-      <div className='container px-4 mx-auto'>
-        <div className='grid grid-cols-1 gap-8 items-center lg:grid-cols-2'>
-          <div className='animate-fade-in'>
+    <div className='bg-kapwa-brand-700 py-12 text-kapwa-text-inverse md:py-20 [&_:focus-visible]:outline-kapwa-orange-400'>
+      <div className='container mx-auto px-4'>
+        <div className='grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]'>
+          <div>
             <h1 className='mb-4 text-kapwa-text-inverse kapwa-heading-xl'>
               {t('hero.title')}
             </h1>
-            <p className='mb-8 max-w-lg opacity-80 text-kapwa-text-inverse kapwa-body-md-default'>
+            <p className='mb-8 max-w-xl text-kapwa-brand-100 kapwa-body-md-default'>
               {t('hero.subtitle')}
             </p>
 
@@ -164,13 +158,14 @@ const Hero: FC = () => {
               <SearchInput
                 id='hero-service-search'
                 role='combobox'
-                aria-expanded={showResults}
+                aria-expanded={showResults && results.length > 0}
                 aria-controls={listboxId}
                 aria-autocomplete='list'
                 aria-label={t('hero.searchLabel')}
                 value={query}
                 onChangeValue={handleChangeValue}
                 onKeyDown={handleKeyDown}
+                onFocus={prepare}
                 aria-activedescendant={
                   activeIndex >= 0
                     ? `${listboxId}-opt-${visibleResults[activeIndex]?.slug}`
@@ -181,22 +176,18 @@ const Hero: FC = () => {
               />
             </div>
 
-            <div
-              id={listboxId}
-              role='status'
-              aria-live='polite'
-              className='sr-only'
-            >
-              {showResults
+            <div role='status' aria-live='polite' className='sr-only'>
+              {showResults && ready
                 ? `${results.length} result${results.length === 1 ? '' : 's'}`
                 : ''}
             </div>
 
             {showResults && results.length > 0 && (
               <ul
+                id={listboxId}
                 role='listbox'
                 aria-label='Matching services'
-                className='overflow-y-auto max-h-80 rounded-lg shadow-md bg-kapwa-bg-surface/90 text-kapwa-text-strong'
+                className='max-h-80 overflow-y-auto rounded-lg bg-kapwa-bg-surface text-kapwa-text-strong shadow-md'
               >
                 {visibleResults.map((hit, index) => (
                   <li
@@ -207,13 +198,11 @@ const Hero: FC = () => {
                   >
                     <Link
                       to={`/services/${hit.slug}`}
-                      className={`block p-3 border-b border-kapwa-border-weak hover:bg-kapwa-bg-hover focus-visible:bg-kapwa-bg-hover focus-visible:outline-none last:border-none ${
+                      className={`block border-b border-kapwa-border-weak p-3 last:border-none hover:bg-kapwa-bg-hover focus-visible:bg-kapwa-bg-hover ${
                         index === activeIndex ? 'bg-kapwa-bg-hover' : ''
                       }`}
                     >
-                      <strong>
-                        {hit.service || hit.office_name || hit.office}
-                      </strong>
+                      <strong>{serviceTitle(hit)}</strong>
                       {hit.description && (
                         <p className='text-kapwa-text-support kapwa-body-sm-default'>
                           {hit.description}
@@ -225,58 +214,46 @@ const Hero: FC = () => {
               </ul>
             )}
 
-            {showResults && results.length === 0 && (
-              <p
-                role='status'
-                className='px-4 py-3 text-sm rounded-lg bg-kapwa-bg-surface/90 text-kapwa-text-strong'
-              >
+            {showResults && ready && results.length === 0 && (
+              <p className='rounded-lg bg-kapwa-bg-surface px-4 py-3 text-kapwa-text-strong kapwa-body-sm-default'>
                 {t('hero.noResults')}
               </p>
             )}
 
-            <div className='flex flex-wrap gap-2 mt-4'>
-              {randomServices.map(service => (
-                <Link key={service.slug} to={`/services/${service.slug}`}>
-                  <Badge
-                    variant='outline'
-                    className='cursor-pointer border-white/20 text-kapwa-text-inverse hover:bg-kapwa-bg-surface/20'
+            <ul className='mt-4 flex min-h-9 flex-wrap gap-2'>
+              {featuredServices.map(service => (
+                <li key={service.slug}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className='inline-flex min-h-9 items-center gap-2 rounded-full border border-kapwa-brand-400 px-3 py-1.5 text-kapwa-brand-50 kapwa-body-sm-default transition-colors hover:border-kapwa-brand-200 hover:bg-kapwa-brand-800'
                   >
-                    <FileTextIcon className='w-4 h-4' />
-                    <span className='ml-1'>
-                      {service.plainLanguageName || service.service}
-                    </span>
-                  </Badge>
-                </Link>
+                    <FileTextIcon
+                      aria-hidden='true'
+                      className='h-4 w-4 shrink-0'
+                    />
+                    {service.plainLanguageName || service.service}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          <div className='p-6 rounded-xl shadow-lg backdrop-blur-sm animate-slide-in bg-kapwa-bg-surface/10'>
-            <h2 className='mb-4 text-kapwa-text-inverse kapwa-heading-lg'>
+          <section
+            aria-labelledby='hero-quick-access'
+            className='rounded-xl border border-kapwa-brand-600 bg-kapwa-brand-800 p-6'
+          >
+            <h2
+              id='hero-quick-access'
+              className='mb-4 text-kapwa-text-inverse kapwa-heading-md'
+            >
               {t('hero.quickAccess')}
             </h2>
-            <div className='grid grid-cols-2 gap-4'>
+            <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1'>
               {quickAccessCards.map(card => (
-                <Link
-                  key={card.to}
-                  to={card.to}
-                  className='flex flex-col items-center p-4 text-center rounded-lg transition-all duration-200 bg-kapwa-bg-surface/10 hover:bg-kapwa-bg-surface/20 focus-visible:ring-2 focus-visible:ring-kapwa-text-inverse focus-visible:outline-none'
-                >
-                  <div className='p-3 mb-3 rounded-full bg-kapwa-brand-500'>
-                    <div className='w-6 h-6 text-kapwa-text-inverse'>
-                      {card.icon}
-                    </div>
-                  </div>
-                  <span className='text-kapwa-text-inverse kapwa-body-md-strong'>
-                    {card.title}
-                  </span>
-                  <span className='text-kapwa-text-inverse/70 kapwa-body-sm-default'>
-                    {card.description}
-                  </span>
-                </Link>
+                <QuickAccessLink key={card.to} card={card} />
               ))}
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </div>

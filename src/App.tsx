@@ -17,7 +17,6 @@ import { Navbar } from '@/components/layout/Navbar';
 import { SEO } from '@/components/layout/SEO';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { SkipLink } from '@/components/layout/SkipLink';
-import Ticker from '@/components/ui/Ticker';
 
 // --- Lazy-loaded Pages ---
 const Home = lazy(() => import('@/pages/Home'));
@@ -128,11 +127,23 @@ const AdminOpenLguWorkbench = lazy(
 // NotFound — keep eager, it's tiny and needs to render instantly
 import NotFound from '@/pages/NotFound';
 
-/** Minimal loading fallback for route transitions */
 function PageLoader() {
   return (
-    <div className='flex min-h-[40vh] items-center justify-center'>
-      <div className='text-kapwa-text-muted text-sm'>Loading…</div>
+    <div
+      role='status'
+      aria-label='Loading page'
+      className='container mx-auto animate-pulse px-4 py-12'
+    >
+      <div className='bg-kapwa-bg-active mx-auto mb-4 h-10 w-2/3 max-w-xl rounded-md' />
+      <div className='bg-kapwa-bg-hover mx-auto mb-12 h-4 w-1/2 max-w-md rounded' />
+      <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
+        {['a', 'b', 'c'].map(slot => (
+          <div
+            key={slot}
+            className='border-kapwa-border-weak bg-kapwa-bg-surface h-40 rounded-xl border'
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -157,7 +168,6 @@ function AppContent() {
       <SkipLink />
       <SEO />
       {!isAdminRoute && <Navbar />}
-      {!isAdminRoute && <Ticker />}
       <ScrollToTop />
 
       <main id='main-content' className='flex-1'>

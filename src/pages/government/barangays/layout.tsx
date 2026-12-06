@@ -15,6 +15,8 @@ export default function BarangaysPageLayout() {
       sidebar={<BarangaysSidebar />}
       collapsible={true}
       defaultCollapsed={isDeepPage}
+      contentVariant={isDeepPage ? 'plain' : 'card'}
+      nested
     >
       <Outlet />
     </SidebarLayout>

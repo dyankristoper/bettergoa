@@ -58,9 +58,9 @@ export default function ServicesSidebar({
           </h4>
         </div>
 
-        <p className='text-xs leading-relaxed text-kapwa-text-on-disabled'>
-          Better LB is community-maintained. Help your fellow citizens by
-          suggesting a new service directory.
+        <p className='text-xs leading-relaxed text-kapwa-text-support'>
+          {config.portal.name} is community-maintained. Help your fellow
+          citizens by suggesting a new service directory.
         </p>
 
         <a

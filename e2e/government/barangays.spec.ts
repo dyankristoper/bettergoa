@@ -63,9 +63,8 @@ test.describe('Barangays Pages', () => {
     // Wait for navigation
     await page.waitForURL(/\/government\/barangays\/.+/);
 
-    // Check barangay header is visible
-    const header = page.locator('header[role="banner"]');
-    await expect(header).toBeVisible();
+    // Check barangay heading is visible
+    await expect(page.locator('h1')).toBeVisible();
 
     await assertKapwaTokens(page);
   });
@@ -85,12 +84,12 @@ test.describe('Barangays Pages', () => {
     await expect(officialsHeading).toBeVisible();
 
     // Check for official cards
-    const officialCards = page.locator('[role="group"]');
+    const officialCards = page.locator('section');
     await expect(officialCards.first()).toBeVisible();
 
     // Check for Punong Barangay section
     const punongSection = page
-      .locator('p')
+      .locator('h3')
       .filter({ hasText: 'Chief Executive' });
     await expect(punongSection).toBeVisible();
   });
@@ -156,11 +155,8 @@ test.describe('Barangays Pages', () => {
     // Wait for navigation
     await page.waitForURL(/\/government\/barangays\/.+/);
 
-    // Check for contact section in header
-    const header = page.locator('header[role="banner"]');
-
     // Check for phone icon/link
-    const phoneLink = header.locator('a[href^="tel:"]').first();
+    const phoneLink = page.locator('a[href^="tel:"]').first();
     const hasPhone = (await phoneLink.count()) > 0;
 
     // Some barangays may not have phone numbers, that's okay

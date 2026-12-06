@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
 
-import { CHART_THEME, standardAxisProps } from '@/constants/charts';
+import {
+  CHART_SERIES_COLORS,
+  CHART_THEME,
+  standardAxisProps,
+} from '@/constants/charts';
 import { Info, LineChart as LineIcon, TrendingUp, Users } from 'lucide-react';
 import {
   CartesianGrid,
@@ -27,22 +31,6 @@ import { cn } from '@/lib/utils';
 import populationData from '@/data/statistics/population.json';
 
 // 14 Highly Distinct Colors (Top 3 mapped to Brand Primaries)
-const BRGY_COLORS = [
-  'var(--color-kapwa-brand-600)', // 1. Brand (Mayondon)
-  '#cc3e00', // 2. Brand Orange (San Antonio)
-  '#059669', // 3. Emerald Green (Batong Malake)
-  '#7c3aed', // 4. Vivid Purple
-  '#dc2626', // 5. Strong Red
-  '#0891b2', // 6. Cyan/Teal
-  '#db2777', // 7. Pink/Rose
-  '#1e40af', // 8. Navy
-  '#b45309', // 9. Amber/Brown
-  '#4f46e5', // 10. Indigo
-  '#0d9488', // 11. Dark Teal
-  '#9333ea', // 12. Violet
-  '#475569', // 13. Slate
-  '#be123c', // 14. Crimson
-];
 
 // 1. DEFINED INTERFACES: Removes 'any' completely
 interface BarangayPopulationPoint {
@@ -179,15 +167,19 @@ export default function PopulationPage() {
                 type='monotone'
                 dataKey='population'
                 name='Total Residents'
-                stroke='var(--color-kapwa-blue-600)'
+                stroke={CHART_SERIES_COLORS[0]}
                 strokeWidth={5}
                 dot={{
-                  fill: 'var(--color-kapwa-blue-600)',
+                  fill: CHART_SERIES_COLORS[0],
                   r: 4,
                   strokeWidth: 2,
-                  stroke: '#fff',
+                  stroke: CHART_THEME.surface,
                 }}
-                activeDot={{ r: 8, strokeWidth: 4, stroke: '#fff' }}
+                activeDot={{
+                  r: 8,
+                  strokeWidth: 4,
+                  stroke: CHART_THEME.surface,
+                }}
               />
             </LineChart>
           ) : (
@@ -210,10 +202,8 @@ export default function PopulationPage() {
                 iconType='circle'
                 wrapperStyle={{
                   paddingBottom: '30px',
-                  fontSize: '10px',
-                  fontWeight: 'bold',
-                  textTransform: 'uppercase',
-                  letterSpacing: '1px',
+                  fontSize: CHART_THEME.fontSize,
+                  fontWeight: CHART_THEME.fontWeight,
                 }}
               />
               {sortedBarangaysForLine.map((b, i) => {
@@ -224,15 +214,20 @@ export default function PopulationPage() {
                     key={b.id}
                     type='monotone'
                     dataKey={b.name}
-                    // 0 = Blue, 1 = Orange, 2 = Emerald
-                    stroke={BRGY_COLORS[i % BRGY_COLORS.length]}
+                    stroke={CHART_SERIES_COLORS[i % CHART_SERIES_COLORS.length]}
                     // Make the top 3 lines bolder (Accessibility: emphasis)
                     strokeWidth={isTop3 ? 4 : 2}
                     // Only show dots on top 3 to reduce visual clutter on 14 lines
                     dot={
-                      isTop3 ? { r: 4, strokeWidth: 2, stroke: '#555' } : false
+                      isTop3
+                        ? { r: 4, strokeWidth: 2, stroke: CHART_THEME.text }
+                        : false
                     }
-                    activeDot={{ r: 8, strokeWidth: 4, stroke: '#fff' }}
+                    activeDot={{
+                      r: 8,
+                      strokeWidth: 4,
+                      stroke: CHART_THEME.surface,
+                    }}
                   />
                 );
               })}
