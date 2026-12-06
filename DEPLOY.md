@@ -37,8 +37,9 @@ Promoting staging to production:
 3. Open a PR from `staging` to `main` titled `chore(release): promote staging to main`.
 4. Merge it with a merge commit.
 5. Vercel deploys production.
-6. If release-please released, merge the `chore(sync): merge main into staging` PR that
-   `sync-staging.yml` opens (merge commit).
+6. After the release-please release PR merges, or after a hotfix, merge the
+   `chore(sync): merge main into staging` PR that `sync-staging.yml` opens (merge
+   commit). Merge it before the next promotion.
 
 ## What gets deployed
 

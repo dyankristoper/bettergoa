@@ -13,9 +13,11 @@ How this repository is configured on GitHub, for the maintainer. Vercel deploys 
 | Hotfix   | `fix/*` from `main` | `main` | Squash                                            |
 | Sync     | `main`           | `staging` | Merge commit, opened automatically by `sync-staging.yml` |
 
-Releases use a merge commit because a squash would rewrite the commit IDs: `staging` would then differ from `main` and drift further with every release. Merging also keeps each feature's own commit on `main`, so Release Please writes a changelog entry per feature instead of one for the whole release.
+Releases use a merge commit because a squash would rewrite the commit IDs: `staging` would then differ from `main` and drift further with every release. Merging also keeps each feature's own commit on `main`, so Release Please should write a changelog entry per feature instead of one for the whole release. Check this on the first real release: commits squashed into `staging` before a Release Please release but promoted after it may need a manual changelog fix.
 
 Whenever `main` gets commits that `staging` lacks (a Release Please release, a hotfix), `sync-staging.yml` opens a `chore(sync): merge main into staging` PR. Merge it with a merge commit.
+
+If a sync PR is open, merge it before promoting. When `main` moves (a Release Please release or a hotfix), the release PR from `staging` goes out of date, and only the sync PR can bring `staging` up to date, since `staging` itself requires PRs.
 
 ## Workflows
 
@@ -75,7 +77,7 @@ Same setup, target `refs/heads/staging`, enforcement **Active**:
 
 - Require a pull request before merging, with **0** required approvals, and require conversation threads to be resolved.
 - Allowed merge methods: squash and merge.
-- Require status checks to pass, using the same 8 checks as `main`, with "Require branches to be up to date before merging" on (strict).
+- Require status checks to pass, using the same 8 checks as `main`, with "Require branches to be up to date before merging" **off** (not strict). Sync PRs have `main` as their head, which cannot be updated through "Update branch", so strict would block them. `main` stays strict.
 - Block force pushes.
 - Restrict deletions.
 - Bypass list: empty.
@@ -88,7 +90,7 @@ Settings → General → Pull Requests:
 - Allow **squash merging**, with the default commit message set to "Pull request title" and the commit message set to **Blank**, so the squash commit is just the PR title. Mark breaking changes with `!` in the title (`feat!: ...`) so Release Please sees them.
 - Allow **merge commits** too, with the default commit message set to "Pull request title" and the message set to **Blank**. Use them only for release PRs (`staging` to `main`) and sync PRs (`main` to `staging`).
 - Turn off rebase merging.
-- Turn on "Automatically delete head branches". It stays on: the rulesets' deletion rule protects `main` and `staging`.
+- Turn on "Automatically delete head branches". It stays on: GitHub does not delete protected head branches, so `main` and `staging` are kept when their PRs merge.
 
 Because the PR title becomes the commit on `main` or `staging`, `pr-title.yml` enforces the same types as `commitlint.config.js` (`build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`) and a subject that doesn't start with a capital letter. Release and sync PR titles must be Conventional Commits too, e.g. `chore(release): promote staging to main` and `chore(sync): merge main into staging`.
 
