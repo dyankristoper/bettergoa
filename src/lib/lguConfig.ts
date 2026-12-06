@@ -18,8 +18,11 @@ export interface LGUConfig {
     domain: string;
     baseUrl: string;
     description: string;
+    tagline: string;
     brandColor: string;
+    navbarTagline: string;
     footerBrandName: string;
+    footerTagline: string;
     logoWhitePath: string;
     navbarLogoPath: string;
     defaultOgImagePath: string;

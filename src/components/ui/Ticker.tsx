@@ -1,187 +1,95 @@
 import { FC, useEffect, useState } from 'react';
 
-import {
-  DollarSignIcon,
-  EuroIcon,
-  JapaneseYenIcon,
-  LoaderIcon,
-  PoundSterlingIcon,
-} from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-import { fetchForexData, getCurrencyIconName } from '../../lib/forex';
-import {
-  WEATHER_UNAVAILABLE_MESSAGE,
-  fetchWeatherData,
-} from '../../lib/weather';
+import { cn } from '@/lib/utils';
+
+import { fetchForexData } from '../../lib/forex';
+import { fetchWeatherData } from '../../lib/weather';
 import { ForexRate, WeatherData } from '../../types';
 
-const getCurrencyIcon = (code: string) => {
-  const iconName = getCurrencyIconName(code);
-  switch (iconName) {
-    case 'DollarSign':
-      return <DollarSignIcon className='w-4 h-4' />;
-    case 'JapaneseYen':
-      return <JapaneseYenIcon className='w-4 h-4' />;
-    case 'Euro':
-      return <EuroIcon className='w-4 h-4' />;
-    case 'PoundSterling':
-      return <PoundSterlingIcon className='w-4 h-4' />;
-    default:
-      return null;
-  }
+const TICKER_CURRENCIES = ['USD', 'EUR', 'JPY', 'GBP'];
+
+const CURRENCY_VISIBILITY: Record<string, string> = {
+  USD: 'hidden sm:inline-flex',
+  EUR: 'hidden lg:inline-flex',
+  JPY: 'hidden xl:inline-flex',
+  GBP: 'hidden xl:inline-flex',
 };
 
+const tickerLinkClass =
+  'inline-flex h-10 items-center gap-3 rounded-sm px-1 transition-colors hover:text-kapwa-orange-300 focus-visible:outline-2 focus-visible:outline-kapwa-orange-400';
+
+function useLoaded<T>(load: () => Promise<T[]>): T[] {
+  const [items, setItems] = useState<T[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    load()
+      .then(result => {
+        if (active) setItems(result);
+      })
+      .catch(() => {
+        if (active) setItems([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [load]);
+
+  return items;
+}
+
+const loadForex = async () => {
+  const rates = await fetchForexData(TICKER_CURRENCIES);
+  return [...rates].sort(
+    (a, b) =>
+      TICKER_CURRENCIES.indexOf(a.code) - TICKER_CURRENCIES.indexOf(b.code)
+  );
+};
+
+const WeatherReading: FC<{ reading: WeatherData }> = ({ reading }) => (
+  <Link to='/data/weather' className={tickerLinkClass}>
+    <span className='text-kapwa-brand-200'>{reading.location}</span>
+    <span className='kapwa-body-xs-strong'>{reading.temperature}°C</span>
+  </Link>
+);
+
+const ForexReadings: FC<{ rates: ForexRate[] }> = ({ rates }) => (
+  <Link
+    to='/data/forex'
+    className={cn(tickerLinkClass, 'hidden sm:inline-flex')}
+  >
+    <span className='sr-only'>Exchange rates:</span>
+    {rates.map(rate => (
+      <span
+        key={rate.code}
+        className={cn('items-center gap-1', CURRENCY_VISIBILITY[rate.code])}
+      >
+        <span className='text-kapwa-orange-300 kapwa-body-xs-strong'>
+          {rate.code}
+        </span>
+        <span>₱{rate.rate.toFixed(2)}</span>
+      </span>
+    ))}
+  </Link>
+);
+
 const Ticker: FC = () => {
-  const [forexRates, setForexRates] = useState<ForexRate[]>([]);
-  const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
-  const [currentRateIndex, setCurrentRateIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [weatherLoading, setWeatherLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [weatherError, setWeatherError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const getForexData = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-        const transformedData = await fetchForexData([
-          'USD',
-          'EUR',
-          'JPY',
-          'GBP',
-        ]);
-        setForexRates(transformedData);
-      } catch (error) {
-        console.error('Error fetching forex data:', error);
-        setError(
-          error instanceof Error ? error.message : 'Failed to fetch forex data'
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    getForexData();
-  }, []);
-
-  useEffect(() => {
-    const getWeatherData = async () => {
-      try {
-        setWeatherLoading(true);
-        setWeatherError(null);
-        const data = await fetchWeatherData();
-        setWeatherData(data);
-      } catch (error) {
-        console.error('Error fetching weather data:', error);
-        setWeatherError(WEATHER_UNAVAILABLE_MESSAGE);
-      } finally {
-        setWeatherLoading(false);
-      }
-    };
-
-    getWeatherData();
-  }, []);
-
-  useEffect(() => {
-    if (forexRates.length === 0) return;
-
-    const interval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setCurrentRateIndex(prevIndex => (prevIndex + 1) % forexRates.length);
-        setIsAnimating(false);
-      }, 500);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [forexRates.length]);
-
-  if (isLoading && weatherLoading) {
-    return (
-      <div className='py-1 bg-kapwa-bg-surface-bold px-kapwa-md text-kapwa-text-inverse'>
-        <div className='container flex justify-center items-center mx-auto'>
-          <LoaderIcon className='mr-2 w-4 h-4 animate-spin' />
-          <span className='kapwa-body-xs-default'>Loading data...</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (
-    (error && weatherError) ||
-    (forexRates.length === 0 && weatherData.length === 0)
-  ) {
-    return null;
-  }
-
-  const currentRate = forexRates[currentRateIndex];
-
-  if (!currentRate) return null;
+  const weather = useLoaded(fetchWeatherData);
+  const rates = useLoaded(loadForex);
+  const reading = weather[0];
 
   return (
-    <div className='bg-kapwa-brand-950 py-1.5'>
-      <div className='container flex justify-end px-4 mx-auto'>
-        <div className='flex justify-end items-center'>
-          {/* Forex ticker */}
-          <div className='overflow-hidden flex-1 pr-4'>
-            <div className='flex relative items-center h-6'>
-              <div
-                className={`flex items-center transition-all duration-200 ${
-                  isAnimating
-                    ? 'opacity-0 translate-y-2'
-                    : 'opacity-100 translate-y-0'
-                }`}
-              >
-                <div className='inline-flex items-center space-x-1'>
-                  <span className='opacity-80 text-kapwa-yellow-500'>
-                    {getCurrencyIcon(currentRate.code)}
-                  </span>
-                  <span className='text-kapwa-text-inverse kapwa-body-xs-default kapwa-body-xs-strong'>
-                    {currentRate.code}
-                  </span>
-                  <span className='opacity-90 text-kapwa-text-inverse kapwa-body-xs-default'>
-                    ₱{currentRate.rate.toFixed(2)}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Weather information */}
-          <div className='flex items-center pl-4 space-x-6 border-l border-kapwa-border-inverse'>
-            {weatherLoading ? (
-              <div className='flex items-center space-x-2'>
-                <LoaderIcon className='w-3 h-3 opacity-80 animate-spin text-kapwa-text-inverse' />
-                <span className='opacity-80 text-kapwa-text-inverse kapwa-body-xs-default'>
-                  Loading weather...
-                </span>
-              </div>
-            ) : weatherError ? (
-              <div className='flex items-center space-x-2'>
-                <span className='opacity-80 text-kapwa-text-inverse kapwa-body-xs-default'>
-                  Weather unavailable
-                </span>
-              </div>
-            ) : (
-              weatherData.slice(0, 4).map(data => (
-                <div
-                  key={data.location}
-                  className='flex flex-col justify-center items-center space-x-0 uppercase sm:flex-row sm:space-x-2'
-                >
-                  <span className='opacity-90 text-kapwa-text-inverse kapwa-body-xs-default kapwa-body-xs-strong'>
-                    {data.location}
-                  </span>
-                  <span className='text-kapwa-text-inverse kapwa-body-xs-default'>
-                    {data.temperature}°C
-                  </span>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      </div>
+    <div className='flex min-w-0 items-center gap-4 tabular-nums kapwa-body-xs-default'>
+      {reading && <WeatherReading reading={reading} />}
+      {reading && rates.length > 0 && (
+        <span
+          aria-hidden='true'
+          className='hidden h-4 w-px bg-kapwa-brand-700 sm:block'
+        />
+      )}
+      {rates.length > 0 && <ForexReadings rates={rates} />}
     </div>
   );
 };

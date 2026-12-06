@@ -17,7 +17,6 @@ import { Navbar } from '@/components/layout/Navbar';
 import { SEO } from '@/components/layout/SEO';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { SkipLink } from '@/components/layout/SkipLink';
-import Ticker from '@/components/ui/Ticker';
 
 // --- Lazy-loaded Pages ---
 const Home = lazy(() => import('@/pages/Home'));
@@ -157,7 +156,6 @@ function AppContent() {
       <SkipLink />
       <SEO />
       {!isAdminRoute && <Navbar />}
-      {!isAdminRoute && <Ticker />}
       <ScrollToTop />
 
       <main id='main-content' className='flex-1'>
