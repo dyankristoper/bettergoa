@@ -80,6 +80,9 @@ export default function BarangayDetail() {
     groupOfficials(barangay.officials);
   const hasOfficials = (barangay.officials?.length ?? 0) > 0;
   const hasAdministration = Boolean(secretary || treasurer);
+  const hasProfileData = Boolean(
+    barangay.address || barangay.trunkline || barangay.website
+  );
   const barangayName = toTitleCase(
     barangay.barangay_name.replace('BARANGAY ', '')
   );
@@ -101,7 +104,7 @@ export default function BarangayDetail() {
       <BarangayHeader barangay={barangay} />
 
       {/* --- OFFICIALS SECTION (Unified) --- */}
-      {!hasOfficials && <BarangayNoDataNotice />}
+      {!hasOfficials && !hasProfileData && <BarangayNoDataNotice />}
 
       <div className='space-y-6'>
         {hasOfficials && (

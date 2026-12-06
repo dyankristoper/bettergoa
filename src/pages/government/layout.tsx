@@ -50,7 +50,7 @@ function BranchLink({
             'hidden rounded-xl p-2.5 md:inline-flex',
             isActive
               ? 'bg-kapwa-bg-surface/20 text-kapwa-text-inverse'
-              : 'bg-kapwa-bg-surface-brand-weak text-kapwa-text-brand'
+              : 'bg-kapwa-bg-brand-weak text-kapwa-text-brand'
           )}
         >
           <Icon aria-hidden='true' className='h-5 w-5' />

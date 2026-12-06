@@ -68,7 +68,7 @@ const ContactUs: FC = () => {
     },
     {
       question: `Is ${portalName} affiliated with the government?`,
-      answer: `No. ${portalName} is an independent, volunteer-led initiative. It is not an official LGU website; the official site of the ${config.lgu.fullName} is goa.gov.ph.`,
+      answer: `No. ${portalName} is an independent, volunteer-led initiative. It is not an official LGU website; the official page of the ${config.lgu.fullName} is ${config.lgu.officialWebsite}.`,
     },
     {
       question: 'How do I report a bug or request a feature?',
