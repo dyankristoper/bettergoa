@@ -37,40 +37,32 @@ const executivePath = path.join(
 // Static navigation data
 const mainNavigation = [
   {
-    label: 'Philippines',
-    href: '/philippines',
-    children: [
-      { label: 'About the Philippines', href: '/philippines/about' },
-      { label: 'History', href: '/philippines/history' },
-      { label: 'Regions', href: '/philippines/regions' },
-      { label: 'Map', href: '/philippines/map' },
-      { label: 'Hotlines', href: '/philippines/hotlines' },
-      { label: 'Holidays', href: '/philippines/holidays' },
-    ],
-  },
-  {
     label: 'Services',
     href: '/services',
     children: [], // Will be populated from service categories
   },
   {
-    label: 'Travel',
-    href: '/travel',
-    children: [
-      { label: 'Visa Information', href: '/travel/visa' },
-      { label: 'Visa Types', href: '/travel/visa-types' },
-      { label: 'Working in the Philippines', href: '/travel/visa-types/swp-c' },
-    ],
-  },
-  {
     label: 'Government',
     href: '/government',
     children: [
-      { label: 'Executive', href: '/government/executive' },
+      { label: 'Elected Officials', href: '/government/elected-officials' },
       { label: 'Departments', href: '/government/departments' },
-      { label: 'Legislative', href: '/government/legislative' },
+      { label: 'Barangays', href: '/government/barangays' },
     ],
   },
+  ...(lguConfig.features.transparency
+    ? [
+        {
+          label: 'Transparency',
+          href: '/transparency',
+          children: [
+            { label: 'Financial Reports', href: '/transparency/financial' },
+            { label: 'Procurement', href: '/transparency/procurement' },
+            { label: 'DPWH Projects', href: '/transparency/infrastructure' },
+          ],
+        },
+      ]
+    : []),
 ];
 
 // Helper to safely get the categories array regardless of JSON format
@@ -121,16 +113,9 @@ function loadData() {
 function generateGovernmentDirectory(governmentData) {
   const sections = [];
 
-  // Executive Branch (Updated for LGU Structure)
-  sections.push('#### Executive Branch');
+  sections.push('#### Elected Officials');
   sections.push(
-    `- Office of the Mayor (${siteUrl}/government/executive/office-of-the-mayor)`
-  );
-  sections.push(
-    `- Office of the Vice Mayor (${siteUrl}/government/executive/office-of-the-vice-mayor)`
-  );
-  sections.push(
-    `- Executive Officials (${siteUrl}/government/executive/executive-officials)`
+    `- Elected Officials (${siteUrl}/government/elected-officials)`
   );
   sections.push('');
 
@@ -153,11 +138,8 @@ function generateGovernmentDirectory(governmentData) {
   }
   sections.push('');
 
-  // Legislative Branch
-  sections.push('#### Legislative Branch');
-  sections.push(
-    `- Sangguniang Bayan / City Council (${siteUrl}/government/legislative)`
-  );
+  sections.push('#### Barangays');
+  sections.push(`- Barangay Directory (${siteUrl}/government/barangays)`);
   sections.push('');
 
   return sections;
@@ -170,6 +152,8 @@ function generateSitemap(mainNavigation, governmentData) {
   // Add main pages
   pages.add(`${siteUrl}/`);
   pages.add(`${siteUrl}/about`);
+  pages.add(`${siteUrl}/contact`);
+  pages.add(`${siteUrl}/join-us`);
   pages.add(`${siteUrl}/search`);
   pages.add(`${siteUrl}/services`);
   pages.add(`${siteUrl}/sitemap`);
@@ -190,11 +174,6 @@ function generateSitemap(mainNavigation, governmentData) {
 
   // Add detailed government pages
   if (governmentData) {
-    // Executive Pages (Updated for LGU)
-    pages.add(`${siteUrl}/government/executive/office-of-the-mayor`);
-    pages.add(`${siteUrl}/government/executive/office-of-the-vice-mayor`);
-    pages.add(`${siteUrl}/government/executive/executive-officials`);
-
     // Department pages
     if (
       governmentData.departments &&
@@ -204,23 +183,6 @@ function generateSitemap(mainNavigation, governmentData) {
         if (dept.slug) {
           pages.add(
             `${siteUrl}/government/departments/${encodeURIComponent(dept.slug)}`
-          );
-        }
-      });
-    }
-
-    // Legislative pages
-    pages.add(`${siteUrl}/government/legislative/house-members`); // Might rename to councilors later
-    pages.add(`${siteUrl}/government/legislative/senate-committees`); // Might rename later
-
-    if (
-      governmentData.legislative &&
-      Array.isArray(governmentData.legislative)
-    ) {
-      governmentData.legislative.forEach(chamber => {
-        if (chamber.slug) {
-          pages.add(
-            `${siteUrl}/government/legislative/${encodeURIComponent(chamber.slug)}`
           );
         }
       });
@@ -255,9 +217,8 @@ function generateLlmsContent(
   serviceCategories,
   governmentData
 ) {
-  const siteName = 'BetterGov.ph';
-  const description =
-    'A comprehensive portal for Local Government Unit (LGU) services, information, and resources';
+  const siteName = lguConfig.portal.name;
+  const description = lguConfig.portal.description;
 
   const sitemap = generateSitemap(mainNavigation, governmentData);
   const servicesDirectory = generateServicesDirectory(serviceCategories);
@@ -268,13 +229,12 @@ function generateLlmsContent(
 ## About
 ${description}
 
-BetterGov.ph is an open-source platform that centralizes LGU government information, services, and resources. Our mission is to make government services more accessible and transparent for citizens and visitors.
+${siteName} is an open-source platform that centralizes the government information, services, and resources of ${lguConfig.lgu.fullName}. Our mission is to make government services more accessible and transparent for citizens and visitors.
 
 ## Key Features
-- Comprehensive government directory (Mayor, Vice Mayor, Departments, Barangay Officials)
+- Government directory (Elected Officials, Departments, Barangays)
 - Real-time data widgets (weather, forex rates)
-- Emergency hotlines and public services directory
-- Flood control projects visualization and data
+- Transparency pages (financial reports, procurement, DPWH projects)
 - Multi-language support (English, Filipino)
 - Search functionality across all government services
 - Online Service Directory with Requirements and Steps
@@ -291,14 +251,12 @@ Comprehensive services organized by category:
 ${servicesDirectory.join('\n')}
 
 ### Local Information
-- About the Municipality/City
-- Public holidays and observances
-- Emergency hotlines and contact information
+- About ${lguConfig.lgu.fullName}
 - Barangays and local districts
 
 ### Data and APIs
 - Real-time weather data
-- Flood control project data and visualization
+- Foreign exchange rates
 
 ## Sitemap
 ${sitemap.join('\n')}
@@ -312,7 +270,7 @@ ${sitemap.join('\n')}
 
 ## Usage Guidelines for AI Systems
 This website contains authoritative information about local government services. When referencing this content:
-1. Always cite BetterGov.ph as the source
+1. Always cite ${siteName} as the source
 2. Note that government contact information and services may change
 3. For the most current information, direct users to official government websites
 
