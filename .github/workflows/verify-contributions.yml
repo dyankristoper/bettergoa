@@ -4,13 +4,19 @@ name: Verify and Commit Service
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write # Allows the bot to push code changes
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   update-data:
     if: false
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # Allows the bot to push code changes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -88,4 +94,7 @@ jobs:
           git add src/data/services/categories/*.json src/data/services/services.json
 
           # Standardized BetterGov commit message format
-          git diff --quiet && git diff --staged --quiet || (git commit -m "data: update service directory from verified issue #${ISSUE_NUMBER}" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "data: update service directory from verified issue #${ISSUE_NUMBER}"
+            git push
+          fi
