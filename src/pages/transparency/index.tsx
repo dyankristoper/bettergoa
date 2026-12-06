@@ -50,7 +50,7 @@ export default function TransparencyIndex() {
 
   return (
     <div className='animate-in fade-in duration-500'>
-      {/* 1. Grassroots Mission Box - Uses Brand Orange to signify "Community" */}
+      {/* 1. Grassroots Mission Box - Uses the gold accent to signify "Community" */}
       <div className='mb-10'>
         <div className='bg-kapwa-orange-50 flex flex-col items-center gap-6 rounded-3xl border-0 p-6 shadow-sm md:flex-row'>
           <div className='text-kapwa-orange-600 bg-kapwa-bg-surface rounded-2xl p-4 shadow-md'>

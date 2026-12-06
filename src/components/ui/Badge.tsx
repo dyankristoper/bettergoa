@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils';
 
 // Unified Variants aligned with Municipal Branding
 type BadgeVariant =
-  | 'primary' // Municipal Blue (Executive / Ordinances)
-  | 'secondary' // Brand Orange (Resolutions / Contrast)
+  | 'primary' // Brand maroon (Executive / Ordinances)
+  | 'secondary' // Gold accent (Resolutions / Contrast)
   | 'yellow' // Yellow (Executive Orders)
   | 'success' // Emerald (Active / Verified)
   | 'warning' // Amber (Pending / Notice)
