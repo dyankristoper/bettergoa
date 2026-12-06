@@ -420,7 +420,7 @@
             "if_unavailable": null
           },
           {
-            "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+            "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
             "document": "Other clearance/permit from other agencies",
             "where_to_secure": "Various agencies",
             "copies": null,
@@ -532,7 +532,7 @@
             "if_unavailable": null
           },
           {
-            "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+            "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
             "document": "Other clearance/permit from other agencies",
             "where_to_secure": "Various agencies",
             "copies": null,
@@ -1240,11 +1240,7 @@
       "slug": "environment-natural-resources"
     },
     "steps": [
-      "Monday & Thursday: Batong Malake, San Antonio, Maahas (Biodegradable)",
-      "Tuesday & Friday: Bayog, Mayondon, Malinta (Biodegradable)",
-      "Wednesday: All Barangays (Non-Biodegradable / Recyclables)",
-      "Saturday: Special collection for Market area",
-      "Sunday: No Collection"
+      "Collection schedules differ per barangay. Contact the Municipal Environment and Natural Resources Office (MENRO) or your barangay hall for your area's schedule."
     ],
     "requirements": [
       "Please ensure waste is segregated before putting it out.",
@@ -1551,8 +1547,8 @@
         "category": "Clearances"
       },
       {
-        "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-        "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+        "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+        "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
         "category": "Clearances"
       }
     ],
@@ -1712,8 +1708,8 @@
         "category": "Clearances"
       },
       {
-        "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-        "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+        "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+        "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
         "category": "Clearances"
       }
     ],
@@ -4230,10 +4226,7 @@
       "slug": "health-wellness"
     },
     "steps": [
-      "RHU 1: Main Health Center, Municipal Hall Compound, Brgy. Timugan",
-      "RHU 2: Brgy. Batong Malake (Near Barangay Hall)",
-      "RHU 3: Brgy. Mayondon (Purok 3)",
-      "Animal Bite Center: Municipal Hall Compound"
+      "Rural Health Unit (RHU): contact the Municipal Health Office for locations and clinic hours."
     ],
     "requirements": [],
     "relatedServices": ["health-certificate"],

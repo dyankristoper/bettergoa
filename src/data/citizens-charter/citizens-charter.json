@@ -70,7 +70,7 @@
               "if_unavailable": null
             },
             {
-              "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+              "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
               "document": "Other clearance/permit from other agencies",
               "where_to_secure": "Various agencies",
               "copies": null,
@@ -192,7 +192,7 @@
               "if_unavailable": null
             },
             {
-              "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
+              "condition": "May be required based on business type: Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
               "document": "Other clearance/permit from other agencies",
               "where_to_secure": "Various agencies",
               "copies": null,
@@ -1190,8 +1190,8 @@
           "category": "Clearances"
         },
         {
-          "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-          "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+          "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+          "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
           "category": "Clearances"
         }
       ],
@@ -1348,8 +1348,8 @@
           "category": "Clearances"
         },
         {
-          "requirement": "Other Agencies as maybe required related to the structure to be constructed (LLDA, DENR, NWRB, etc.)",
-          "where_to_secure": "Other Agencies (LLDA, DENR, NWRB, etc.)",
+          "requirement": "Other Agencies as maybe required related to the structure to be constructed (DENR, NWRB, etc.)",
+          "where_to_secure": "Other Agencies (DENR, NWRB, etc.)",
           "category": "Clearances"
         }
       ],

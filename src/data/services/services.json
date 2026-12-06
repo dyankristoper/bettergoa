@@ -139,11 +139,7 @@
       "slug": "environment-natural-resources"
     },
     "steps": [
-      "Monday & Thursday: Batong Malake, San Antonio, Maahas (Biodegradable)",
-      "Tuesday & Friday: Bayog, Mayondon, Malinta (Biodegradable)",
-      "Wednesday: All Barangays (Non-Biodegradable / Recyclables)",
-      "Saturday: Special collection for Market area",
-      "Sunday: No Collection"
+      "Collection schedules differ per barangay. Contact the Municipal Environment and Natural Resources Office (MENRO) or your barangay hall for your area's schedule."
     ],
     "requirements": [
       "Please ensure waste is segregated before putting it out.",
@@ -280,10 +276,7 @@
       "slug": "health-wellness"
     },
     "steps": [
-      "RHU 1: Main Health Center, Municipal Hall Compound, Brgy. Timugan",
-      "RHU 2: Brgy. Batong Malake (Near Barangay Hall)",
-      "RHU 3: Brgy. Mayondon (Purok 3)",
-      "Animal Bite Center: Municipal Hall Compound"
+      "Rural Health Unit (RHU): contact the Municipal Health Office for locations and clinic hours."
     ],
     "requirements": [],
     "relatedServices": ["health-certificate"],
