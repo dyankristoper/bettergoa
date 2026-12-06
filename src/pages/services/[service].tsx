@@ -513,16 +513,16 @@ export default function ServiceDetail() {
           )}
 
           {/* SUGGEST AN EDIT - NEW PLACEMENT & STYLE */}
-          <Card hover={false} className='space-y-4'>
+          <Card hover={false} className='space-y-4 p-5'>
             <div className='flex items-center gap-3'>
-              <div className='bg-kapwa-bg-accent-orange-weak text-kapwa-text-accent-orange rounded-lg p-2'>
+              <div className='bg-kapwa-bg-accent-orange-weak text-kapwa-text-accent-orange shrink-0 rounded-lg p-2'>
                 <HeartHandshake className='h-5 w-5' />
               </div>
               <h4 className='text-kapwa-text-strong text-sm leading-tight font-bold'>
                 Help improve this data
               </h4>
             </div>
-            <p className='text-kapwa-text-disabled text-xs leading-relaxed'>
+            <p className='text-kapwa-text-support text-sm leading-relaxed'>
               Find an error or outdated info? Our community helps keep this
               portal accurate.
             </p>
@@ -530,9 +530,9 @@ export default function ServiceDetail() {
               href={`${config.portal.githubUrl}/issues/new?template=contribution.yml&title=${encodeURIComponent(`[Edit] ${service.service}`)}`}
               target='_blank'
               rel='noopener noreferrer'
-              className='group border-kapwa-border-weak text-kapwa-text-support hover:border-kapwa-border-weak hover:bg-kapwa-bg-surface-raised flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-xs font-bold transition-all'
+              className='group border-kapwa-border-weak text-kapwa-text-support hover:border-kapwa-border-weak hover:bg-kapwa-bg-surface-raised flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-sm font-bold transition-all'
             >
-              <Edit3 className='group-hover:text-kapwa-text-accent-orange text-kapwa-text-disabled h-3.5 w-3.5 transition-colors' />
+              <Edit3 className='group-hover:text-kapwa-text-accent-orange text-kapwa-text-disabled h-4 w-4 transition-colors' />
               Suggest an Edit
             </a>
           </Card>
