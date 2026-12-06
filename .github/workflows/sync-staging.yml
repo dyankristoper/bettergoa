@@ -21,9 +21,6 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-    env:
-      # PRs created with GITHUB_TOKEN do not trigger the required checks, so a PAT is needed.
-      GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 
     steps:
       - name: Checkout repository
@@ -33,6 +30,9 @@ jobs:
           persist-credentials: false
 
       - name: Open PR from main into staging
+        env:
+          # PRs created with GITHUB_TOKEN do not trigger the required checks, so a PAT is needed.
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
         run: |
           set -euo pipefail
 
@@ -48,6 +48,11 @@ jobs:
 
           if git merge-base --is-ancestor origin/main origin/staging; then
             echo "::notice::staging already contains main"
+            exit 0
+          fi
+
+          if [ "$(git rev-list --no-merges --count origin/staging..origin/main)" -eq 0 ]; then
+            echo "::notice::main only has merge commits that staging lacks (release or sync merges); skipping staging sync"
             exit 0
           fi
 
