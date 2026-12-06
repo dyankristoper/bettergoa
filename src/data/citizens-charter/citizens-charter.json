@@ -62,7 +62,7 @@
           "instruction": "Additional requirements that may apply based on your situation:",
           "options": [
             {
-              "condition": "Required if head office is outside Los Baños",
+              "condition": "Required if head office is outside the municipality",
               "document": "Photocopy of Corporate Community Tax Certificate",
               "where_to_secure": "Business Owner",
               "copies": null,
@@ -129,7 +129,6 @@
       "classification": "Simple",
       "type_of_transaction": "G2B",
       "who_may_avail": "Business Owners/ Establishments",
-      "website": "https://ebosslosbanos.com",
       "requirements": [
         {
           "requirement": "Copy of DTI Registration (if",
@@ -183,7 +182,7 @@
       "client_steps": [
         {
           "step": 1,
-          "action": "Go to ebosslosbanos.com and Complete the application process",
+          "action": "Complete the online application process",
           "sub_steps": [
             {
               "letter": "A",
@@ -259,7 +258,7 @@
           "instruction": "Additional requirements that may apply based on your situation:",
           "options": [
             {
-              "condition": "Required if head office is outside Los Baños",
+              "condition": "Required if head office is outside the municipality",
               "document": "Photocopy of Corporate Community Tax Certificate",
               "where_to_secure": "Business Owner",
               "copies": null,
@@ -363,7 +362,7 @@
           "instruction": "Additional requirements that may apply based on your situation:",
           "options": [
             {
-              "condition": "Required if head office is outside Los Baños",
+              "condition": "Required if head office is outside the municipality",
               "document": "Photocopy of Corporate Community Tax Certificate",
               "where_to_secure": "Business Owner",
               "copies": null,
@@ -476,7 +475,7 @@
               "letter": "B",
               "action": "If business has been inspected and inspection report has been duly signed by the inspectors, applicant can now proceed on the online application",
               "details": [
-                "Visit ebosslosbanos.com",
+                "Visit the municipal online business portal",
                 "If with credentials, log in",
                 "If no credentials, create an account"
               ]
@@ -537,7 +536,7 @@
           "instruction": "Additional requirements that may apply based on your situation:",
           "options": [
             {
-              "condition": "Required if head office is outside Los Baños",
+              "condition": "Required if head office is outside the municipality",
               "document": "Photocopy of Corporate Community Tax Certificate",
               "where_to_secure": "Business Owner",
               "copies": null,
@@ -575,7 +574,6 @@
         },
         "note": "A processor will determine applicable documents based on your specific situation"
       },
-      "website": "https://ebosslosbanos.com",
       "turnaround_time": ", released 2 day",
       "plain_language_name": "Get Business Registration - Online"
     },
@@ -1394,7 +1392,7 @@
       "office_division": "MUNICIPAL TREASURER'S OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "All Los Baños residents, Business Owners",
+      "who_may_avail": "All residents of the municipality, Business Owners",
       "requirements": [
         {
           "requirement": "Individuals 18 years old and above and Corporation",
@@ -1489,7 +1487,7 @@
       "office_division": "MUNICIPAL ENGINEERING OFFICE",
       "classification": "Complex",
       "type_of_transaction": "G2C",
-      "who_may_avail": "Prospective house and/or building owners within the jurisdiction of Los Baños",
+      "who_may_avail": "Prospective house and/or building owners within the jurisdiction of the municipality",
       "requirements": [
         {
           "requirement": "Five (5) copies of filled-up and Notarized Unified Application Form for Building Permit",
@@ -1657,7 +1655,7 @@
       "office_division": "MUNICIPAL ENGINEERING OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "Prospective house and/or building owners within the jurisdiction of Los Baños",
+      "who_may_avail": "Prospective house and/or building owners within the jurisdiction of the municipality",
       "requirements": [
         {
           "requirement": "Five (5) copies of filled-up and Notarized Unified Application Form for Building Permit",
@@ -1810,7 +1808,7 @@
       "office_division": "MUNICIPAL ENGINEERING OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2B",
-      "who_may_avail": "Business Establishment Owners within the jurisdiction of Los Baños",
+      "who_may_avail": "Business Establishment Owners within the jurisdiction of the municipality",
       "requirements": [
         {
           "requirement": "Business License Application Form",
@@ -1860,7 +1858,7 @@
       "office_division": "MUNICIPAL ENGINEERING OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "Electrical Service Provider Applicant within the jurisdiction of Los Baños",
+      "who_may_avail": "Electrical Service Provider Applicant within the jurisdiction of the municipality",
       "requirements": [
         {
           "requirement": "Properly Fill-up CEI Form",
@@ -1938,7 +1936,7 @@
       "office_division": "MUNICIPAL ENGINEERING OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "House and/or building owners within the jurisdiction of Los Baños",
+      "who_may_avail": "House and/or building owners within the jurisdiction of the municipality",
       "requirements": [
         {
           "requirement": "Two (2) Copies of Unified Application Form and Four (4) Copies of Certificate of Completion Form",
@@ -2010,7 +2008,7 @@
       "office_division": "MUNICIPAL ENGINEERING OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "House and/or building owners within the jurisdiction of Los Baños",
+      "who_may_avail": "House and/or building owners within the jurisdiction of the municipality",
       "requirements": [
         {
           "requirement": "Documents from Transportation Regulatory Unit",
@@ -3682,7 +3680,7 @@
       "office_division": "MUNICIPAL AGRICULTURE OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "All residents of Los Baños and associations/organizations",
+      "who_may_avail": "All residents of the municipality and associations/organizations",
       "requirements": [
         {
           "requirement": "Letter of request",
@@ -3744,7 +3742,7 @@
       "office_division": "MUNICIPAL AGRICULTURE OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "All residents of Los Baños",
+      "who_may_avail": "All residents of the municipality",
       "requirements": [
         {
           "requirement": "None",
@@ -3783,7 +3781,7 @@
       "office_division": "MUNICIPAL AGRICULTURE OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "All residents of Los Baños",
+      "who_may_avail": "All residents of the municipality",
       "requirements": [
         {
           "requirement": "Request letter",
@@ -3846,7 +3844,7 @@
       "office_division": "MUNICIPAL AGRICULTURE OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "All residents of Los Baños",
+      "who_may_avail": "All residents of the municipality",
       "requirements": [
         {
           "requirement": "None",
@@ -3877,7 +3875,7 @@
       "office_division": "MUNICIPAL AGRICULTURE OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "All residents of Los Baños",
+      "who_may_avail": "All residents of the municipality",
       "requirements": [
         {
           "requirement": "None",
@@ -3904,7 +3902,7 @@
       "office_division": "MUNICIPAL AGRICULTURE OFFICE",
       "classification": "Simple",
       "type_of_transaction": "G2C",
-      "who_may_avail": "All residents of Los Baños",
+      "who_may_avail": "All residents of the municipality",
       "requirements": [],
       "client_steps": [
         {
