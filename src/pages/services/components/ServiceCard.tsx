@@ -19,6 +19,8 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent } from '@/components/ui/Card';
 
+import { toTitleCase } from '@/lib/stringUtils';
+
 import type { Service } from '@/types/servicesTypes';
 
 // Icons
@@ -50,7 +52,7 @@ interface ServiceCardProps {
 function serviceMetaLine(service: Service) {
   return [
     service.category.name,
-    service.officeDivision,
+    service.officeDivision ? toTitleCase(service.officeDivision) : null,
     service.classification,
     service.url ? 'Online' : null,
   ]

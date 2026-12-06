@@ -35,7 +35,7 @@ function DepartmentCard({ department }: { department: Department }) {
         <Icon aria-hidden='true' className='h-5 w-5' />
       </div>
       <div className='min-w-0 flex-1'>
-        <h2 className='group-hover:text-kapwa-text-brand text-kapwa-text-strong line-clamp-2 text-base leading-tight font-bold transition-colors'>
+        <h2 className='group-hover:text-kapwa-text-brand text-kapwa-text-strong text-base leading-tight font-bold transition-colors'>
           {toTitleCase(formatGovName(department.office_name, 'department'))}
         </h2>
         {head && (
@@ -76,9 +76,11 @@ export default function DepartmentsIndex() {
       return clean(a.office_name).localeCompare(clean(b.office_name));
     });
 
-  const missingContactCount = filtered.filter(
-    d => !d.department_head?.name || !firstTrunkline(d)
-  ).length;
+  const withoutHead = filtered.filter(d => !d.department_head?.name).length;
+  const withoutPhone = filtered.filter(d => !firstTrunkline(d)).length;
+  const noneListed =
+    withoutHead === filtered.length && withoutPhone === filtered.length;
+  const someMissing = withoutHead > 0 || withoutPhone > 0;
 
   return (
     <>
@@ -94,9 +96,9 @@ export default function DepartmentsIndex() {
         />
       </PageHero>
 
-      {missingContactCount > 0 && (
+      {someMissing && (
         <p className='text-kapwa-text-support mb-4 text-sm'>
-          {missingContactCount === filtered.length
+          {noneListed
             ? 'Office heads and contact numbers are not published here yet.'
             : 'Some offices do not have a head or contact number listed yet.'}
         </p>

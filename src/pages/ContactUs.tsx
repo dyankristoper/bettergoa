@@ -102,7 +102,7 @@ const ContactUs: FC = () => {
 
       <div className='container mx-auto px-4 py-8 md:py-12'>
         {/* Header Section */}
-        <div className='bg-kapwa-bg-surface border-kapwa-border-weak mt-4 rounded-lg border p-6 shadow-xs md:p-8 md:py-16'>
+        <div className='bg-kapwa-bg-surface border-kapwa-border-weak mt-4 rounded-lg border p-6 shadow-xs md:p-8 md:py-12'>
           <div className='mx-auto max-w-4xl text-center'>
             <div className='mb-6 flex justify-center'>
               <div className='bg-kapwa-bg-brand-weak rounded-full p-4'>
@@ -115,7 +115,7 @@ const ContactUs: FC = () => {
             <h1 className='text-kapwa-text-strong kapwa-heading-xl font-extrabold'>
               Connect with Us
             </h1>
-            <p className='text-kapwa-text-support mx-auto mb-8 max-w-3xl text-lg md:text-xl'>
+            <p className='text-kapwa-text-support mx-auto max-w-3xl text-lg md:text-xl'>
               We&apos;re a passionate community of volunteers, developers, and
               designers dedicated to improving digital public services in{' '}
               {config.lgu.name}. Whether you have a question, a suggestion, or

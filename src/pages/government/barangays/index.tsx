@@ -65,9 +65,11 @@ export default function BarangaysIndex() {
     .filter(b => b.barangay_name.toLowerCase().includes(search.toLowerCase()))
     .sort((a, b) => a.barangay_name.localeCompare(b.barangay_name));
 
-  const missingDetailsCount = filtered.filter(
-    b => !findPunongBarangay(b) || !b.trunkline?.length
-  ).length;
+  const withoutPunong = filtered.filter(b => !findPunongBarangay(b)).length;
+  const withoutPhone = filtered.filter(b => !b.trunkline?.length).length;
+  const noneListed =
+    withoutPunong === filtered.length && withoutPhone === filtered.length;
+  const someMissing = withoutPunong > 0 || withoutPhone > 0;
 
   return (
     <>
@@ -83,9 +85,9 @@ export default function BarangaysIndex() {
         />
       </PageHero>
 
-      {missingDetailsCount > 0 && (
+      {someMissing && (
         <p className='text-kapwa-text-support mb-4 text-sm'>
-          {missingDetailsCount === filtered.length
+          {noneListed
             ? 'Barangay officials and contact numbers are not published here yet.'
             : 'Some barangays do not have officials or contact numbers listed yet.'}
         </p>

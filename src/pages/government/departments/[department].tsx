@@ -72,7 +72,7 @@ export default function DepartmentDetail() {
 
       {/* --- COMPACT IDENTITY HEADER --- */}
       <Card hover={false} className='rounded-xl p-6'>
-        <div className='mb-4 flex flex-wrap items-start justify-between gap-3'>
+        <div className='flex flex-wrap items-start justify-between gap-3'>
           <div className='flex min-w-0 items-start gap-3'>
             <Briefcase
               aria-hidden='true'
@@ -91,49 +91,51 @@ export default function DepartmentDetail() {
 
         {/* Middle: Address */}
         {dept.address && (
-          <p className='text-kapwa-text-support mb-4 text-sm'>
+          <p className='text-kapwa-text-support mt-4 text-sm'>
             {dept.address}, {lguLabels.location}
           </p>
         )}
 
         {/* Bottom: Contact Row */}
-        <div className='flex flex-col gap-4 text-sm md:flex-row md:gap-6'>
-          {contactValue &&
-            (telUri ? (
+        {(contactValue || dept.website || dept.email) && (
+          <div className='mt-4 flex flex-col gap-4 text-sm md:flex-row md:gap-6'>
+            {contactValue &&
+              (telUri ? (
+                <a
+                  href={telUri}
+                  className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
+                >
+                  <PhoneIcon aria-hidden='true' className='h-4 w-4' />
+                  <span>{contactValue}</span>
+                </a>
+              ) : (
+                <span className='text-kapwa-text-support flex items-center gap-2'>
+                  <PhoneIcon aria-hidden='true' className='h-4 w-4' />
+                  <span>{contactValue}</span>
+                </span>
+              ))}
+            {dept.website && (
               <a
-                href={telUri}
+                href={dept.website}
+                target='_blank'
+                rel='noreferrer'
                 className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
               >
-                <PhoneIcon aria-hidden='true' className='h-4 w-4' />
-                <span>{contactValue}</span>
+                <GlobeIcon aria-hidden='true' className='h-4 w-4' />
+                <span>Website</span>
               </a>
-            ) : (
-              <span className='text-kapwa-text-support flex items-center gap-2'>
-                <PhoneIcon aria-hidden='true' className='h-4 w-4' />
-                <span>{contactValue}</span>
-              </span>
-            ))}
-          {dept.website && (
-            <a
-              href={dept.website}
-              target='_blank'
-              rel='noreferrer'
-              className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
-            >
-              <GlobeIcon aria-hidden='true' className='h-4 w-4' />
-              <span>Website</span>
-            </a>
-          )}
-          {dept.email && (
-            <a
-              href={`mailto:${dept.email}`}
-              className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
-            >
-              <MailIcon aria-hidden='true' className='h-4 w-4' />
-              <span>{dept.email}</span>
-            </a>
-          )}
-        </div>
+            )}
+            {dept.email && (
+              <a
+                href={`mailto:${dept.email}`}
+                className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
+              >
+                <MailIcon aria-hidden='true' className='h-4 w-4' />
+                <span>{dept.email}</span>
+              </a>
+            )}
+          </div>
+        )}
       </Card>
 
       {/* --- MAIN CONTENT --- */}
