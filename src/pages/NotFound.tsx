@@ -49,7 +49,7 @@ export default function NotFound() {
               <Button
                 variant='outline'
                 size='lg'
-                className='text-kapwa-text-inverse hover:bg-kapwa-bg-surface/10 border-white px-8'
+                className='text-kapwa-text-inverse hover:bg-kapwa-bg-surface/10 border-kapwa-border-inverse px-8'
                 onClick={() => window.history.back()}
               >
                 Go Back

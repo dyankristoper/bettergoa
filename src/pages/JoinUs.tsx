@@ -24,7 +24,7 @@ const JoinUs: FC = () => {
   const discordUrl = config.portal.discordUrl;
 
   return (
-    <div className='min-h-screen bg-linear-to-br from-kapwa-brand-50 via-white to-kapwa-orange-50'>
+    <div className='min-h-screen bg-linear-to-br from-kapwa-brand-50 via-kapwa-bg-surface to-kapwa-orange-50'>
       <SEO
         title='Join Us'
         description='A volunteer-led civic tech initiative building open-source tools to make government more transparent, efficient, and accessible.'
@@ -69,7 +69,7 @@ const JoinUs: FC = () => {
                 variant='outline'
                 size='lg'
                 rightIcon={<ArrowRightIcon className='h-5 w-5' />}
-                className='hover:text-kapwa-text-brand text-kapwa-text-inverse hover:bg-kapwa-bg-surface rounded-lg border-2 border-white px-8 py-4'
+                className='hover:text-kapwa-text-brand text-kapwa-text-inverse hover:bg-kapwa-bg-surface rounded-lg border-2 border-kapwa-border-inverse px-8 py-4'
               >
                 Learn More
               </Button>
@@ -199,7 +199,7 @@ const JoinUs: FC = () => {
             <h2 className='mb-12 bg-linear-to-r from-kapwa-yellow-300 via-kapwa-orange-300 to-kapwa-red-300 bg-clip-text text-4xl font-black text-transparent md:text-6xl'>
               WE&apos;RE DONE WAITING
             </h2>
-            <div className='rounded-3xl border border-white/20 bg-linear-to-r from-white/20 to-white/10 p-10 shadow-2xl backdrop-blur-lg md:p-16'>
+            <div className='rounded-3xl border border-kapwa-border-inverse/20 bg-linear-to-r from-kapwa-bg-surface/20 to-kapwa-bg-surface/10 p-10 shadow-2xl backdrop-blur-lg md:p-16'>
               <blockquote className='space-y-8 text-center kapwa-heading-lg leading-relaxed font-bold'>
                 <p className='kapwa-heading-xl font-black tracking-wider text-kapwa-text-accent-yellow uppercase'>
                   &ldquo;WE&apos;RE ANGRY. YOU&apos;RE ANGRY.&rdquo;
@@ -244,7 +244,7 @@ const JoinUs: FC = () => {
         </div>
         {/* Decorative elements */}
         <div className='absolute top-10 left-10 opacity-10'>
-          <RocketIcon className='h-32 w-32 rotate-45 transform text-yellow-400' />
+          <RocketIcon className='h-32 w-32 rotate-45 transform text-kapwa-yellow-400' />
         </div>
         <div className='absolute right-10 bottom-10 opacity-10'>
           <CodeIcon className='h-40 w-40 -rotate-12 transform text-kapwa-orange-400' />
@@ -288,16 +288,15 @@ const JoinUs: FC = () => {
                 variant='outline'
                 size='lg'
                 leftIcon={<LightbulbIcon className='h-5 w-5' />}
-                className='hover:text-kapwa-text-brand text-kapwa-text-inverse hover:bg-kapwa-bg-surface rounded-lg border-2 border-white px-8 py-4'
+                className='hover:text-kapwa-text-brand text-kapwa-text-inverse hover:bg-kapwa-bg-surface rounded-lg border-2 border-kapwa-border-inverse px-8 py-4'
               >
                 Explore Project Ideas
               </Button>
             </div>
 
-            <div className='mt-8 border-t border-white/20 pt-6'>
+            <div className='mt-8 border-t border-kapwa-border-inverse/20 pt-6'>
               <p className='text-sm text-kapwa-text-inverse/80'>
-                Open source • Community-driven • Built with ❤️ for the
-                Philippines
+                Open source • Community-driven • Built for the Philippines
               </p>
             </div>
           </div>

@@ -148,7 +148,7 @@ const ForexPage: FC = () => {
             <div className='border-kapwa-border-brand h-12 w-12 animate-spin rounded-full border-t-2 border-b-2'></div>
           </div>
         ) : error ? (
-          <div className='bg-kapwa-bg-danger-weak text-kapwa-text-danger rounded-sm border-l-4 border-red-500 p-4 shadow-md'>
+          <div className='bg-kapwa-bg-danger-weak text-kapwa-text-danger rounded-sm border-l-4 border-kapwa-border-danger p-4 shadow-md'>
             <p className='font-bold'>Error</p>
             <p>{error}</p>
           </div>
@@ -185,7 +185,7 @@ const ForexPage: FC = () => {
                         }
                       }}
                       autoFocus
-                      className='focus:ring-kapwa-border-brand focus:border-kapwa-border-brand border-kapwa-border-weak bg-kapwa-bg-surface block w-full rounded-md border py-2 pr-10 pl-10 leading-5 placeholder-gray-500 focus:placeholder-gray-400 focus:ring-1 focus:outline-none sm:text-sm'
+                      className='focus:ring-kapwa-border-brand focus:border-kapwa-border-brand border-kapwa-border-weak bg-kapwa-bg-surface block w-full rounded-md border py-2 pr-10 pl-10 leading-5 placeholder:text-kapwa-text-support focus:ring-1 focus:outline-none sm:text-sm'
                     />
                     <div className='absolute inset-y-0 right-0 flex items-center pr-3'>
                       <button
@@ -299,7 +299,7 @@ const ForexPage: FC = () => {
                         onClick={() => setTimeframe(period)}
                         className={`rounded-md px-3 py-1 text-sm ${
                           timeframe === period
-                            ? 'bg-kapwa-bg-brand-default text-white'
+                            ? 'bg-kapwa-bg-brand-default text-kapwa-text-inverse'
                             : 'hover:bg-kapwa-bg-active bg-kapwa-bg-surface-raised text-kapwa-text-support'
                         }`}
                       >
