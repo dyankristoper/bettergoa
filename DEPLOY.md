@@ -3,6 +3,11 @@
 BetterGoa runs on Vercel at https://bettergoa.vercel.app. Vercel builds and
 deploys every push through its Git integration. GitHub Actions only run checks.
 
+| Environment | Branch    | URL                                       | Access  |
+| ----------- | --------- | ----------------------------------------- | ------- |
+| Production  | `main`    | https://bettergoa.vercel.app              | Public  |
+| Staging     | `staging` | https://staging-bettergoa.vercel.app      | Public (noindex) |
+
 ## Vercel project settings
 
 `vercel.json` already sets most of these. Check them when you create the project:
@@ -26,9 +31,16 @@ Set it for Production and Preview in Project Settings, then redeploy.
 
 ## Staging
 
-The `staging` branch deploys to a private Vercel branch domain,
-`staging-bettergoa.vercel.app`, behind Vercel Authentication. The
-`OPENWEATHERMAP_API_KEY` set for Preview covers it.
+The `staging` branch deploys to the Vercel domain
+`staging-bettergoa.vercel.app`. It is public on purpose, so reviews can be
+shared with volunteers and the LGU. A host-scoped header rule in `vercel.json`
+sends `X-Robots-Tag: noindex, nofollow` on that domain only, so search engines
+skip it while production stays indexable. Don't put unreviewed sensitive data on
+staging. The `OPENWEATHERMAP_API_KEY` set for Preview covers it.
+
+Recommended Vercel setting: Deployment Protection, Vercel Authentication ON,
+scope Standard Protection. That keeps feature-branch preview URLs private, while
+added domains (staging) and production stay public.
 
 Promoting staging to production:
 
