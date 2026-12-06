@@ -189,5 +189,5 @@ export const footerNavigation = {
       href: config.portal.githubUrl,
       target: '_blank',
     },
-  ],
+  ].filter(link => link.href),
 };

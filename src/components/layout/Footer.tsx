@@ -63,15 +63,16 @@ export const Footer: FC = () => {
             </p>
             <div className='flex space-x-4'>
               {footerNavigation.socialLinks.map(link => (
-                <Link
+                <a
                   key={link.label}
-                  to={link.href}
+                  href={link.href}
+                  aria-label={link.label}
                   className='transition-colors text-kapwa-text-disabled hover:text-kapwa-text-inverse'
                   target='_blank'
                   rel='noopener noreferrer'
                 >
                   {getSocialIcon(link.label)}
-                </Link>
+                </a>
               ))}
             </div>
           </div>

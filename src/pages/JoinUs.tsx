@@ -21,6 +21,8 @@ import { config } from '@/lib/lguConfig';
 import { SEO } from '@/components/layout/SEO';
 
 const JoinUs: FC = () => {
+  const discordUrl = config.portal.discordUrl;
+
   return (
     <div className='min-h-screen bg-linear-to-br from-kapwa-brand-50 via-white to-kapwa-orange-50'>
       <SEO
@@ -49,17 +51,19 @@ const JoinUs: FC = () => {
               transparent, efficient, and accessible to every Filipino.
             </p>
             <div className='flex flex-col justify-center gap-4 sm:flex-row'>
-              <Button
-                href='https://discord.gg/mHtThpN8bT'
-                target='_blank'
-                rel='noreferrer'
-                variant='secondary'
-                size='lg'
-                leftIcon={<MessageCircleIcon className='h-5 w-5' />}
-                className='text-kapwa-text-strong transform rounded-lg bg-kapwa-bg-accent-yellow-weak px-8 py-4 shadow-lg transition-all hover:scale-105'
-              >
-                Join Our Discord
-              </Button>
+              {discordUrl && (
+                <Button
+                  href={discordUrl}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  variant='secondary'
+                  size='lg'
+                  leftIcon={<MessageCircleIcon className='h-5 w-5' />}
+                  className='text-kapwa-text-strong transform rounded-lg bg-kapwa-bg-accent-yellow-weak px-8 py-4 shadow-lg transition-all hover:scale-105'
+                >
+                  Join Our Discord
+                </Button>
+              )}
               <Button
                 href='#mission'
                 variant='outline'
@@ -261,24 +265,26 @@ const JoinUs: FC = () => {
             </p>
 
             <div className='flex flex-col items-center justify-center gap-6 sm:flex-row'>
-              <Button
-                href='https://discord.gg/mHtThpN8bT'
-                target='_blank'
-                rel='noreferrer'
-                variant='secondary'
-                size='lg'
-                leftIcon={<MessageCircleIcon className='h-6 w-6' />}
-                className='text-kapwa-text-strong transform rounded-lg bg-kapwa-bg-accent-yellow-weak px-8 py-4 text-lg shadow-lg transition-all hover:scale-105'
-              >
-                Join Our Discord Community
-              </Button>
+              {discordUrl && (
+                <>
+                  <Button
+                    href={discordUrl}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    variant='secondary'
+                    size='lg'
+                    leftIcon={<MessageCircleIcon className='h-6 w-6' />}
+                    className='text-kapwa-text-strong transform rounded-lg bg-kapwa-bg-accent-yellow-weak px-8 py-4 text-lg shadow-lg transition-all hover:scale-105'
+                  >
+                    Join Our Discord Community
+                  </Button>
 
-              <div className='text-kapwa-text-inverse font-medium'>or</div>
+                  <div className='text-kapwa-text-inverse font-medium'>or</div>
+                </>
+              )}
 
               <Button
                 href='/ideas'
-                target='_blank'
-                rel='noreferrer'
                 variant='outline'
                 size='lg'
                 leftIcon={<LightbulbIcon className='h-5 w-5' />}

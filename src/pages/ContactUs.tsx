@@ -18,7 +18,7 @@ import { config } from '@/lib/lguConfig';
 import { SEO } from '@/components/layout/SEO';
 
 const ContactUs: FC = () => {
-  const contactMethods = [
+  const allContactMethods = [
     {
       icon: <MailIcon className='h-8 w-8' />,
       title: 'Email Us',
@@ -54,6 +54,7 @@ const ContactUs: FC = () => {
       color: 'bg-kapwa-bg-brand-weak text-kapwa-text-brand',
     },
   ];
+  const contactMethods = allContactMethods.filter(method => method.action);
 
   const faqs = [
     {
