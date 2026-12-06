@@ -37,7 +37,7 @@
     "title": "Pinakabagong Balita at Updates"
   },
   "footer": {
-    "copyright": "2025 BetterGoa - Isang community project sa ilalim ng BetterGov.ph. Lahat ng nilalaman ay public domain maliban kung iba ang nakasaad."
+    "copyright": "© {{year}} BetterGoa - Isang community project sa ilalim ng BetterGov.ph. Lahat ng nilalaman ay public domain maliban kung iba ang nakasaad."
   },
   "navbar": {
     "home": "Home",

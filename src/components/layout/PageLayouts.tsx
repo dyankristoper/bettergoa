@@ -1,5 +1,7 @@
 import { ComponentType, ReactNode } from 'react';
 
+import { Link } from 'react-router-dom';
+
 import { cn } from '@/lib/utils';
 import type { BreadcrumbItem } from '@/types/components';
 
@@ -26,28 +28,32 @@ export function PageHero({
       {breadcrumb && breadcrumb.length > 0 && (
         <nav className='mb-4' aria-label='Breadcrumb'>
           <ol className='flex items-center justify-center gap-2 text-sm'>
-            {breadcrumb.map((crumb, index) => (
-              <li key={crumb.href} className='flex items-center gap-2'>
-                {index > 0 && (
-                  <span className='text-kapwa-text-weak' aria-hidden='true'>
-                    /
-                  </span>
-                )}
-                <a
-                  href={crumb.href}
-                  className={`${
-                    index === breadcrumb.length - 1
-                      ? 'text-kapwa-text-strong font-medium'
-                      : 'text-kapwa-text-weak hover:text-kapwa-text-link'
-                  }`}
-                  aria-current={
-                    index === breadcrumb.length - 1 ? 'page' : undefined
-                  }
-                >
-                  {crumb.label}
-                </a>
-              </li>
-            ))}
+            {breadcrumb.map((crumb, index) => {
+              const isCurrent = index === breadcrumb.length - 1;
+              return (
+                <li key={crumb.href} className='flex items-center gap-2'>
+                  {index > 0 && (
+                    <span
+                      className='text-kapwa-text-support'
+                      aria-hidden='true'
+                    >
+                      /
+                    </span>
+                  )}
+                  <Link
+                    to={crumb.href}
+                    className={
+                      isCurrent
+                        ? 'text-kapwa-text-strong font-medium'
+                        : 'text-kapwa-text-support hover:text-kapwa-text-brand hover:underline'
+                    }
+                    aria-current={isCurrent ? 'page' : undefined}
+                  >
+                    {crumb.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ol>
         </nav>
       )}
@@ -55,7 +61,7 @@ export function PageHero({
         {title}
       </h1>
       {description && (
-        <p className='text-kapwa-text-on-disabled mx-auto max-w-2xl text-sm leading-relaxed md:text-base'>
+        <p className='text-kapwa-text-support mx-auto max-w-2xl text-sm leading-relaxed md:text-base'>
           {description}
         </p>
       )}

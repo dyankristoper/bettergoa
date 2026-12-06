@@ -183,10 +183,10 @@ describe('Card Component', () => {
       expect(img).toHaveAttribute('loading', 'lazy');
     });
 
-    it('has default alt text', () => {
+    it('is decorative when no alt is given', () => {
       const { container } = render(<CardImage src='/test.jpg' />);
       const img = container.querySelector('img');
-      expect(img).toHaveAttribute('alt', 'Card visualization');
+      expect(img).toHaveAttribute('alt', '');
     });
   });
 

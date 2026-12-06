@@ -37,7 +37,7 @@
     "title": "Latest News & Updates"
   },
   "footer": {
-    "copyright": "2025 BetterGoa - A community project under BetterGov.ph. All content is public domain unless otherwise specified."
+    "copyright": "© {{year}} BetterGoa - A community project under BetterGov.ph. All content is public domain unless otherwise specified."
   },
   "navbar": {
     "home": "Home",

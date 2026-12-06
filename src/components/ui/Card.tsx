@@ -203,7 +203,7 @@ export const CardFooter = ({
  * - Fixed height of 192px (h-48)
  * - Uses object-cover for proper image scaling
  * - Lazy loading enabled for performance
- * - Fallback alt text provided for accessibility
+ * - Treated as decorative (empty alt) unless an alt is passed
  */
 export const CardImage = ({
   className,
@@ -217,7 +217,7 @@ export const CardImage = ({
       )}
       loading='lazy'
       {...props}
-      alt={props.alt || 'Card visualization'}
+      alt={props.alt ?? ''}
     />
   </div>
 );
