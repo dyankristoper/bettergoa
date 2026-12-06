@@ -229,7 +229,7 @@ const MeilisearchInstantSearch: FC = () => {
               submit:
                 'absolute top-0 right-0 h-full px-3 text-kapwa-text-strong hover:text-kapwa-text-info',
               reset:
-                'absolute top-0 right-8 h-full px-3 text-kapwa-text-disabled hover:text-kapwa-text-support',
+                'absolute top-0 right-8 h-full px-3 text-kapwa-text-support hover:text-kapwa-text-support',
             }}
           />
 

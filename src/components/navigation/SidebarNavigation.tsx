@@ -40,7 +40,7 @@ export function SidebarGroup({
 }) {
   return (
     <div className='mb-4 last:mb-0'>
-      <h3 className='text-kapwa-text-disabled px-3 py-2 text-[10px] font-bold tracking-widest uppercase'>
+      <h3 className='text-kapwa-text-support px-3 py-2 text-[10px] font-bold tracking-widest uppercase'>
         {title}
       </h3>
       <ul className='space-y-1'>{children}</ul>
@@ -85,14 +85,14 @@ export function SidebarItem({
     <>
       {Icon && (
         <Icon
-          className={`mt-0.5 h-4 w-4 shrink-0 ${active ? 'text-kapwa-text-brand' : 'group-hover:text-kapwa-text-on-disabled text-kapwa-text-disabled'}`}
+          className={`mt-0.5 h-4 w-4 shrink-0 ${active ? 'text-kapwa-text-brand' : 'group-hover:text-kapwa-text-strong text-kapwa-text-support'}`}
         />
       )}
       <div className='flex flex-col overflow-hidden text-left'>
         <span className='truncate'>{label}</span>
         {description && (
           <span
-            className={`text-[11px] leading-tight ${active ? 'text-kapwa-text-brand/70' : 'text-kapwa-text-disabled'}`}
+            className={`text-[11px] leading-tight ${active ? 'text-kapwa-text-brand/70' : 'text-kapwa-text-support'}`}
           >
             {description}
           </span>
