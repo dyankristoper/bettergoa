@@ -1,22 +1,22 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
-import { Briefcase, GraduationCapIcon, UsersIcon } from 'lucide-react';
+import {
+  ArrowLeft,
+  Briefcase,
+  ExternalLink,
+  GraduationCapIcon,
+  UsersIcon,
+} from 'lucide-react';
 
 import { BarangayHeader } from '@/components/government/BarangayHeader';
 import {
   OfficialCard,
   PunongBarangayCard,
 } from '@/components/government/OfficialCard';
-import {
-  Breadcrumb,
-  BreadcrumbHome,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/navigation/Breadcrumb';
+import { BreadcrumbTrail } from '@/components/navigation/Breadcrumb';
 
+import { config } from '@/lib/lguConfig';
+import { lguLabels } from '@/lib/lguLabels';
 import { toTitleCase } from '@/lib/stringUtils';
 
 import type { Barangay, DirectoryOfficial } from '@/types/directoryTypes';
@@ -38,6 +38,37 @@ function groupOfficials(officials: DirectoryOfficial[] = []) {
   };
 }
 
+const noticeLinkClass =
+  'text-kapwa-text-link hover:text-kapwa-text-link-hover inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-2';
+
+function BarangayNoDataNotice() {
+  return (
+    <section className='bg-kapwa-bg-surface-raised border-kapwa-border-weak rounded-xl border p-6'>
+      <p className='text-kapwa-text-strong text-base font-semibold'>
+        Detailed information for this barangay is not available yet.
+      </p>
+      <div className='mt-3 flex flex-col gap-x-6 sm:flex-row sm:flex-wrap'>
+        <Link to='/government/barangays' className={noticeLinkClass}>
+          <ArrowLeft aria-hidden='true' className='h-4 w-4' />
+          Back to all barangays
+        </Link>
+        <a
+          href={config.lgu.officialWebsite}
+          target='_blank'
+          rel='noopener noreferrer'
+          className={noticeLinkClass}
+        >
+          {lguLabels.name} Official Page
+          <ExternalLink aria-hidden='true' className='h-4 w-4' />
+        </a>
+        <Link to='/contact' className={noticeLinkClass}>
+          Contact us
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default function BarangayDetail() {
   const { barangay: slug } = useParams();
   const barangay = barangaysData.find(b => b.slug === slug);
@@ -49,48 +80,38 @@ export default function BarangayDetail() {
     groupOfficials(barangay.officials);
   const hasOfficials = (barangay.officials?.length ?? 0) > 0;
   const hasAdministration = Boolean(secretary || treasurer);
+  const hasProfileData = Boolean(
+    barangay.address || barangay.trunkline || barangay.website
+  );
+  const barangayName = toTitleCase(
+    barangay.barangay_name.replace('BARANGAY ', '')
+  );
 
   return (
     <div className='animate-in fade-in space-y-6 pb-20 duration-500'>
-      {/* Skip Link for Accessibility */}
-      <a
-        href='#main-content'
-        className='focus:bg-kapwa-bg-surface focus:text-kapwa-text-strong focus:ring-kapwa-border-focus sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:ring-2'
-      >
-        Skip to main content
-      </a>
-
-      {/* --- BREADCRUMBS --- */}
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbHome href='/' />
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href='/government/barangays'>
-              Barangays
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>
-              {toTitleCase(barangay.barangay_name.replace('BARANGAY ', ''))}
-            </BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <BreadcrumbTrail
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Barangays', href: '/government/barangays' },
+          {
+            label: barangayName,
+            href: `/government/barangays/${barangay.slug}`,
+          },
+        ]}
+      />
 
       {/* --- COMPACT IDENTITY HEADER --- */}
       <BarangayHeader barangay={barangay} />
 
       {/* --- OFFICIALS SECTION (Unified) --- */}
-      <main id='main-content' className='space-y-6'>
+      {!hasOfficials && !hasProfileData && <BarangayNoDataNotice />}
+
+      <div className='space-y-6'>
         {hasOfficials && (
           <div className='border-kapwa-border-weak flex items-center gap-2 border-b pb-3'>
             <UsersIcon
               aria-hidden='true'
-              className='text-kapwa-text-disabled h-4 w-4'
+              className='text-kapwa-text-support h-4 w-4'
             />
             <h2
               id='officials-heading'
@@ -103,25 +124,19 @@ export default function BarangayDetail() {
 
         {/* Punong Barangay */}
         {punongBarangay && (
-          <div className='space-y-2' role='group' aria-label='Chief Executive'>
-            <p className='sr-only'>Chief Executive</p>
-            <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+          <section className='space-y-2'>
+            <h3 className='text-kapwa-text-strong kapwa-heading-sm pl-1'>
               Chief Executive
-            </p>
+            </h3>
             <PunongBarangayCard official={punongBarangay} />
-          </div>
+          </section>
         )}
 
         {kagawads.length > 0 && (
-          <div
-            className='space-y-2'
-            role='group'
-            aria-label='Sangguniang Barangay'
-          >
-            <p className='sr-only'>Sangguniang Barangay</p>
-            <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+          <section className='space-y-2'>
+            <h3 className='text-kapwa-text-strong kapwa-heading-sm pl-1'>
               Sangguniang Barangay
-            </p>
+            </h3>
             <div className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'>
               {kagawads.map(kagawad => (
                 <OfficialCard
@@ -132,19 +147,14 @@ export default function BarangayDetail() {
                 />
               ))}
             </div>
-          </div>
+          </section>
         )}
 
         {skOfficials.length > 0 && (
-          <div
-            className='space-y-2'
-            role='group'
-            aria-label='Sangguniang Kabataan'
-          >
-            <p className='sr-only'>Sangguniang Kabataan</p>
-            <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+          <section className='space-y-2'>
+            <h3 className='text-kapwa-text-strong kapwa-heading-sm pl-1'>
               Sangguniang Kabataan
-            </p>
+            </h3>
             <div className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'>
               {skOfficials.map(sk => (
                 <OfficialCard
@@ -155,19 +165,14 @@ export default function BarangayDetail() {
                 />
               ))}
             </div>
-          </div>
+          </section>
         )}
 
         {hasAdministration && (
-          <div
-            className='space-y-2'
-            role='group'
-            aria-label='Barangay Administration'
-          >
-            <p className='sr-only'>Barangay Administration</p>
-            <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+          <section className='space-y-2'>
+            <h3 className='text-kapwa-text-strong kapwa-heading-sm pl-1'>
               Barangay Administration
-            </p>
+            </h3>
             <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
               {secretary && (
                 <OfficialCard
@@ -184,9 +189,9 @@ export default function BarangayDetail() {
                 />
               )}
             </div>
-          </div>
+          </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

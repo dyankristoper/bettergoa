@@ -27,18 +27,23 @@ const TermsOfService: FC = () => {
       />
 
       {/* Header Section */}
-      <section className='from-kapwa-brand-600 text-kapwa-text-inverse bg-linear-to-r to-kapwa-blue-700 py-16'>
+      <section className='bg-kapwa-bg-brand-default text-kapwa-text-inverse py-16'>
         <div className='container mx-auto px-4'>
           <div className='mx-auto max-w-4xl text-center'>
             <div className='mb-6 flex justify-center'>
-              <div className='bg-kapwa-bg-surface/20 rounded-full p-4 backdrop-blur-sm'>
-                <Scale className='text-kapwa-text-inverse h-12 w-12' />
+              <div className='bg-kapwa-bg-brand-hover rounded-full p-4'>
+                <Scale
+                  aria-hidden='true'
+                  className='text-kapwa-text-inverse h-12 w-12'
+                />
               </div>
             </div>
-            <h1 className='text-kapwa-text-strong kapwa-heading-xl font-extrabold'>
+            <h1 className='text-kapwa-text-inverse kapwa-heading-xl font-extrabold'>
               Terms of Service
             </h1>
-            <p className='text-xl opacity-90'>Last Updated: {currentDate}</p>
+            <p className='text-kapwa-text-inverse text-xl'>
+              Last Updated: {currentDate}
+            </p>
           </div>
         </div>
       </section>
@@ -400,10 +405,10 @@ const TermsOfService: FC = () => {
               </p>
               <p className='text-kapwa-text-brand-bold text-xl font-semibold'>
                 <a
-                  href='mailto:volunteers@bettergov.ph'
+                  href={`mailto:${config.portal.contactEmail}`}
                   className='hover:text-kapwa-text-brand transition-colors'
                 >
-                  volunteers@bettergov.ph
+                  {config.portal.contactEmail}
                 </a>
               </p>
               <p className='text-kapwa-text-brand-bold mt-4 italic'>

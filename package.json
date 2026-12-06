@@ -30,6 +30,7 @@
     "openlgu:reconcile": "npm run openlgu:pipeline:shadow",
     "wrangler": "wrangler",
     "functions:dev": "npx wrangler pages dev --proxy 5173",
+    "check:links": "node scripts/check-links.mjs",
     "generate:sitemap": "node ./scripts/generate-sitemap.js",
     "db:migrate": "./scripts/migrate.sh local",
     "db:migrate:remote": "./scripts/migrate.sh remote",

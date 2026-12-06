@@ -21,6 +21,9 @@ export interface SidebarLayoutProps {
   headerNode?: ReactNode;
   collapsible?: boolean;
   defaultCollapsed?: boolean;
+  contentVariant?: 'card' | 'plain';
+  /** Set when rendered inside a parent that already provides the page container */
+  nested?: boolean;
   className?: string;
 }
 
@@ -31,6 +34,8 @@ export function SidebarLayout({
   headerNode, // New prop
   collapsible = false,
   defaultCollapsed = false,
+  contentVariant = 'card',
+  nested = false,
   className = '',
 }: SidebarLayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -57,7 +62,7 @@ export function SidebarLayout({
 
   return (
     <div className={`bg-kapwa-bg-surface min-h-screen ${className}`}>
-      <div className='container mx-auto py-6 sm:px-4 md:py-8'>
+      <div className={cn('py-6 md:py-8', !nested && 'container mx-auto px-4')}>
         {/* HEADER LOGIC: Custom Node OR Default ModuleHeader */}
         {headerNode ? (
           <div className='mb-8'>{headerNode}</div>
@@ -70,9 +75,10 @@ export function SidebarLayout({
         ) : null}
 
         {/* Mobile Sidebar Toggle */}
-        <div className='mb-4 md:hidden'>
+        <div className='mb-4 lg:hidden'>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
             className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-support active:bg-kapwa-bg-surface-raised flex w-full items-center justify-between rounded-xl border px-4 py-3 font-bold shadow-sm'
           >
             <span className='text-sm tracking-widest uppercase'>Menu</span>
@@ -84,11 +90,11 @@ export function SidebarLayout({
           </button>
         </div>
 
-        <div className='relative flex flex-col md:flex-row'>
+        <div className='relative flex flex-col lg:flex-row'>
           {/* Desktop Expand Button */}
           <div
             className={cn(
-              'absolute top-[6rem] left-0 z-10 hidden transition-all duration-500 ease-in-out md:block',
+              'absolute top-[6rem] left-0 z-10 hidden transition-all duration-500 ease-in-out lg:block',
               collapsible && isCollapsed
                 ? 'translate-x-0 opacity-100'
                 : 'pointer-events-none -translate-x-4 opacity-0'
@@ -96,7 +102,7 @@ export function SidebarLayout({
           >
             <button
               onClick={() => setIsCollapsed(false)}
-              className='hover:text-kapwa-text-brand hover:border-kapwa-border-brand border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-disabled rounded-lg border p-2 shadow-sm transition-colors'
+              className='hover:text-kapwa-text-brand hover:border-kapwa-border-brand border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-support rounded-lg border p-2 shadow-sm transition-colors'
               title='Expand Menu'
             >
               <PanelLeftOpen className='h-5 w-5' />
@@ -108,20 +114,20 @@ export function SidebarLayout({
             className={cn(
               'shrink-0',
               mobileMenuOpen ? 'block' : 'hidden',
-              'md:sticky md:top-[6rem] md:block md:self-start',
+              'lg:sticky lg:top-[6rem] lg:block lg:self-start',
               'transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]',
               'overflow-hidden',
               collapsible && isCollapsed
-                ? 'md:mr-12 md:w-0 md:opacity-0'
-                : 'md:mr-8 md:w-64 md:opacity-100 lg:w-72'
+                ? 'lg:mr-12 lg:w-0 lg:opacity-0'
+                : 'mb-4 lg:mr-8 lg:mb-0 lg:w-72 lg:opacity-100'
             )}
           >
-            <div className='w-64 lg:w-72'>
+            <div className='w-full lg:w-72'>
               {collapsible && (
-                <div className='mb-2 hidden justify-end md:flex'>
+                <div className='mb-2 hidden justify-end lg:flex'>
                   <button
                     onClick={() => setIsCollapsed(true)}
-                    className='hover:text-kapwa-text-brand text-kapwa-text-disabled flex items-center gap-1 text-[10px] font-bold tracking-widest uppercase transition-colors'
+                    className='hover:text-kapwa-text-brand text-kapwa-text-support flex items-center gap-1 text-xs font-semibold transition-colors'
                   >
                     Hide Menu <PanelLeftClose className='h-3.5 w-3.5' />
                   </button>
@@ -132,14 +138,18 @@ export function SidebarLayout({
           </aside>
 
           {/* Main Content */}
-          <main className='min-w-0 flex-1 transition-all duration-500 ease-in-out'>
+          <div className='min-w-0 flex-1 transition-all duration-500 ease-in-out'>
             <div
               id='layout-content'
-              className='border-kapwa-border-weak bg-kapwa-bg-surface min-h-[50vh] rounded-2xl border p-4 shadow-sm md:p-8'
+              className={cn(
+                'min-h-[50vh]',
+                contentVariant === 'card' &&
+                  'border-kapwa-border-weak bg-kapwa-bg-surface rounded-2xl border p-4 shadow-sm md:p-8'
+              )}
             >
               {children}
             </div>
-          </main>
+          </div>
         </div>
       </div>
     </div>

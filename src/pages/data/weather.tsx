@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 
-import * as LucideIcons from 'lucide-react';
+import { weatherIcons } from '@/lib/dataIcons';
 
 import {
   WEATHER_UNAVAILABLE_MESSAGE,
@@ -16,7 +16,7 @@ const WeatherPage: FC = () => {
 
   // Function to get weather icon component
   const getWeatherIcon = (iconName: string, size = 'h-8 w-8') => {
-    const Icon = LucideIcons[iconName as keyof typeof LucideIcons];
+    const Icon = weatherIcons[iconName];
     return Icon ? <Icon className={size} /> : null;
   };
 
@@ -63,18 +63,18 @@ const WeatherPage: FC = () => {
   const getWeatherBackground = (condition: string) => {
     const lowerCondition = condition.toLowerCase();
     if (lowerCondition.includes('clear'))
-      return 'bg-linear-to-br from-kapwa-blue-400 to-kapwa-blue-600';
+      return 'bg-kapwa-blue-700 text-kapwa-text-inverse';
     if (lowerCondition.includes('cloud'))
-      return 'bg-linear-to-br from-gray-300 to-gray-500 text-black';
+      return 'bg-kapwa-gray-200 text-kapwa-text-strong';
     if (lowerCondition.includes('rain') || lowerCondition.includes('drizzle'))
-      return 'bg-linear-to-br from-kapwa-blue-600 to-kapwa-blue-800';
+      return 'bg-kapwa-blue-800 text-kapwa-text-inverse';
     if (lowerCondition.includes('thunder'))
-      return 'bg-linear-to-br from-gray-700 to-gray-900 text-black';
+      return 'bg-kapwa-gray-900 text-kapwa-text-inverse';
     if (lowerCondition.includes('snow'))
-      return 'bg-linear-to-br from-kapwa-blue-100 to-kapwa-blue-300';
+      return 'bg-kapwa-blue-100 text-kapwa-text-strong';
     if (lowerCondition.includes('mist') || lowerCondition.includes('fog'))
-      return 'bg-linear-to-br from-gray-400 to-gray-600';
-    return 'bg-linear-to-br from-kapwa-blue-500 to-kapwa-blue-700';
+      return 'bg-kapwa-gray-100 text-kapwa-text-strong';
+    return 'bg-kapwa-blue-700 text-kapwa-text-inverse';
   };
 
   return (
@@ -85,7 +85,7 @@ const WeatherPage: FC = () => {
             <div className='border-kapwa-border-brand h-12 w-12 animate-spin rounded-full border-t-2 border-b-2'></div>
           </div>
         ) : error ? (
-          <div className='bg-kapwa-bg-danger-weak text-kapwa-text-danger rounded-sm border-l-4 border-red-500 p-4 shadow-md'>
+          <div className='bg-kapwa-bg-danger-weak text-kapwa-text-danger rounded-sm border-l-4 border-kapwa-border-danger p-4 shadow-md'>
             <p className='font-bold'>Error</p>
             <p>{error}</p>
           </div>

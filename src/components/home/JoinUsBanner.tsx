@@ -6,6 +6,8 @@ import { Button } from '@bettergov/kapwa/button';
 import { ArrowRightIcon, UsersIcon, ZapIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { config } from '@/lib/lguConfig';
+
 const JoinUsBanner: FC = () => {
   const { t } = useTranslation('common');
 
@@ -55,20 +57,24 @@ const JoinUsBanner: FC = () => {
               </Button>
             </Link>
 
-            <div className='kapwa-label-md text-kapwa-text-inverse'>
-              {t('joinUs.or')}
-            </div>
+            {config.portal.discordUrl && (
+              <>
+                <div className='kapwa-label-md text-kapwa-text-inverse'>
+                  {t('joinUs.or')}
+                </div>
 
-            <Button
-              href='https://discord.gg/mHtThpN8bT'
-              target='_blank'
-              rel='noreferrer'
-              className='text-kapwa-text-inverse hover:bg-kapwa-bg-surface hover:text-kapwa-text-strong border-kapwa-border-inverse'
-              size='lg'
-              variant='outline'
-            >
-              {t('joinUs.joinDiscord')}
-            </Button>
+                <Button
+                  href={config.portal.discordUrl}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='text-kapwa-text-inverse hover:bg-kapwa-bg-surface hover:text-kapwa-text-strong border-kapwa-border-inverse'
+                  size='lg'
+                  variant='outline'
+                >
+                  {t('joinUs.joinDiscord')}
+                </Button>
+              </>
+            )}
           </div>
 
           <div className='mt-8 border-t border-kapwa-border-inverse/20 pt-6'>

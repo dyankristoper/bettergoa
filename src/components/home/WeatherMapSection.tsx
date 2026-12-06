@@ -194,7 +194,7 @@ export default function WeatherMapSection() {
           <Card className='w-full flex-1 md:min-w-[200px]'>
             <CardContent className='p-4 md:p-6'>
               {loading ? (
-                <div className='text-kapwa-text-disabled flex items-center gap-2'>
+                <div className='text-kapwa-text-support flex items-center gap-2'>
                   <LoaderIcon className='h-5 w-5 animate-spin' />
                   Loading weather...
                 </div>
@@ -209,10 +209,10 @@ export default function WeatherMapSection() {
                       <div className='text-kapwa-text-strong text-5xl font-bold'>
                         {weather.temperature}°C
                       </div>
-                      <div className='text-kapwa-text-on-disabled text-center text-base capitalize'>
+                      <div className='text-kapwa-text-support text-center text-base capitalize'>
                         {weather.condition}
                       </div>
-                      <div className='text-kapwa-text-disabled mt-1 flex items-center gap-2 text-sm'>
+                      <div className='text-kapwa-text-support mt-1 flex items-center gap-2 text-sm'>
                         <MapPin className='h-4 w-4' />
                         {config.lgu.name}, {config.lgu.province}
                       </div>
@@ -226,25 +226,25 @@ export default function WeatherMapSection() {
                       {weather.humidity}%
                     </div>
                     <div className='flex items-center gap-2'>
-                      <Wind className='text-kapwa-text-disabled h-4 w-4' />
+                      <Wind className='text-kapwa-text-support h-4 w-4' />
                       {weather.windSpeed} m/s
                     </div>
                   </div>
 
                   {/* Bottom: Hourly forecast */}
                   <div className='flex justify-between gap-2'>
-                    {hourlyForecast.map((h, idx) => {
+                    {hourlyForecast.map(h => {
                       const IconComp = lucideIconMap[h.icon] || Sun;
                       return (
                         <div
-                          key={idx}
+                          key={h.hour}
                           className='hover:bg-kapwa-bg-surface-brand bg-kapwa-bg-hover flex w-full flex-col items-center gap-1.5 rounded-xl p-2 transition-all duration-200 hover:-translate-y-0.5 sm:flex-1 sm:p-3'
                         >
                           <IconComp className='text-kapwa-text-brand h-6 w-6' />
                           <div className='text-base font-bold'>
                             {h.temperature}°
                           </div>
-                          <div className='text-kapwa-text-disabled text-xs'>
+                          <div className='text-kapwa-text-support text-xs'>
                             {h.hour}
                           </div>
                         </div>
@@ -269,7 +269,7 @@ export default function WeatherMapSection() {
               aria-label={`Interactive map of ${config.lgu.fullName} Municipal Hall`}
             >
               <noscript>
-                <div className='text-kapwa-text-disabled p-4 text-sm'>
+                <div className='text-kapwa-text-support p-4 text-sm'>
                   JavaScript is required to view the interactive map.
                   <a
                     href={`https://www.openstreetmap.org/?mlat=${config.location.coordinates.lat}&mlon=${config.location.coordinates.lon}#map=15/${config.location.coordinates.lat}/${config.location.coordinates.lon}`}

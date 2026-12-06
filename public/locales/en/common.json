@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Welcome to BetterGoa",
-    "subtitle": "A volunteer-run, non-partisan community portal for the Municipality of Goa, Camarines Sur. Find information, access government services and stay updated with news about Goa. Not an official LGU website; the official site is goa.gov.ph.",
+    "subtitle": "A volunteer-run, non-partisan community portal for the Municipality of Goa, Camarines Sur. Find information, access government services and stay updated with news about Goa. Not an official LGU website.",
     "quickAccess": "Quick Access",
     "nationalId": "National ID",
     "birthCertificate": "Birth Certificate",
@@ -37,7 +37,7 @@
     "title": "Latest News & Updates"
   },
   "footer": {
-    "copyright": "2025 BetterGoa - A community project under BetterGov.ph. All content is public domain unless otherwise specified."
+    "copyright": "© {{year}} BetterGoa - A community project under BetterGov.ph. All content is public domain unless otherwise specified."
   },
   "navbar": {
     "home": "Home",

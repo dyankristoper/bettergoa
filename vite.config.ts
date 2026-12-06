@@ -13,6 +13,14 @@ export default defineConfig({
         // advancedChunks. Groups preserve the previous vendor splits.
         advancedChunks: {
           groups: [
+            // Class-name helpers used by the app shell. Without their own
+            // group they land in vendor-recharts, which then preloads on
+            // every page.
+            {
+              name: 'vendor-utils',
+              test: /node_modules[\\/](clsx|tailwind-merge)[\\/]/,
+              priority: 20,
+            },
             // React core — loaded on every page
             {
               name: 'vendor-react',

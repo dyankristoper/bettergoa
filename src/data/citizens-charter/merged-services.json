@@ -163,7 +163,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "All residents of Los Baños",
+    "whoMayAvail": "All residents of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -341,190 +341,6 @@
     "plainLanguageName": "Apply for and Issuance of Marriage License"
   },
   {
-    "service": "Business Registration (New Applicant) - Online",
-    "slug": "business-registration-new-applicant---online",
-    "serviceNumber": "1.4",
-    "source": "citizens-charter",
-    "type": "transaction",
-    "officeDivision": "BUSINESS PERMIT AND LICENSING OFFICE (BPLO)",
-    "officeSlug": "business-permit-and-licensing-office",
-    "category": {
-      "name": "Business, Trade & Investment",
-      "slug": "business-trade-investment"
-    },
-    "classification": "Simple",
-    "typeOfTransaction": "G2B",
-    "whoMayAvail": "New Business Applicants",
-    "dataComplete": true,
-    "needsVerification": false,
-    "detailedRequirements": [
-      {
-        "requirement": "Proof of business registration, incorporation, or",
-        "where_to_secure": "legal personality (DTI, SEC, CDA) Business Owner"
-      },
-      {
-        "requirement": "Duly Accomplished Business Permit Application",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Duly signed Inspection Report Business Owner",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Sketch and picture of Location of the business Business Owner",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Photocopy of official receipt of real property tax",
-        "where_to_secure": "Bureau of Internal Revenue"
-      },
-      {
-        "requirement": "Photocopy of Mayor’s Permit of Lessor (prior year) Business Owner",
-        "where_to_secure": "Mayor's Office"
-      },
-      {
-        "requirement": "Photocopy of the Latest Lease Contract duly",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "List of employees and address Business Owner",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Original certification from Market Administrator (for",
-        "where_to_secure": "Business Owner"
-      },
-      {
-        "requirement": "Photocopy of latest Corporate Community Tax (if",
-        "where_to_secure": "head office of the business is located outside Los Business Owner"
-      },
-      {
-        "requirement": "Other clearance/permit that other agencies may",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Oath of Undertaking for buildings more than 15",
-        "where_to_secure": "Contact the office"
-      }
-    ],
-    "supportingDocumentsDetail": {
-      "conditional_requirements": {
-        "instruction": "Additional requirements that may apply based on your situation:",
-        "options": [
-          {
-            "condition": "Required if head office is outside Los Baños",
-            "document": "Photocopy of Corporate Community Tax Certificate",
-            "where_to_secure": "Business Owner",
-            "copies": null,
-            "note": null,
-            "if_unavailable": null
-          },
-          {
-            "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
-            "document": "Other clearance/permit from other agencies",
-            "where_to_secure": "Various agencies",
-            "copies": null,
-            "note": null,
-            "if_unavailable": null
-          },
-          {
-            "condition": "Required for buildings >15 years used for: Space Rental, Dorms, Apartments, Banks, Schools, Commercial Buildings, Churches, Gyms, Covered Courts, Assembly Areas, Gas Stations, Restaurants, Resorts, Hospitals, Malls",
-            "document": "Oath of Undertaking",
-            "where_to_secure": "Notary Public",
-            "copies": "3",
-            "note": null,
-            "if_unavailable": null
-          },
-          {
-            "condition": "Required for buildings <15 years",
-            "document": "Certificate of Occupancy",
-            "where_to_secure": "Municipal Engineering Office",
-            "copies": "3",
-            "note": null,
-            "if_unavailable": [
-              "Affidavit of no additional construction/extension (from original)",
-              "Affidavit of no change of use of building"
-            ]
-          }
-        ]
-      },
-      "note": "A processor will determine applicable documents based on your specific situation"
-    },
-    "clientSteps": [
-      {
-        "step": 1,
-        "action": "Submit initial requirements and get scheduled for inspection",
-        "sub_steps": [
-          {
-            "letter": "A",
-            "action": "Submit DTI, sketch and picture of location of business, and duly accomplished application form",
-            "details": ["Lessor - if renting", "Business Owner"]
-          },
-          {
-            "letter": "B",
-            "action": "If business has been inspected and inspection report has been duly signed by the inspectors, applicant can now proceed on the online application",
-            "details": [
-              "Visit ebosslosbanos.com",
-              "If with credentials, log in",
-              "If no credentials, create an account"
-            ]
-          }
-        ]
-      },
-      {
-        "step": 2,
-        "action": "Complete online application and inspection",
-        "sub_steps": [
-          {
-            "letter": "A",
-            "action": "On the dashboard, click NEW to apply for new business",
-            "details": ["Upload all documents needed"]
-          }
-        ]
-      },
-      {
-        "step": 3,
-        "action": "Payment",
-        "sub_steps": [
-          {
-            "letter": "A",
-            "action": "Upload proof of payment. Verifies thru the Landbank LinkBiz portal.",
-            "details": [
-              "Once credited to the LGU account, the Treasury Office will issue an official receipt",
-              "Verifies if credited to the LGU account thru the Landbank We Access"
-            ]
-          },
-          {
-            "letter": "B",
-            "action": "FSIC payment is through online system of the BFP. Once FSIC has been paid, the BFP will click on the system to proceed to printing"
-          }
-        ]
-      },
-      {
-        "step": 5,
-        "action": "Print your permits and Claim Community Tax Certificate",
-        "sub_steps": [
-          {
-            "letter": "A",
-            "action": "The applicant can Print the digital copy of his Mayor and Business Permit and barangay business clearance"
-          },
-          {
-            "letter": "B",
-            "action": "The community tax certificate can be picked up for signature and thumb mark"
-          }
-        ]
-      }
-    ],
-    "website": "https://ebosslosbanos.com",
-    "fees": {
-      "amount": "Based on Schedule of Business Taxes and Other Fees",
-      "description": "per annum"
-    },
-    "processingTime": "2 hours",
-    "turnaroundTime": ", released 2 day",
-    "plainLanguageName": "Get Business Registration - Online"
-  },
-  {
     "service": "Business Registration (New Applicant) – Face to Face",
     "slug": "business-registration-new-applicant-face-to-face",
     "serviceNumber": "1.3",
@@ -596,7 +412,7 @@
         "instruction": "Additional requirements that may apply based on your situation:",
         "options": [
           {
-            "condition": "Required if head office is outside Los Baños",
+            "condition": "Required if head office is outside the municipality",
             "document": "Photocopy of Corporate Community Tax Certificate",
             "where_to_secure": "Business Owner",
             "copies": null,
@@ -708,7 +524,7 @@
         "instruction": "Additional requirements that may apply based on your situation:",
         "options": [
           {
-            "condition": "Required if head office is outside Los Baños",
+            "condition": "Required if head office is outside the municipality",
             "document": "Photocopy of Corporate Community Tax Certificate",
             "where_to_secure": "Business Owner",
             "copies": null,
@@ -765,193 +581,6 @@
       "description": "Varies"
     },
     "processingTime": "2 hours, release within the day",
-    "plainLanguageName": "Renew your business registration"
-  },
-  {
-    "service": "Business Registration (Renewal) – Online",
-    "slug": "business-registration-renewal-online",
-    "serviceNumber": "1.2",
-    "source": "citizens-charter",
-    "type": "transaction",
-    "officeDivision": "MUNICIPAL TREASURER'S OFFICE",
-    "officeSlug": "municipal-treasurers-office",
-    "category": {
-      "name": "Taxation & Payments",
-      "slug": "taxation-payments"
-    },
-    "classification": "Simple",
-    "typeOfTransaction": "G2B",
-    "whoMayAvail": "Business Owners/ Establishments",
-    "dataComplete": true,
-    "needsVerification": false,
-    "detailedRequirements": [
-      {
-        "requirement": "Copy of DTI Registration (if",
-        "where_to_secure": "Department of Trade and Industry"
-      },
-      {
-        "requirement": "Basis for computing taxes (ITR/Quarterly/Monthly",
-        "where_to_secure": "Bureau of Internal Revenue"
-      },
-      {
-        "requirement": "Duly Accomplished Business Permit Application",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Photocopy Previous Year Mayor’s Permit/License",
-        "where_to_secure": "Business Owner"
-      },
-      {
-        "requirement": "Photocopy of Official Receipt of Previous Year",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Photocopy of Mayor’s Permit of Lessor (prior year) Business Owner",
-        "where_to_secure": "Mayor's Office"
-      },
-      {
-        "requirement": "Photocopy of the Latest Lease Contract duly",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "List of employees and address Business Owner",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Original certification from Market Administrator (for",
-        "where_to_secure": "Business Owner"
-      },
-      {
-        "requirement": "Photocopy of Corporate Community Tax",
-        "where_to_secure": "Certificate (if head office of the business is located Business Owner"
-      },
-      {
-        "requirement": "Other clearance/permit that other agencies may",
-        "where_to_secure": "Contact the office"
-      },
-      {
-        "requirement": "Oath of Undertaking for buildings more than 15",
-        "where_to_secure": "Contact the office"
-      }
-    ],
-    "supportingDocumentsDetail": {
-      "conditional_requirements": {
-        "instruction": "Additional requirements that may apply based on your situation:",
-        "options": [
-          {
-            "condition": "Required if head office is outside Los Baños",
-            "document": "Photocopy of Corporate Community Tax Certificate",
-            "where_to_secure": "Business Owner",
-            "copies": null,
-            "note": null,
-            "if_unavailable": null
-          },
-          {
-            "condition": "May be required based on business type: LLDA for lakeshore businesses, Lifeguard Certificate for resorts, DENR Non-Coverage for Sash Furniture and Junkshop, Police Clearance for junkshop owners, ECC for Gasoline Stations, Provincial Treasurer Clearance for printing press",
-            "document": "Other clearance/permit from other agencies",
-            "where_to_secure": "Various agencies",
-            "copies": null,
-            "note": null,
-            "if_unavailable": null
-          },
-          {
-            "condition": "Required for buildings >15 years used for: Space Rental, Dorms, Apartments, Banks, Schools, Commercial Buildings, Churches, Gyms, Covered Courts, Assembly Areas, Gas Stations, Restaurants, Resorts, Hospitals, Malls",
-            "document": "Oath of Undertaking",
-            "where_to_secure": "Notary Public",
-            "copies": "3",
-            "note": null,
-            "if_unavailable": null
-          },
-          {
-            "condition": "Required for buildings <15 years",
-            "document": "Certificate of Occupancy",
-            "where_to_secure": "Municipal Engineering Office",
-            "copies": "3",
-            "note": null,
-            "if_unavailable": [
-              "Affidavit of no additional construction/extension (from original)",
-              "Affidavit of no change of use of building"
-            ]
-          }
-        ]
-      },
-      "note": "A processor will determine applicable documents based on your specific situation"
-    },
-    "clientSteps": [
-      {
-        "step": 1,
-        "action": "Go to ebosslosbanos.com and Complete the application process",
-        "sub_steps": [
-          {
-            "letter": "A",
-            "action": "If with credentials, log in. If no credentials, create an account"
-          },
-          {
-            "letter": "B",
-            "action": "Fill outup the e-BOSS registration for those with no credentials"
-          },
-          {
-            "letter": "C",
-            "action": "Applicant will see the dashboard, click the renewal link for existing business"
-          },
-          {
-            "letter": "D",
-            "action": "Enter the following:",
-            "details": [
-              "Mayor's permit 4-digit transaction/ID No.",
-              "Business owner name",
-              "Address",
-              "Mobile number",
-              "Email address"
-            ]
-          },
-          {
-            "letter": "E",
-            "action": "Upload the previous mayor's permit"
-          }
-        ],
-        "processing_time": "10-30 minutes"
-      },
-      {
-        "step": 2,
-        "action": "Payment and Receive approval",
-        "sub_steps": [
-          {
-            "letter": "A",
-            "action": "Upload proof of payment. Once credited to the LGU account, the Treasury Office will Issue an official receipt.",
-            "details": [
-              "FSIC payment is through online system of the BFP",
-              "Once FSIC has been paid, the BFP will click on the system to proceed to printing"
-            ]
-          },
-          {
-            "letter": "B",
-            "action": "Wait for Receive approval:",
-            "details": [
-              "Once approved, fill up information needed and upload requirements",
-              "Once submitted, wait for the verification approval of other offices"
-            ]
-          }
-        ],
-        "processing_time": "1-2 days"
-      },
-      {
-        "step": 3,
-        "action": "Print your permits and Claim Community Tax Certificate",
-        "sub_steps": [
-          {
-            "letter": "A",
-            "action": "The applicant can Print the digital copy of his Mayor and Business Permit and barangay business clearance"
-          },
-          {
-            "letter": "B",
-            "action": "The community tax certificate can be picked up for signature and thumb mark"
-          }
-        ],
-        "processing_time": "Same day"
-      }
-    ],
-    "website": "https://ebosslosbanos.com",
     "plainLanguageName": "Renew your business registration"
   },
   {
@@ -1567,7 +1196,7 @@
         "url": "https://ncsc.gov.ph"
       },
       {
-        "name": "Office of the Senior Citizens Affairs (OSCA) Los Baños"
+        "name": "Office of the Senior Citizens Affairs (OSCA)"
       }
     ],
     "source": "community"
@@ -1652,7 +1281,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "All residents of Los Baños and associations/organizations",
+    "whoMayAvail": "All residents of the municipality and associations/organizations",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -1692,7 +1321,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "All residents of Los Baños",
+    "whoMayAvail": "All residents of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "supportingDocumentsDetail": {
@@ -1866,7 +1495,7 @@
     },
     "classification": "Complex",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Prospective house and/or building owners within the jurisdiction of Los Baños",
+    "whoMayAvail": "Prospective house and/or building owners within the jurisdiction of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -2037,7 +1666,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Prospective house and/or building owners within the jurisdiction of Los Baños",
+    "whoMayAvail": "Prospective house and/or building owners within the jurisdiction of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -2198,7 +1827,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2B",
-    "whoMayAvail": "Business Establishment Owners within the jurisdiction of Los Baños",
+    "whoMayAvail": "Business Establishment Owners within the jurisdiction of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -2257,7 +1886,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "Electrical Service Provider Applicant within the jurisdiction of Los Baños",
+    "whoMayAvail": "Electrical Service Provider Applicant within the jurisdiction of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -2345,7 +1974,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "House and/or building owners within the jurisdiction of Los Baños",
+    "whoMayAvail": "House and/or building owners within the jurisdiction of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -2385,7 +2014,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "House and/or building owners within the jurisdiction of Los Baños",
+    "whoMayAvail": "House and/or building owners within the jurisdiction of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -2570,7 +2199,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "All Los Baños residents, Business Owners",
+    "whoMayAvail": "All residents of the municipality, Business Owners",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3349,7 +2978,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "All residents of Los Baños",
+    "whoMayAvail": "All residents of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3516,7 +3145,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "All residents of Los Baños",
+    "whoMayAvail": "All residents of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3789,7 +3418,7 @@
     },
     "classification": "Simple",
     "typeOfTransaction": "G2C",
-    "whoMayAvail": "All residents of Los Baños",
+    "whoMayAvail": "All residents of the municipality",
     "dataComplete": true,
     "needsVerification": false,
     "detailedRequirements": [
@@ -3827,21 +3456,51 @@
     "service": "Public School Directory",
     "slug": "public-school-directory",
     "type": "information",
-    "description": "A comprehensive list of public elementary and secondary schools in the municipality.",
+    "description": "Public elementary, integrated and secondary schools in Goa, Camarines Sur, listed by name and level. For enrollment, contact the school or the DepEd Schools Division Office of Camarines Sur.",
     "officeSlug": ["department-of-education"],
     "category": {
       "name": "Education & Scholarship",
       "slug": "education-scholarship"
     },
     "steps": [
-      "Los Baños Central Elementary School (Timugan)",
-      "Mayondon Elementary School",
-      "Bayog Elementary School",
-      "Lalakay Elementary School",
-      "Los Baños National High School (Poblacion)",
-      "Bernardo F. San Juan National High School",
-      "South Hill School (Private)",
-      "University of the Philippines Rural High School"
+      "Abucayan Elementary School (Elementary, school ID 112613)",
+      "Aroro Elementary School (Elementary, school ID 112614)",
+      "Aroro-Abad Integrated School (Integrated (K-12), school ID 502797)",
+      "Balaynan Elementary School (Elementary, school ID 112615)",
+      "Buyo Impact Elementary School (Elementary, school ID 112616)",
+      "Cagaycay Elementary School (Elementary, school ID 112617)",
+      "Catagbacan Elementary School (Elementary, school ID 112618)",
+      "Digdigon Elementary School (Elementary, school ID 112619)",
+      "Gimaga Elementary School (Elementary, school ID 112620)",
+      "Goa Central School (Elementary, school ID 112621)",
+      "Goa National High School (Secondary, school ID 301975)",
+      "Goa Science High School (Secondary, school ID 305545)",
+      "Halawig-Gogon Elementary School (Elementary, school ID 112622)",
+      "Hiwacloy Central School (Elementary, school ID 112623)",
+      "Juan L. Filipino Memorial High School (Secondary, school ID 309741)",
+      "Laki-Laki Elementary School (Elementary, school ID 112624)",
+      "Lamon Elementary School (Elementary, school ID 112625)",
+      "Lamon National High School (Secondary, school ID 306052)",
+      "Lip-Ac Integrated School (Sitio Catagbacan) (Integrated (K-12), school ID 501283)",
+      "Matacla Elementary School (Elementary, school ID 112626)",
+      "Maymatan Central School (Elementary, school ID 112627)",
+      "Maysalay Elementary School (Elementary, school ID 112628)",
+      "Napawon Elementary School (Elementary, school ID 112629)",
+      "New Partido High School (Secondary, school ID 300496)",
+      "Payatan Elementary School (Elementary, school ID 112630)",
+      "Payatan National High School (Secondary, school ID 309738)",
+      "Philippine Science High School-Bicol Region Campus (Secondary, school ID 305777)",
+      "Pinaglabanan Elementary School (Elementary, school ID 112631)",
+      "Pinaglabanan National High School (Secondary, school ID 301976)",
+      "Rosita Narvaez-Saavedra National High School (Secondary, school ID 306376)",
+      "Salog Elementary School (Elementary, school ID 112632)",
+      "San Isidro Elementary School (Elementary, school ID 112633)",
+      "Tabgon Elementary School (Elementary, school ID 112634)",
+      "Tabgon High School (Secondary, school ID 302054)",
+      "Tagongtong Elementary School (Elementary, school ID 112635)",
+      "Tamban Elementary School (Elementary, school ID 112636)",
+      "Taytay Elementary School (Elementary, school ID 112637)",
+      "Visita De Salog High School (Secondary, school ID 309740)"
     ],
     "requirements": [],
     "relatedServices": ["scholarship-application"],
@@ -3854,8 +3513,8 @@
     "updatedAt": null,
     "sources": [
       {
-        "name": "DepEd Schools Division Office List",
-        "url": ""
+        "name": "TeacherPH Goa school directory (DepEd SY 2024-25 data; levels inferred from school names)",
+        "url": "https://www.teacherph.com/schools/camarines-sur/goa"
       }
     ],
     "source": "community"

@@ -69,7 +69,7 @@ function ElectedLeaderCard({ leader }: { leader: ExecutiveOfficial }) {
             className={`flex h-20 w-20 items-center justify-center rounded-full border-4 shadow-sm ${
               isMayor
                 ? 'bg-kapwa-bg-surface border-kapwa-border-brand text-kapwa-text-brand'
-                : 'bg-kapwa-bg-surface text-kapwa-text-disabled border-kapwa-bg-accent-orange-default'
+                : 'bg-kapwa-bg-surface text-kapwa-text-support border-kapwa-bg-accent-orange-default'
             }`}
           >
             <Icon className='h-10 w-10' />
@@ -175,8 +175,8 @@ function CouncilMemberCard({
         {chairedCommittees.length > 0 ? (
           <div className='border-kapwa-border-weak bg-kapwa-bg-surface-raised/50 flex flex-col gap-2 rounded-xl border p-3'>
             <div className='mb-1 flex items-center gap-2'>
-              <BookOpenIcon className='text-kapwa-text-disabled h-3 w-3' />
-              <span className='text-kapwa-text-disabled text-[10px] font-bold tracking-widest uppercase'>
+              <BookOpenIcon className='text-kapwa-text-support h-3 w-3' />
+              <span className='text-kapwa-text-support text-[10px] font-bold tracking-widest uppercase'>
                 Committee Chair
               </span>
             </div>
@@ -201,7 +201,7 @@ function CouncilMemberCard({
         {/* Row 3: Social footer */}
         {member.website && (
           <div className='border-kapwa-border-weak mt-auto flex items-center justify-between border-t pt-3'>
-            <span className='text-kapwa-text-disabled text-[10px] font-medium tracking-wide uppercase'>
+            <span className='text-kapwa-text-support text-[10px] font-medium tracking-wide uppercase'>
               Social Profile
             </span>
             <a
@@ -297,7 +297,7 @@ export default function ElectedOfficialsPage() {
                 className='bg-kapwa-bg-surface border-kapwa-border-weak shadow-xs'
               >
                 <CardContent className='flex items-start gap-3 p-4'>
-                  <div className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-disabled shrink-0 rounded-lg border p-2'>
+                  <div className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-support shrink-0 rounded-lg border p-2'>
                     <User2 className='h-5 w-5' />
                   </div>
                   <div className='min-w-0 flex-1'>
@@ -361,12 +361,12 @@ export default function ElectedOfficialsPage() {
           {committees.length > 0 && (
             <div className='border-kapwa-border-weak mt-6 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row'>
               <div className='flex items-center gap-3'>
-                <BookOpenIcon className='text-kapwa-text-disabled h-5 w-5 shrink-0' />
+                <BookOpenIcon className='text-kapwa-text-support h-5 w-5 shrink-0' />
                 <div>
                   <p className='text-kapwa-text-strong text-sm font-bold'>
                     Standing Committees
                   </p>
-                  <p className='text-kapwa-text-disabled text-xs'>
+                  <p className='text-kapwa-text-support text-xs'>
                     {committees.length} active committees with full member
                     listings
                   </p>
@@ -395,7 +395,7 @@ export default function ElectedOfficialsPage() {
             <h4 className='text-kapwa-text-strong font-bold'>
               Looking for Department Heads?
             </h4>
-            <p className='text-kapwa-text-disabled text-sm'>
+            <p className='text-kapwa-text-support text-sm'>
               Municipal Treasurer, Assessor, Engineer, and other service heads
               are listed in the directory.
             </p>

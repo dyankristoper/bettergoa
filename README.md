@@ -191,8 +191,8 @@ See [`pipeline/README.md`](./pipeline/README.md) for complete documentation.
 
 ### 1. Clone and Install
 ```bash
-git clone https://github.com/BetterLosBanos/betterlb
-cd betterlb
+git clone https://github.com/dyankristoper/bettergoa
+cd bettergoa
 npm install
 ```
 
@@ -247,7 +247,7 @@ The Sangguniang Bayan is the legislative body of Los Baños, composed of:
 - **Municipal Health Office**: Public health services
 - **Municipal Agriculture Office**: Agricultural programs
 
-See the [Government Directory](https://betterlb.org/government) on the live site for complete department listings and contact information.
+See the [Government Directory](https://bettergoa.vercel.app/government) on the live site for complete department listings and contact information.
 
 ---
 
@@ -256,7 +256,7 @@ We are looking for volunteers passionate individuals who want to make Los Baños
 
 ### How You Can Contribute:
 1.  **Non-Developers**: Visit the `/contribute` page on the live site to suggest new services or fix outdated information via GitHub Issues (requires a free GitHub account).
-2.  **Developers**: Check the [Issues](https://github.com/BetterLosBanos/betterlb/issues) tab for "Help Wanted" or "Good First Issue" labels.
+2.  **Developers**: Check the [Issues](https://github.com/dyankristoper/bettergoa/issues) tab for "Help Wanted" or "Good First Issue" labels.
 3.  **Data Auditors**: Help us verify community submissions on GitHub to ensure the portal remains an authoritative source of information.
 4.  **Translators**: Help translate the portal to Filipino and other Philippine languages by working on `public/locales/` files.
 
@@ -316,8 +316,8 @@ BetterLB aggregates data from multiple sources:
 ## 📞 Contact and Support
 
 ### For Los Baños Residents
-- **Website**: https://betterlb.org
-- **GitHub Issues**: Report bugs or suggest features at [github.com/BetterLosBanos/betterlb/issues](https://github.com/BetterLosBanos/betterlb/issues)
+- **Website**: https://bettergoa.vercel.app
+- **GitHub Issues**: Report bugs or suggest features at [github.com/dyankristoper/bettergoa/issues](https://github.com/dyankristoper/bettergoa/issues)
 - **Community**: Join our community contributions via the "Contribute" page on the portal
 
 ### For Other LGUs

@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
 
-import { CHART_THEME, standardAxisProps } from '@/constants/charts';
+import {
+  CHART_SERIES_COLORS,
+  CHART_THEME,
+  standardAxisProps,
+} from '@/constants/charts';
 import { ArrowUp, BarChart3, Target, TrendingUp, Trophy } from 'lucide-react';
 import {
   CartesianGrid,
@@ -26,12 +30,12 @@ import { cn } from '@/lib/utils';
 import cmciData from '@/data/statistics/cmci.json';
 
 const PILLAR_COLORS: Record<string, string> = {
-  Overall: 'var(--color-kapwa-brand-600)',
-  'Economic Dynamism': '#cc3e00',
-  'Government Efficiency': '#059669',
-  Infrastructure: '#4f46e5',
-  Resiliency: '#d97706',
-  Innovation: '#64748b',
+  Overall: CHART_SERIES_COLORS[0],
+  'Economic Dynamism': CHART_SERIES_COLORS[1],
+  'Government Efficiency': CHART_SERIES_COLORS[2],
+  Infrastructure: CHART_SERIES_COLORS[3],
+  Resiliency: CHART_SERIES_COLORS[4],
+  Innovation: CHART_SERIES_COLORS[5],
 };
 
 // 1. Define the shape of the trend data to avoid 'any'
@@ -159,9 +163,8 @@ export default function CompetitivenessPage() {
                 iconType='circle'
                 wrapperStyle={{
                   paddingBottom: '20px',
-                  fontSize: '10px',
-                  fontWeight: 'bold',
-                  textTransform: 'uppercase',
+                  fontSize: CHART_THEME.fontSize,
+                  fontWeight: CHART_THEME.fontWeight,
                 }}
               />
               <Line
