@@ -34,7 +34,7 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
-    # Pinned on purpose; upgrade these by hand.
+    # Major bumps of these are upgraded by hand; minor and patch updates still flow.
     ignore:
       - dependency-name: 'react'
         update-types: ['version-update:semver-major']
