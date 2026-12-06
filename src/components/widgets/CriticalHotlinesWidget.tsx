@@ -1,7 +1,5 @@
 import { FC } from 'react';
 
-import { Link } from 'react-router-dom';
-
 import { AlertCircleIcon, ChevronRightIcon, PhoneIcon } from 'lucide-react';
 
 import hotlinesData from '../../data/philippines_hotlines.json';
@@ -34,12 +32,14 @@ const CriticalHotlinesWidget: FC<CriticalHotlinesWidgetProps> = ({
             Critical Emergency Hotlines
           </h3>
         </div>
-        <Link
-          to='https://hotlines.bettergov.ph/'
+        <a
+          href='https://hotlines.bettergov.ph/'
+          target='_blank'
+          rel='noopener noreferrer'
           className='flex items-center text-sm text-kapwa-text-inverse hover:underline'
         >
           View all <ChevronRightIcon className='ml-1 w-4 h-4' />
-        </Link>
+        </a>
       </div>
 
       <div className='p-4'>
@@ -66,13 +66,15 @@ const CriticalHotlinesWidget: FC<CriticalHotlinesWidgetProps> = ({
         </div>
 
         <div className='pt-3 mt-4 text-center border-t border-kapwa-border-weak'>
-          <Link
-            to='/philippines/hotlines'
+          <a
+            href='https://hotlines.bettergov.ph/'
+            target='_blank'
+            rel='noopener noreferrer'
             className='inline-flex items-center text-sm font-medium text-kapwa-text-brand hover:text-kapwa-text-brand-bold'
           >
             See all emergency hotlines
             <ChevronRightIcon className='ml-1 w-4 h-4' />
-          </Link>
+          </a>
         </div>
       </div>
     </div>

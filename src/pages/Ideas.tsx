@@ -110,12 +110,12 @@ const Ideas: FC = () => {
 
   const handleSubmitIdea = () => {
     const githubUrl = `${config.portal.githubUrl}/issues/new?assignees=&labels=enhancement%2Cidea&projects=&template=idea-submission.md&title=%5BIDEA%5D+`;
-    window.open(githubUrl, '_blank');
+    window.open(githubUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleSubmitPR = () => {
-    const githubUrl = `${config.portal.githubUrl}/contribute`;
-    window.open(githubUrl, '_blank');
+    const githubUrl = `${config.portal.githubUrl}/pulls`;
+    window.open(githubUrl, '_blank', 'noopener,noreferrer');
   };
   return (
     <div className='bg-kapwa-bg-surface-raised min-h-screen'>

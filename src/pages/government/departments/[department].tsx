@@ -58,6 +58,7 @@ export default function DepartmentDetail() {
   const contactValue = Array.isArray(dept.trunkline)
     ? dept.trunkline[0]
     : dept.trunkline;
+  const telUri = contactValue ? toTelUri(contactValue) : null;
 
   return (
     <div className='animate-in fade-in space-y-6 pb-20 duration-500'>
@@ -120,15 +121,21 @@ export default function DepartmentDetail() {
 
         {/* Bottom: Contact Row */}
         <div className='flex flex-col gap-4 text-sm md:flex-row md:gap-6'>
-          {contactValue && (
-            <a
-              href={toTelUri(contactValue) || '#'}
-              className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
-            >
-              <PhoneIcon aria-hidden='true' className='h-4 w-4' />
-              <span>{contactValue}</span>
-            </a>
-          )}
+          {contactValue &&
+            (telUri ? (
+              <a
+                href={telUri}
+                className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
+              >
+                <PhoneIcon aria-hidden='true' className='h-4 w-4' />
+                <span>{contactValue}</span>
+              </a>
+            ) : (
+              <span className='text-kapwa-text-support flex items-center gap-2'>
+                <PhoneIcon aria-hidden='true' className='h-4 w-4' />
+                <span>{contactValue}</span>
+              </span>
+            ))}
           {dept.website && (
             <a
               href={dept.website}

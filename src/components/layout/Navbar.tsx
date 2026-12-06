@@ -74,12 +74,14 @@ export const Navbar: FC = () => {
               <span className='inline sm:hidden'>Gov.ph</span>
               <span className='hidden sm:inline'>Official Gov.ph</span>
             </a>
-            <Link
-              to={`https://hotlines.bettergov.ph/?city=${encodeURIComponent(config.lgu.name)}&province=${encodeURIComponent(config.lgu.province)}`}
+            <a
+              href={`https://hotlines.bettergov.ph/?city=${encodeURIComponent(config.lgu.name)}&province=${encodeURIComponent(config.lgu.province)}`}
+              target='_blank'
+              rel='noopener noreferrer'
               className='hover:text-kapwa-text-brand inline-flex text-[9px] font-bold tracking-widest whitespace-nowrap text-kapwa-text-support uppercase sm:text-[10px] md:text-xs'
             >
               Hotlines
-            </Link>
+            </a>
             <div className='flex items-center pl-2 border-l shrink-0 border-kapwa-border-weak'>
               <select
                 aria-label='Select Language'

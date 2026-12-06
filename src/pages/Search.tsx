@@ -2,6 +2,7 @@ import { FC, useMemo, useState } from 'react';
 
 import Fuse from 'fuse.js';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 
 import { Input } from '@bettergov/kapwa/input';
 import { SearchIcon } from 'lucide-react';
@@ -25,7 +26,7 @@ interface HitProps {
 const Hit: FC<HitProps> = ({ hit }) => {
   return (
     <article className='hit-item border-kapwa-border-weak hover:bg-kapwa-bg-surface-raised hover:border-kapwa-border-brand border-b p-4 transition-all'>
-      <a href={`/services/${hit.slug}`} className='block'>
+      <Link to={`/services/${hit.slug}`} className='block'>
         <h2 className='text-kapwa-text-info text-lg font-semibold hover:underline'>
           {hit.plainLanguageName || hit.service}
         </h2>
@@ -43,7 +44,7 @@ const Hit: FC<HitProps> = ({ hit }) => {
             </span>
           )}
         </div>
-      </a>
+      </Link>
     </article>
   );
 };

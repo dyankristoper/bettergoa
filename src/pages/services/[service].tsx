@@ -479,11 +479,9 @@ export default function ServiceDetail() {
               <div className='space-y-6'>
                 {involvedOffices.map((off, idx) => {
                   const officePath =
-                    off.type === 'executive'
-                      ? `/government/executive/${off.slug}`
-                      : off.type === 'legislative'
-                        ? `/government/legislative/${off.slug}`
-                        : `/government/departments/${off.slug}`;
+                    off.type === 'department'
+                      ? `/government/departments/${off.slug}`
+                      : null;
 
                   return (
                     <div
@@ -492,15 +490,21 @@ export default function ServiceDetail() {
                         idx > 0 ? 'border-t border-kapwa-border-weak pt-5' : ''
                       }
                     >
-                      <Link to={officePath} className='group block'>
-                        <h3 className='group-hover:text-kapwa-text-brand text-kapwa-text-strong leading-tight font-bold transition-colors'>
+                      {officePath ? (
+                        <Link to={officePath} className='group block'>
+                          <h3 className='group-hover:text-kapwa-text-brand text-kapwa-text-strong leading-tight font-bold transition-colors'>
+                            {toTitleCase(off.name)}
+                          </h3>
+                          <span className='text-kapwa-text-brand mt-2 flex items-center gap-1 text-[10px] font-bold tracking-widest uppercase'>
+                            View Profile{' '}
+                            <ArrowRight className='h-3 w-3 transition-transform group-hover:translate-x-1' />
+                          </span>
+                        </Link>
+                      ) : (
+                        <h3 className='text-kapwa-text-strong leading-tight font-bold'>
                           {toTitleCase(off.name)}
                         </h3>
-                        <span className='text-kapwa-text-brand mt-2 flex items-center gap-1 text-[10px] font-bold tracking-widest uppercase'>
-                          View Profile{' '}
-                          <ArrowRight className='h-3 w-3 transition-transform group-hover:translate-x-1' />
-                        </span>
-                      </Link>
+                      )}
                     </div>
                   );
                 })}

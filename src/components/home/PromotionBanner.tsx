@@ -1,7 +1,5 @@
 import { FC } from 'react';
 
-import { Link } from 'react-router-dom';
-
 import { Button } from '@bettergov/kapwa/button';
 import { useTranslation } from 'react-i18next';
 
@@ -21,14 +19,18 @@ const PromotionBanner: FC = () => {
             </p>
           </div>
           <div>
-            <Link to='https://philsys.gov.ph/registration-process'>
+            <a
+              href='https://philsys.gov.ph/registration-process'
+              target='_blank'
+              rel='noopener noreferrer'
+            >
               <Button
                 className='text-kapwa-text-accent-yellow bg-kapwa-bg-surface hover:bg-kapwa-bg-hover cursor-pointer px-8 py-3 text-lg shadow-lg'
                 size='lg'
               >
                 {t('promotion.registerNow')}
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
