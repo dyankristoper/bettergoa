@@ -128,7 +128,10 @@ export const NavDisclosure: FC<NavDisclosureProps> = ({
   };
 
   const handleBlur = (event: FocusEvent) => {
-    if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) {
+    // A null relatedTarget happens when a click lands on a non-focusable
+    // target (Safari/Firefox on macOS); outside pointer-down handles that case.
+    const next = event.relatedTarget as Node | null;
+    if (next && !wrapperRef.current?.contains(next)) {
       close();
     }
   };

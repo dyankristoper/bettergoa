@@ -43,6 +43,31 @@ function useBodyScrollLock(locked: boolean) {
   }, [locked]);
 }
 
+/** Keep the page behind the open overlay out of the tab order and a11y tree. */
+function useInertPage(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    const targets = document.querySelectorAll<HTMLElement>(
+      '#main-content, footer'
+    );
+    targets.forEach(el => el.setAttribute('inert', ''));
+    return () => targets.forEach(el => el.removeAttribute('inert'));
+  }, [active]);
+}
+
+/** The overlay is lg:hidden, so close it (and release the lock) on resize. */
+function useCloseOnDesktop(active: boolean, onClose: () => void) {
+  useEffect(() => {
+    if (!active) return;
+    const query = window.matchMedia('(min-width: 1024px)');
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (event.matches) onClose();
+    };
+    query.addEventListener('change', handleChange);
+    return () => query.removeEventListener('change', handleChange);
+  }, [active, onClose]);
+}
+
 function useEscapeToClose(
   active: boolean,
   onClose: () => void,
@@ -155,6 +180,8 @@ export const MobileMenu: FC<MobileMenuProps> = ({
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
 
   useBodyScrollLock(isOpen);
+  useInertPage(isOpen);
+  useCloseOnDesktop(isOpen, onClose);
   useEscapeToClose(isOpen, onClose, toggleRef);
 
   useEffect(() => {

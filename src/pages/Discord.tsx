@@ -5,7 +5,9 @@ import { Navigate } from 'react-router-dom';
 import { config } from '@/lib/lguConfig';
 
 export default function Discord() {
-  const discordUrl = config.portal.discordUrl;
+  const discordUrl = /^https:\/\//i.test(config.portal.discordUrl ?? '')
+    ? config.portal.discordUrl
+    : '';
 
   useEffect(
     function () {
