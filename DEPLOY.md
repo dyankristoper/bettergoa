@@ -24,6 +24,23 @@ The build runs two Python scripts (`scripts/merge_citizens_charter.py` and
 
 Set it for Production and Preview in Project Settings, then redeploy.
 
+## Staging
+
+The `staging` branch deploys to a private Vercel branch domain,
+`staging-bettergoa.vercel.app`, behind Vercel Authentication. The
+`OPENWEATHERMAP_API_KEY` set for Preview covers it.
+
+Promoting staging to production:
+
+1. Merge the feature PRs into `staging` (squash).
+2. Check staging in the browser.
+3. Open a PR from `staging` to `main` titled `chore(release): promote staging to main`.
+4. Merge it with a merge commit.
+5. Vercel deploys production.
+6. After the release-please release PR merges, or after a hotfix, merge the
+   `chore(sync): merge main into staging` PR that `sync-staging.yml` opens (merge
+   commit). Merge it before the next promotion.
+
 ## What gets deployed
 
 - The static site from `dist/`. Deep links are rewritten to `index.html`.

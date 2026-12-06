@@ -1,0 +1,67 @@
+# Keeps staging from drifting behind main. Releases and hotfixes land on main, and
+# release-please adds its own release commits there. Whenever main has commits that
+# staging lacks, this opens a PR from main into staging. Merge it with a merge commit.
+name: Sync Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  sync-staging:
+    name: Open sync PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Open PR from main into staging
+        env:
+          # PRs created with GITHUB_TOKEN do not trigger the required checks, so a PAT is needed.
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::notice::RELEASE_PLEASE_TOKEN not set; skipping staging sync"
+            exit 0
+          fi
+
+          if ! git rev-parse --verify --quiet origin/staging > /dev/null; then
+            echo "::notice::origin/staging does not exist; skipping staging sync"
+            exit 0
+          fi
+
+          if git merge-base --is-ancestor origin/main origin/staging; then
+            echo "::notice::staging already contains main"
+            exit 0
+          fi
+
+          if [ "$(git rev-list --no-merges --count origin/staging..origin/main)" -eq 0 ]; then
+            echo "::notice::main only has merge commits that staging lacks (release or sync merges); skipping staging sync"
+            exit 0
+          fi
+
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --base staging --head main --state open --json number -q length)
+          if [ "$open_prs" -gt 0 ]; then
+            echo "::notice::A sync PR from main into staging is already open"
+            exit 0
+          fi
+
+          gh pr create --repo "$GITHUB_REPOSITORY" --base staging --head main \
+            --title "chore(sync): merge main into staging" \
+            --body "Brings commits that landed on main (release or hotfix) into staging. Merge with a merge commit, not squash, so the commit IDs stay the same on both branches."

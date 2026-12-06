@@ -1,7 +1,10 @@
+# Version updates target staging. Dependabot security updates still target the default
+# branch (main), which is GitHub behaviour and cannot be changed here.
 version: 2
 updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
+    target-branch: 'staging'
     schedule:
       interval: 'weekly'
     cooldown:
@@ -17,6 +20,7 @@ updates:
 
   - package-ecosystem: 'npm'
     directory: '/'
+    target-branch: 'staging'
     schedule:
       interval: 'weekly'
     cooldown:
