@@ -74,8 +74,18 @@ export const HeaderStrip: FC = () => (
           rel='noopener noreferrer'
           className={stripLinkClass}
         >
-          <span className='sm:hidden'>Gov.ph</span>
-          <span className='hidden sm:inline'>Official Gov.ph</span>
+          <span className='sm:hidden'>{config.lgu.name}</span>
+          <span className='hidden sm:inline'>
+            {config.lgu.name} Official Page
+          </span>
+        </a>
+        <a
+          href={config.lgu.provinceWebsite}
+          target='_blank'
+          rel='noopener noreferrer'
+          className={cn(stripLinkClass, 'hidden md:inline-flex')}
+        >
+          {config.lgu.province} Official Page
         </a>
         <LanguageSelect />
       </div>
