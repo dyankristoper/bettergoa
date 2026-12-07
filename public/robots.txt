@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://bettergoa.vercel.app/sitemap.xml
+Sitemap: https://www.bettergoa.org/sitemap.xml
