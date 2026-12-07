@@ -78,7 +78,11 @@ export default function ServicesLayout() {
             }
             actions={
               <SearchInput
-                placeholder='Search for services (e.g., Business Permit)...'
+                placeholder={
+                  charterCollected
+                    ? 'Search for services (e.g., Business Permit)...'
+                    : 'Search services'
+                }
                 value={searchQuery}
                 onChangeValue={setSearchQuery}
                 size='md'
