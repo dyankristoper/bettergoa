@@ -9,6 +9,8 @@ import { SearchIcon } from 'lucide-react';
 
 import mergedServicesData from '@/data/citizens-charter/merged-services.json';
 import { Badge, EmptyState } from '@/components/ui';
+import { hasServices } from '@/lib/services';
+import ServicesNotYetListed from '@/pages/services/components/ServicesNotYetListed';
 
 interface MergedService {
   slug: string;
@@ -44,7 +46,7 @@ const Hit: FC<HitProps> = ({ hit }) => {
   );
 };
 
-const SearchPage: FC = () => {
+const ServiceSearch: FC = () => {
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<string>('');
@@ -75,19 +77,7 @@ const SearchPage: FC = () => {
   const activeFiltersCount = (typeFilter ? 1 : 0) + (categoryFilter ? 1 : 0);
 
   return (
-    <div className='container mx-auto px-4 py-8 md:py-12'>
-      <Helmet>
-        <title>Search - Better Government Portal</title>
-        <meta
-          name='description'
-          content='Search for government services and resources'
-        />
-      </Helmet>
-
-      <h1 className='kapwa-heading-xl text-kapwa-text-strong font-extrabold'>
-        Search
-      </h1>
-
+    <>
       <div className='mb-6'>
         <div className='relative'>
           <SearchIcon
@@ -241,8 +231,26 @@ const SearchPage: FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
+
+const SearchPage: FC = () => (
+  <div className='container mx-auto px-4 py-8 md:py-12'>
+    <Helmet>
+      <title>Search - Better Government Portal</title>
+      <meta
+        name='description'
+        content='Search for government services and resources'
+      />
+    </Helmet>
+
+    <h1 className='kapwa-heading-xl text-kapwa-text-strong font-extrabold'>
+      Search
+    </h1>
+
+    {hasServices() ? <ServiceSearch /> : <ServicesNotYetListed />}
+  </div>
+);
 
 export default SearchPage;

@@ -34,6 +34,10 @@ export function getMergedServices(): Service[] {
   return mergedServicesData as Service[];
 }
 
+export function hasServices(): boolean {
+  return getMergedServices().length > 0;
+}
+
 /**
  * Get services by category slug
  * @param categorySlug - The category slug to filter by

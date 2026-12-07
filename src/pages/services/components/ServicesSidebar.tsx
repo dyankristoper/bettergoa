@@ -7,6 +7,7 @@ import {
 
 import { scrollToTop } from '@/lib/scrollUtils';
 import { getCategoryIconBySlug } from '@/lib/serviceIcons';
+import { hasServices } from '@/lib/services';
 
 import serviceCategories from '@/data/service_categories.json';
 import { config } from '@/lib/lguConfig';
@@ -22,32 +23,34 @@ export default function ServicesSidebar({
 }: ServicesSidebarProps) {
   return (
     <div className='space-y-6'>
-      <SidebarContainer title='Categories'>
-        {/* Special "All Services" item */}
-        <SidebarItem
-          label='All Services'
-          icon={FileText}
-          isActive={selectedCategorySlug === 'all'}
-          onClick={() => {
-            scrollToTop();
-            handleCategoryChange('all');
-          }}
-        />
-
-        {/* Dynamic Categories */}
-        {serviceCategories.categories.map(category => (
+      {hasServices() && (
+        <SidebarContainer title='Categories'>
+          {/* Special "All Services" item */}
           <SidebarItem
-            key={category.slug}
-            label={category.name}
-            icon={getCategoryIconBySlug(category.slug)}
-            isActive={selectedCategorySlug === category.slug}
+            label='All Services'
+            icon={FileText}
+            isActive={selectedCategorySlug === 'all'}
             onClick={() => {
               scrollToTop();
-              handleCategoryChange(category.slug);
+              handleCategoryChange('all');
             }}
           />
-        ))}
-      </SidebarContainer>
+
+          {/* Dynamic Categories */}
+          {serviceCategories.categories.map(category => (
+            <SidebarItem
+              key={category.slug}
+              label={category.name}
+              icon={getCategoryIconBySlug(category.slug)}
+              isActive={selectedCategorySlug === category.slug}
+              onClick={() => {
+                scrollToTop();
+                handleCategoryChange(category.slug);
+              }}
+            />
+          ))}
+        </SidebarContainer>
+      )}
       <div className='p-5 mt-8 space-y-4 rounded-2xl border-2 shadow-sm border-kapwa-orange-100 bg-kapwa-bg-accent-orange-weak/30'>
         <div className='flex gap-3 items-center'>
           <div className='p-2 rounded-lg bg-kapwa-bg-accent-orange-weak text-kapwa-text-accent-orange'>

@@ -18,6 +18,12 @@ export interface FeaturedService {
   plainLanguageName?: string;
 }
 
+interface ServiceCatalog {
+  hasServices: boolean;
+  featured: FeaturedService[];
+}
+
+const EMPTY_CATALOG: ServiceCatalog = { hasServices: false, featured: [] };
 const FEATURED_COUNT = 2;
 const MAX_RESULTS = 5;
 
@@ -46,12 +52,14 @@ function loadSearchIndex(): Promise<Fuse<SearchableService>> {
   return searchIndexPromise;
 }
 
-async function loadFeaturedServices(): Promise<FeaturedService[]> {
+async function loadServiceCatalog(): Promise<ServiceCatalog> {
   const { default: services } =
     await import('@/data/citizens-charter/merged-services.json');
-  return (services as FeaturedService[])
-    .filter(s => s.plainLanguageName)
-    .slice(0, FEATURED_COUNT);
+  const all = services as FeaturedService[];
+  return {
+    hasServices: all.length > 0,
+    featured: all.filter(s => s.plainLanguageName).slice(0, FEATURED_COUNT),
+  };
 }
 
 export function useServiceSearch(query: string) {
@@ -79,14 +87,14 @@ export function useServiceSearch(query: string) {
   };
 }
 
-export function useFeaturedServices(): FeaturedService[] {
-  const [featured, setFeatured] = useState<FeaturedService[]>([]);
+export function useServiceCatalog(): ServiceCatalog {
+  const [catalog, setCatalog] = useState<ServiceCatalog>(EMPTY_CATALOG);
 
   useEffect(() => {
     let active = true;
-    loadFeaturedServices()
+    loadServiceCatalog()
       .then(result => {
-        if (active) setFeatured(result);
+        if (active) setCatalog(result);
       })
       .catch(() => {});
     return () => {
@@ -94,5 +102,5 @@ export function useFeaturedServices(): FeaturedService[] {
     };
   }, []);
 
-  return featured;
+  return catalog;
 }

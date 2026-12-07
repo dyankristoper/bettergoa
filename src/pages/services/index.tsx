@@ -8,10 +8,11 @@ import { Badge } from '@/components/ui/Badge';
 import { CardGrid } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { config } from '@/lib/lguConfig';
-import { filterServices } from '@/lib/services';
+import { filterServices, hasServices } from '@/lib/services';
 
 import ServiceCard from './components/ServiceCard';
 import FilterBar from './components/FilterBar';
+import ServicesNotYetListed from './components/ServicesNotYetListed';
 import type { ServicesOutletContext } from './layout';
 
 const ITEMS_PER_PAGE = 12;
@@ -77,6 +78,8 @@ export default function ServicesPage() {
     if (loadMoreRef.current) observer.observe(loadMoreRef.current);
     return () => observer.disconnect();
   }, [handleLoadMore]);
+
+  if (!hasServices()) return <ServicesNotYetListed />;
 
   // 3. EMPTY STATE
   if (filteredServices.length === 0) {

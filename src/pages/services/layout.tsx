@@ -7,6 +7,7 @@ import { useQueryState } from 'nuqs';
 import { PageHeader } from '@/components/layout';
 import { SidebarLayout } from '@/components/layout/SidebarLayout';
 import SearchInput from '@/components/ui/SearchInput';
+import { hasServices } from '@/lib/services';
 
 import ServicesSidebar from './components/ServicesSidebar';
 
@@ -58,6 +59,8 @@ export default function ServicesLayout() {
   const [selectedClassification, setSelectedClassification] =
     useState<ClassificationFilter>('all');
 
+  const listed = hasServices();
+
   return (
     <SidebarLayout
       collapsible={true}
@@ -68,14 +71,20 @@ export default function ServicesLayout() {
           <PageHeader
             variant='hero'
             title='Local Government Services'
-            description='Explore official municipal services from the Citizens Charter and community contributions. Choose a category to filter or search below.'
+            description={
+              listed
+                ? 'Explore official municipal services from the Citizens Charter and community contributions. Choose a category to filter or search below.'
+                : undefined
+            }
             actions={
-              <SearchInput
-                placeholder='Search for services (e.g., Business Permit)...'
-                value={searchQuery}
-                onChangeValue={setSearchQuery}
-                size='md'
-              />
+              listed ? (
+                <SearchInput
+                  placeholder='Search for services (e.g., Business Permit)...'
+                  value={searchQuery}
+                  onChangeValue={setSearchQuery}
+                  size='md'
+                />
+              ) : undefined
             }
           />
         ) : undefined
