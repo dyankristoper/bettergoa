@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
 
-const mergedServices: unknown[] = JSON.parse(
+const mergedServices: { source?: string }[] = JSON.parse(
   readFileSync('src/data/citizens-charter/merged-services.json', 'utf-8')
 );
 
-export const hasServices = mergedServices.length > 0;
+export const isCharterCollected = mergedServices.some(
+  service => service.source === 'citizens-charter'
+);
 
-export const NO_SERVICES_TITLE = 'Services are not yet listed';
+export const CHARTER_NOTICE_TITLE = 'Most services are not yet listed';
