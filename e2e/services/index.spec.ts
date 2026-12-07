@@ -1,7 +1,25 @@
 import { test, expect } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
+import { hasServices, NO_SERVICES_TITLE } from '../utils/services-data';
+
+test.describe('Services Index Page without services', () => {
+  test.skip(hasServices, 'services are listed');
+
+  test('shows the notice instead of search and filters', async ({ page }) => {
+    await page.goto('/services');
+
+    await expect(
+      page.getByRole('heading', { name: NO_SERVICES_TITLE })
+    ).toBeVisible();
+    await expect(page.getByPlaceholder(/Search for services/i)).toHaveCount(0);
+    await expect(page.locator('[data-testid="filter-bar"]')).toHaveCount(0);
+    await assertKapwaTokens(page);
+  });
+});
 
 test.describe('Services Index Page', () => {
+  test.skip(!hasServices, 'no services are listed');
+
   test.beforeEach(async ({ page }) => {
     // Navigate to services index before each test
     await page.goto('/services');

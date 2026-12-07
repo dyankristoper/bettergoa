@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../test-config';
+import { hasServices } from './services-data';
 
 test.describe('BetterGoa Sanity Suite', () => {
   // RULE 1: Accessibility (The most important for a government portal)
@@ -15,6 +16,7 @@ test.describe('BetterGoa Sanity Suite', () => {
 
   // RULE 2: Search Logic (Ensures the JSON-to-UI bridge isn't broken)
   test('search functionality should filter services', async ({ page }) => {
+    test.skip(!hasServices, 'no services are listed');
     await page.goto('/services');
     const searchInput = page.getByPlaceholder(/Search for services/i);
     await searchInput.fill('Business');
