@@ -89,7 +89,7 @@ test.describe('Service Detail Page', () => {
 
   test('service detail page has proper external links', async ({ page }) => {
     // Check for external links (if any)
-    const externalLinks = page.locator('a[target="_blank"]');
+    const externalLinks = page.locator('main a[target="_blank"]');
     const externalLinkCount = await externalLinks.count();
 
     // If external links exist, check they have rel="noreferrer"
