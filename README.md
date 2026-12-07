@@ -247,7 +247,7 @@ The Sangguniang Bayan is the legislative body of Los Baños, composed of:
 - **Municipal Health Office**: Public health services
 - **Municipal Agriculture Office**: Agricultural programs
 
-See the [Government Directory](https://bettergoa.vercel.app/government) on the live site for complete department listings and contact information.
+See the [Government Directory](https://www.bettergoa.org/government) on the live site for complete department listings and contact information.
 
 ---
 
@@ -316,7 +316,7 @@ BetterLB aggregates data from multiple sources:
 ## 📞 Contact and Support
 
 ### For Los Baños Residents
-- **Website**: https://bettergoa.vercel.app
+- **Website**: https://www.bettergoa.org
 - **GitHub Issues**: Report bugs or suggest features at [github.com/dyankristoper/bettergoa/issues](https://github.com/dyankristoper/bettergoa/issues)
 - **Community**: Join our community contributions via the "Contribute" page on the portal
 

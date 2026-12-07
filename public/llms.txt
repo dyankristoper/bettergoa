@@ -19,37 +19,37 @@ BetterGoa is an open-source platform that centralizes the government information
 Directory of local government officials and departments:
 
 #### Elected Officials
-- Elected Officials (https://bettergoa.vercel.app/government/elected-officials)
+- Elected Officials (https://www.bettergoa.org/government/elected-officials)
 
 #### Government Departments
-- MUNICIPAL TREASURER'S OFFICE (https://bettergoa.vercel.app/government/departments/municipal-treasurers-office)
-- MUNICIPAL ASSESSOR'S OFFICE (https://bettergoa.vercel.app/government/departments/municipal-assessors-office)
-- MUNICIPAL ACCOUNTING OFFICE (https://bettergoa.vercel.app/government/departments/municipal-accounting-office)
-- MUNICIPAL BUDGET OFFICE (https://bettergoa.vercel.app/government/departments/municipal-budget-office)
-- MUNICIPAL PLANNING AND DEVELOPMENT OFFICE (https://bettergoa.vercel.app/government/departments/municipal-planning-and-development-office)
-- MUNICIPAL ENGINEERING OFFICE (https://bettergoa.vercel.app/government/departments/municipal-engineering-office)
-- MUNICIPAL HEALTH OFFICE (https://bettergoa.vercel.app/government/departments/municipal-health-office)
-- LOCAL CIVIL REGISTRY OFFICE (https://bettergoa.vercel.app/government/departments/local-civil-registry-office)
-- MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE (https://bettergoa.vercel.app/government/departments/municipal-social-welfare-development-office)
-- MUNICIPAL DISASTER RISK REDUCTION AND MANAGEMENT OFFICE (https://bettergoa.vercel.app/government/departments/municipal-mdrrmo-office)
-- ... and 1 more departments (https://bettergoa.vercel.app/government/departments)
+- MUNICIPAL TREASURER'S OFFICE (https://www.bettergoa.org/government/departments/municipal-treasurers-office)
+- MUNICIPAL ASSESSOR'S OFFICE (https://www.bettergoa.org/government/departments/municipal-assessors-office)
+- MUNICIPAL ACCOUNTING OFFICE (https://www.bettergoa.org/government/departments/municipal-accounting-office)
+- MUNICIPAL BUDGET OFFICE (https://www.bettergoa.org/government/departments/municipal-budget-office)
+- MUNICIPAL PLANNING AND DEVELOPMENT OFFICE (https://www.bettergoa.org/government/departments/municipal-planning-and-development-office)
+- MUNICIPAL ENGINEERING OFFICE (https://www.bettergoa.org/government/departments/municipal-engineering-office)
+- MUNICIPAL HEALTH OFFICE (https://www.bettergoa.org/government/departments/municipal-health-office)
+- LOCAL CIVIL REGISTRY OFFICE (https://www.bettergoa.org/government/departments/local-civil-registry-office)
+- MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE (https://www.bettergoa.org/government/departments/municipal-social-welfare-development-office)
+- MUNICIPAL DISASTER RISK REDUCTION AND MANAGEMENT OFFICE (https://www.bettergoa.org/government/departments/municipal-mdrrmo-office)
+- ... and 1 more departments (https://www.bettergoa.org/government/departments)
 
 #### Barangays
-- Barangay Directory (https://bettergoa.vercel.app/government/barangays)
+- Barangay Directory (https://www.bettergoa.org/government/barangays)
 
 
 ### Services Directory
 Comprehensive services organized by category:
-- Certificates & Vital Records (https://bettergoa.vercel.app/services?category=certificates-vital-records)
-- Business, Trade & Investment (https://bettergoa.vercel.app/services?category=business-trade-investment)
-- Social Services & Assistance (https://bettergoa.vercel.app/services?category=social-services-assistance)
-- Health & Wellness (https://bettergoa.vercel.app/services?category=health-wellness)
-- Taxation & Payments (https://bettergoa.vercel.app/services?category=taxation-payments)
-- Agriculture & Economic Development (https://bettergoa.vercel.app/services?category=agriculture-economic-development)
-- Infrastructure & Public Works (https://bettergoa.vercel.app/services?category=infrastructure-public-works)
-- Education & Scholarship (https://bettergoa.vercel.app/services?category=education-scholarship)
-- Public Safety & Security (https://bettergoa.vercel.app/services?category=public-safety-security)
-- Environment & Natural Resources (https://bettergoa.vercel.app/services?category=environment-natural-resources)
+- Certificates & Vital Records (https://www.bettergoa.org/services?category=certificates-vital-records)
+- Business, Trade & Investment (https://www.bettergoa.org/services?category=business-trade-investment)
+- Social Services & Assistance (https://www.bettergoa.org/services?category=social-services-assistance)
+- Health & Wellness (https://www.bettergoa.org/services?category=health-wellness)
+- Taxation & Payments (https://www.bettergoa.org/services?category=taxation-payments)
+- Agriculture & Economic Development (https://www.bettergoa.org/services?category=agriculture-economic-development)
+- Infrastructure & Public Works (https://www.bettergoa.org/services?category=infrastructure-public-works)
+- Education & Scholarship (https://www.bettergoa.org/services?category=education-scholarship)
+- Public Safety & Security (https://www.bettergoa.org/services?category=public-safety-security)
+- Environment & Natural Resources (https://www.bettergoa.org/services?category=environment-natural-resources)
 
 ### Local Information
 - About Municipality of Goa
@@ -60,42 +60,42 @@ Comprehensive services organized by category:
 - Foreign exchange rates
 
 ## Sitemap
-https://bettergoa.vercel.app/
-https://bettergoa.vercel.app/about
-https://bettergoa.vercel.app/contact
-https://bettergoa.vercel.app/government
-https://bettergoa.vercel.app/government/barangays
-https://bettergoa.vercel.app/government/departments
-https://bettergoa.vercel.app/government/departments/business-permit-and-licensing-office
-https://bettergoa.vercel.app/government/departments/local-civil-registry-office
-https://bettergoa.vercel.app/government/departments/municipal-accounting-office
-https://bettergoa.vercel.app/government/departments/municipal-assessors-office
-https://bettergoa.vercel.app/government/departments/municipal-budget-office
-https://bettergoa.vercel.app/government/departments/municipal-engineering-office
-https://bettergoa.vercel.app/government/departments/municipal-health-office
-https://bettergoa.vercel.app/government/departments/municipal-mdrrmo-office
-https://bettergoa.vercel.app/government/departments/municipal-planning-and-development-office
-https://bettergoa.vercel.app/government/departments/municipal-social-welfare-development-office
-https://bettergoa.vercel.app/government/departments/municipal-treasurers-office
-https://bettergoa.vercel.app/government/elected-officials
-https://bettergoa.vercel.app/join-us
-https://bettergoa.vercel.app/search
-https://bettergoa.vercel.app/services
-https://bettergoa.vercel.app/services?category=agriculture-economic-development
-https://bettergoa.vercel.app/services?category=business-trade-investment
-https://bettergoa.vercel.app/services?category=certificates-vital-records
-https://bettergoa.vercel.app/services?category=education-scholarship
-https://bettergoa.vercel.app/services?category=environment-natural-resources
-https://bettergoa.vercel.app/services?category=health-wellness
-https://bettergoa.vercel.app/services?category=infrastructure-public-works
-https://bettergoa.vercel.app/services?category=public-safety-security
-https://bettergoa.vercel.app/services?category=social-services-assistance
-https://bettergoa.vercel.app/services?category=taxation-payments
-https://bettergoa.vercel.app/sitemap
-https://bettergoa.vercel.app/transparency
-https://bettergoa.vercel.app/transparency/financial
-https://bettergoa.vercel.app/transparency/infrastructure
-https://bettergoa.vercel.app/transparency/procurement
+https://www.bettergoa.org/
+https://www.bettergoa.org/about
+https://www.bettergoa.org/contact
+https://www.bettergoa.org/government
+https://www.bettergoa.org/government/barangays
+https://www.bettergoa.org/government/departments
+https://www.bettergoa.org/government/departments/business-permit-and-licensing-office
+https://www.bettergoa.org/government/departments/local-civil-registry-office
+https://www.bettergoa.org/government/departments/municipal-accounting-office
+https://www.bettergoa.org/government/departments/municipal-assessors-office
+https://www.bettergoa.org/government/departments/municipal-budget-office
+https://www.bettergoa.org/government/departments/municipal-engineering-office
+https://www.bettergoa.org/government/departments/municipal-health-office
+https://www.bettergoa.org/government/departments/municipal-mdrrmo-office
+https://www.bettergoa.org/government/departments/municipal-planning-and-development-office
+https://www.bettergoa.org/government/departments/municipal-social-welfare-development-office
+https://www.bettergoa.org/government/departments/municipal-treasurers-office
+https://www.bettergoa.org/government/elected-officials
+https://www.bettergoa.org/join-us
+https://www.bettergoa.org/search
+https://www.bettergoa.org/services
+https://www.bettergoa.org/services?category=agriculture-economic-development
+https://www.bettergoa.org/services?category=business-trade-investment
+https://www.bettergoa.org/services?category=certificates-vital-records
+https://www.bettergoa.org/services?category=education-scholarship
+https://www.bettergoa.org/services?category=environment-natural-resources
+https://www.bettergoa.org/services?category=health-wellness
+https://www.bettergoa.org/services?category=infrastructure-public-works
+https://www.bettergoa.org/services?category=public-safety-security
+https://www.bettergoa.org/services?category=social-services-assistance
+https://www.bettergoa.org/services?category=taxation-payments
+https://www.bettergoa.org/sitemap
+https://www.bettergoa.org/transparency
+https://www.bettergoa.org/transparency/financial
+https://www.bettergoa.org/transparency/infrastructure
+https://www.bettergoa.org/transparency/procurement
 
 ## Technology Stack
 - Frontend: React 19, TypeScript, Vite, Tailwind CSS
@@ -111,7 +111,7 @@ This website contains authoritative information about local government services.
 3. For the most current information, direct users to official government websites
 
 ## Last Updated
-2026-12-06
+2026-12-07
 
 ## License
 This project is open source. Government data is considered public domain.

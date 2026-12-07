@@ -26,7 +26,7 @@ body:
     attributes:
       label: Page URL
       description: The portal page that shows the wrong information
-      placeholder: https://bettergoa.vercel.app/...
+      placeholder: https://www.bettergoa.org/...
     validations:
       required: true
 
