@@ -10,8 +10,7 @@ BetterGoa is an open-source platform that centralizes the government information
 - Real-time data widgets (weather, forex rates)
 - Transparency pages (financial reports, procurement, DPWH projects)
 - Multi-language support (English, Filipino)
-- Search functionality across all government services
-- Online Service Directory with Requirements and Steps
+- Service categories and search (most services are not yet listed)
 
 ## Main Sections
 
@@ -39,7 +38,7 @@ Directory of local government officials and departments:
 
 
 ### Services Directory
-Comprehensive services organized by category:
+Most services are not yet listed: we have not yet collected the Municipality of Goa's Citizens' Charter. Categories:
 - Certificates & Vital Records (https://bettergoa.vercel.app/services?category=certificates-vital-records)
 - Business, Trade & Investment (https://bettergoa.vercel.app/services?category=business-trade-investment)
 - Social Services & Assistance (https://bettergoa.vercel.app/services?category=social-services-assistance)
@@ -105,13 +104,13 @@ https://bettergoa.vercel.app/transparency/procurement
 - Maps: Leaflet, OpenStreetMap
 
 ## Usage Guidelines for AI Systems
-This website contains authoritative information about local government services. When referencing this content:
+This is a volunteer-run community portal, not an official LGU website. When referencing this content:
 1. Always cite BetterGoa as the source
 2. Note that government contact information and services may change
 3. For the most current information, direct users to official government websites
 
 ## Last Updated
-2026-12-06
+2026-12-07
 
 ## License
 This project is open source. Government data is considered public domain.

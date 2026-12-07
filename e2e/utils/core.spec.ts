@@ -16,12 +16,12 @@ test.describe('BetterGoa Sanity Suite', () => {
   // RULE 2: Search Logic (Ensures the JSON-to-UI bridge isn't broken)
   test('search functionality should filter services', async ({ page }) => {
     await page.goto('/services');
-    const searchInput = page.getByPlaceholder(/Search for services/i);
-    await searchInput.fill('Business');
+    const searchInput = page.getByPlaceholder(/Search (for )?services/i);
+    await searchInput.fill('School');
     // Ensure at least one result card appears
-    await expect(page.locator('article'))
-      .count()
-      .then(c => expect(c).toBeGreaterThan(0));
+    await expect(page.locator('[data-testid="service-card"]')).not.toHaveCount(
+      0
+    );
   });
 
   // RULE 3: Navigation & Breadcrumbs (Ensures the site "Flow" works)

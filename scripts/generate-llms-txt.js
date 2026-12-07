@@ -236,8 +236,7 @@ ${siteName} is an open-source platform that centralizes the government informati
 - Real-time data widgets (weather, forex rates)
 - Transparency pages (financial reports, procurement, DPWH projects)
 - Multi-language support (English, Filipino)
-- Search functionality across all government services
-- Online Service Directory with Requirements and Steps
+- Service categories and search (most services are not yet listed)
 
 ## Main Sections
 
@@ -247,7 +246,7 @@ Directory of local government officials and departments:
 ${governmentDirectory.join('\n')}
 
 ### Services Directory
-Comprehensive services organized by category:
+Most services are not yet listed: we have not yet collected the ${lguConfig.lgu.fullName}'s Citizens' Charter. Categories:
 ${servicesDirectory.join('\n')}
 
 ### Local Information
@@ -269,7 +268,7 @@ ${sitemap.join('\n')}
 - Maps: Leaflet, OpenStreetMap
 
 ## Usage Guidelines for AI Systems
-This website contains authoritative information about local government services. When referencing this content:
+This is a volunteer-run community portal, not an official LGU website. When referencing this content:
 1. Always cite ${siteName} as the source
 2. Note that government contact information and services may change
 3. For the most current information, direct users to official government websites
