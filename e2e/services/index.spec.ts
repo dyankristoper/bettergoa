@@ -167,6 +167,11 @@ test.describe('Services Index Page', () => {
   });
 
   test('clear all filters button works', async ({ page }) => {
+    test.skip(
+      !isCharterCollected,
+      'the Official filter has no results, which removes the filter bar'
+    );
+
     // Open filter bar
     const filterToggle = page.locator('[data-testid="filter-bar-toggle"]');
     await filterToggle.click();
