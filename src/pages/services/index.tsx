@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/Badge';
 import { CardGrid } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { config } from '@/lib/lguConfig';
-import { filterServices, hasServices } from '@/lib/services';
+import { filterServices } from '@/lib/services';
 
 import ServiceCard from './components/ServiceCard';
 import FilterBar from './components/FilterBar';
@@ -79,25 +79,28 @@ export default function ServicesPage() {
     return () => observer.disconnect();
   }, [handleLoadMore]);
 
-  if (!hasServices()) return <ServicesNotYetListed />;
-
   // 3. EMPTY STATE
   if (filteredServices.length === 0) {
     return (
-      <EmptyState
-        icon={SearchXIcon}
-        title='No services found'
-        message={
-          "We couldn't find any services matching your filters. Try adjusting your search or filters."
-        }
-        actionHref={`${config.portal.githubUrl}/issues/new?template=contribution.yml`}
-        actionLabel='Suggest New Service'
-      />
+      <>
+        <ServicesNotYetListed />
+        <EmptyState
+          icon={SearchXIcon}
+          title='No services found'
+          message={
+            "We couldn't find any services matching your filters. Try adjusting your search or filters."
+          }
+          actionHref={`${config.portal.githubUrl}/issues/new?template=contribution.yml`}
+          actionLabel='Suggest New Service'
+        />
+      </>
     );
   }
 
   return (
     <div className='animate-in fade-in space-y-6 duration-500'>
+      <ServicesNotYetListed />
+
       {/* Filter Bar */}
       <FilterBar
         selectedOfficeDivision={selectedOfficeDivision}

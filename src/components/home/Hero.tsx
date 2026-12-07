@@ -17,9 +17,8 @@ import SearchInput from '@/components/ui/SearchInput';
 import { config } from '@/lib/lguConfig';
 
 import {
-  FeaturedService,
   SearchableService,
-  useServiceCatalog,
+  useFeaturedServices,
   useServiceSearch,
 } from './useHeroData';
 
@@ -108,13 +107,15 @@ function serviceTitle(service: SearchableService) {
   return service.service || service.office_name || service.office;
 }
 
-function HeroServiceSearch({ featured }: { featured: FeaturedService[] }) {
+const Hero: FC = () => {
   const { t } = useTranslation('common');
   const navigate = useNavigate();
   const listboxId = useId();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(-1);
   const { ready, results, visibleResults, prepare } = useServiceSearch(query);
+  const featuredServices = useFeaturedServices();
+  const quickAccessCards = useQuickAccessCards();
   const showResults = query.trim().length > 0;
 
   const handleChangeValue = (value: string) => {
@@ -139,99 +140,6 @@ function HeroServiceSearch({ featured }: { featured: FeaturedService[] }) {
   };
 
   return (
-    <>
-      <div className='mb-4'>
-        <label htmlFor='hero-service-search' className='sr-only'>
-          {t('hero.searchLabel')}
-        </label>
-        <SearchInput
-          id='hero-service-search'
-          role='combobox'
-          aria-expanded={showResults && results.length > 0}
-          aria-controls={listboxId}
-          aria-autocomplete='list'
-          aria-label={t('hero.searchLabel')}
-          value={query}
-          onChangeValue={handleChangeValue}
-          onKeyDown={handleKeyDown}
-          onFocus={prepare}
-          aria-activedescendant={
-            activeIndex >= 0
-              ? `${listboxId}-opt-${visibleResults[activeIndex]?.slug}`
-              : undefined
-          }
-          placeholder={t('hero.searchPlaceholder')}
-          inputClassName='bg-kapwa-bg-surface placeholder:text-kapwa-text-support focus:border-kapwa-orange-400 focus:bg-kapwa-bg-surface focus-visible:ring-kapwa-orange-400/60'
-        />
-      </div>
-
-      <div role='status' aria-live='polite' className='sr-only'>
-        {showResults && ready
-          ? `${results.length} result${results.length === 1 ? '' : 's'}`
-          : ''}
-      </div>
-
-      {showResults && results.length > 0 && (
-        <ul
-          id={listboxId}
-          role='listbox'
-          aria-label='Matching services'
-          className='max-h-80 overflow-y-auto rounded-lg bg-kapwa-bg-surface text-kapwa-text-strong shadow-md'
-        >
-          {visibleResults.map((hit, index) => (
-            <li
-              key={hit.slug}
-              id={`${listboxId}-opt-${hit.slug}`}
-              role='option'
-              aria-selected={index === activeIndex}
-            >
-              <Link
-                to={`/services/${hit.slug}`}
-                className={`block border-b border-kapwa-border-weak p-3 last:border-none hover:bg-kapwa-bg-hover focus-visible:bg-kapwa-bg-hover ${
-                  index === activeIndex ? 'bg-kapwa-bg-hover' : ''
-                }`}
-              >
-                <strong>{serviceTitle(hit)}</strong>
-                {hit.description && (
-                  <p className='text-kapwa-text-support kapwa-body-sm-default'>
-                    {hit.description}
-                  </p>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {showResults && ready && results.length === 0 && (
-        <p className='rounded-lg bg-kapwa-bg-surface px-4 py-3 text-kapwa-text-strong kapwa-body-sm-default'>
-          {t('hero.noResults')}
-        </p>
-      )}
-
-      <ul className='mt-4 flex min-h-9 flex-wrap gap-2'>
-        {featured.map(service => (
-          <li key={service.slug}>
-            <Link
-              to={`/services/${service.slug}`}
-              className='inline-flex min-h-9 items-center gap-2 rounded-full border border-kapwa-brand-400 px-3 py-1.5 text-kapwa-brand-50 kapwa-body-sm-default transition-colors hover:border-kapwa-brand-200 hover:bg-kapwa-brand-800'
-            >
-              <FileTextIcon aria-hidden='true' className='h-4 w-4 shrink-0' />
-              {service.plainLanguageName || service.service}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
-const Hero: FC = () => {
-  const { t } = useTranslation('common');
-  const { hasServices, featured } = useServiceCatalog();
-  const quickAccessCards = useQuickAccessCards();
-
-  return (
     <div className='bg-kapwa-brand-700 py-12 text-kapwa-text-inverse md:py-20 [&_:focus-visible]:outline-kapwa-orange-400'>
       <div className='container mx-auto px-4'>
         <div className='grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]'>
@@ -243,7 +151,91 @@ const Hero: FC = () => {
               {t('hero.subtitle')}
             </p>
 
-            {hasServices && <HeroServiceSearch featured={featured} />}
+            <div className='mb-4'>
+              <label htmlFor='hero-service-search' className='sr-only'>
+                {t('hero.searchLabel')}
+              </label>
+              <SearchInput
+                id='hero-service-search'
+                role='combobox'
+                aria-expanded={showResults && results.length > 0}
+                aria-controls={listboxId}
+                aria-autocomplete='list'
+                aria-label={t('hero.searchLabel')}
+                value={query}
+                onChangeValue={handleChangeValue}
+                onKeyDown={handleKeyDown}
+                onFocus={prepare}
+                aria-activedescendant={
+                  activeIndex >= 0
+                    ? `${listboxId}-opt-${visibleResults[activeIndex]?.slug}`
+                    : undefined
+                }
+                placeholder={t('hero.searchPlaceholder')}
+                inputClassName='bg-kapwa-bg-surface placeholder:text-kapwa-text-support focus:border-kapwa-orange-400 focus:bg-kapwa-bg-surface focus-visible:ring-kapwa-orange-400/60'
+              />
+            </div>
+
+            <div role='status' aria-live='polite' className='sr-only'>
+              {showResults && ready
+                ? `${results.length} result${results.length === 1 ? '' : 's'}`
+                : ''}
+            </div>
+
+            {showResults && results.length > 0 && (
+              <ul
+                id={listboxId}
+                role='listbox'
+                aria-label='Matching services'
+                className='max-h-80 overflow-y-auto rounded-lg bg-kapwa-bg-surface text-kapwa-text-strong shadow-md'
+              >
+                {visibleResults.map((hit, index) => (
+                  <li
+                    key={hit.slug}
+                    id={`${listboxId}-opt-${hit.slug}`}
+                    role='option'
+                    aria-selected={index === activeIndex}
+                  >
+                    <Link
+                      to={`/services/${hit.slug}`}
+                      className={`block border-b border-kapwa-border-weak p-3 last:border-none hover:bg-kapwa-bg-hover focus-visible:bg-kapwa-bg-hover ${
+                        index === activeIndex ? 'bg-kapwa-bg-hover' : ''
+                      }`}
+                    >
+                      <strong>{serviceTitle(hit)}</strong>
+                      {hit.description && (
+                        <p className='text-kapwa-text-support kapwa-body-sm-default'>
+                          {hit.description}
+                        </p>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {showResults && ready && results.length === 0 && (
+              <p className='rounded-lg bg-kapwa-bg-surface px-4 py-3 text-kapwa-text-strong kapwa-body-sm-default'>
+                {t('hero.noResults')}
+              </p>
+            )}
+
+            <ul className='mt-4 flex min-h-9 flex-wrap gap-2'>
+              {featuredServices.map(service => (
+                <li key={service.slug}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className='inline-flex min-h-9 items-center gap-2 rounded-full border border-kapwa-brand-400 px-3 py-1.5 text-kapwa-brand-50 kapwa-body-sm-default transition-colors hover:border-kapwa-brand-200 hover:bg-kapwa-brand-800'
+                  >
+                    <FileTextIcon
+                      aria-hidden='true'
+                      className='h-4 w-4 shrink-0'
+                    />
+                    {service.plainLanguageName || service.service}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <section

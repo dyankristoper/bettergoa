@@ -34,8 +34,8 @@ export function getMergedServices(): Service[] {
   return mergedServicesData as Service[];
 }
 
-export function hasServices(): boolean {
-  return getMergedServices().length > 0;
+export function isCharterCollected(): boolean {
+  return getCitizensCharterServices().length > 0;
 }
 
 /**

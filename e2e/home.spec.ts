@@ -1,6 +1,5 @@
 import { test, expect } from './test-config';
 import { assertKapwaTokens } from './utils/kapwa';
-import { hasServices } from './utils/services-data';
 
 test.describe('Home Page', () => {
   test.beforeEach(async ({ page }) => {
@@ -8,8 +7,6 @@ test.describe('Home Page', () => {
   });
 
   test('Hero section with search and quick access', async ({ page }) => {
-    test.skip(!hasServices, 'no services are listed');
-
     // Hero heading is visible
     await expect(page.locator('h1')).toBeVisible();
 
@@ -26,13 +23,6 @@ test.describe('Home Page', () => {
         'a[href="/transparency/financial"], a[href="/transparency/infrastructure"], a[href="/openlgu"], a[href="/statistics"]'
       )
     ).toHaveCount(4);
-  });
-
-  test('Hero hides service search without services', async ({ page }) => {
-    test.skip(hasServices, 'services are listed');
-
-    await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('input[placeholder*="Search"]')).toHaveCount(0);
   });
 
   test('All main sections are displayed', async ({ page }) => {
@@ -81,9 +71,7 @@ test.describe('Home Page', () => {
   test('Mobile responsive', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await expect(page.locator('h1')).toBeVisible();
-    if (hasServices) {
-      await expect(page.locator('input[placeholder*="Search"]')).toBeVisible();
-    }
+    await expect(page.locator('input[placeholder*="Search"]')).toBeVisible();
   });
 
   test('No console errors', async ({ page }) => {

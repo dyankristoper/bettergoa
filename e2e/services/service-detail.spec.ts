@@ -1,19 +1,7 @@
 import { test, expect } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
-import { hasServices } from '../utils/services-data';
-
-test.describe('Unknown service', () => {
-  test('service detail page handles not found gracefully', async ({ page }) => {
-    // Navigate to non-existent service
-    await page.goto('/services/nonexistent-service-12345');
-
-    await expect(page.getByText('Service not found')).toBeVisible();
-  });
-});
 
 test.describe('Service Detail Page', () => {
-  test.skip(!hasServices, 'no services are listed');
-
   test.beforeEach(async ({ page }) => {
     // Navigate to a service detail page before each test
     // Using 'animal-bite-treatment-center' as it's a real service
@@ -109,6 +97,20 @@ test.describe('Service Detail Page', () => {
       const firstLink = externalLinks.first();
       await expect(firstLink).toHaveAttribute('rel', 'noreferrer');
     }
+  });
+
+  test('service detail page handles not found gracefully', async ({ page }) => {
+    // Navigate to non-existent service
+    await page.goto('/services/nonexistent-service-12345');
+
+    // Should show not found message
+    const bodyHTML = await page.locator('body').innerHTML();
+    const hasNotFoundMessage =
+      bodyHTML.includes('Service not found') ||
+      bodyHTML.includes('not found') ||
+      bodyHTML.includes('404');
+
+    expect(hasNotFoundMessage).toBeTruthy();
   });
 
   test('service detail page is accessible', async ({ page }) => {

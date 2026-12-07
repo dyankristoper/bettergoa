@@ -1,10 +1,23 @@
 import { lguLabels } from '@/lib/lguLabels';
+import { isCharterCollected } from '@/lib/services';
+import { cn } from '@/lib/utils';
 
-export default function ServicesNotYetListed() {
+export default function ServicesNotYetListed({
+  className,
+}: {
+  className?: string;
+}) {
+  if (isCharterCollected()) return null;
+
   return (
-    <div className='rounded-xl border border-kapwa-border-weak bg-kapwa-bg-surface p-8 text-center'>
+    <div
+      className={cn(
+        'rounded-xl border border-kapwa-border-weak bg-kapwa-bg-surface p-8 text-center',
+        className
+      )}
+    >
       <h2 className='text-2xl font-bold text-kapwa-text-strong'>
-        Services are not yet listed
+        Most services are not yet listed
       </h2>
       <p className='mt-3 text-kapwa-text-support'>
         We have not yet collected the {lguLabels.fullName}&apos;s Citizens&apos;

@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "service": "Public School Directory",
+    "slug": "public-school-directory",
+    "type": "information",
+    "description": "Public elementary, integrated and secondary schools in Goa, Camarines Sur, listed by name and level. For enrollment, contact the school or the DepEd Schools Division Office of Camarines Sur.",
+    "officeSlug": ["department-of-education"],
+    "category": {
+      "name": "Education & Scholarship",
+      "slug": "education-scholarship"
+    },
+    "steps": [
+      "Abucayan Elementary School (Elementary, school ID 112613)",
+      "Aroro Elementary School (Elementary, school ID 112614)",
+      "Aroro-Abad Integrated School (Integrated (K-12), school ID 502797)",
+      "Balaynan Elementary School (Elementary, school ID 112615)",
+      "Buyo Impact Elementary School (Elementary, school ID 112616)",
+      "Cagaycay Elementary School (Elementary, school ID 112617)",
+      "Catagbacan Elementary School (Elementary, school ID 112618)",
+      "Digdigon Elementary School (Elementary, school ID 112619)",
+      "Gimaga Elementary School (Elementary, school ID 112620)",
+      "Goa Central School (Elementary, school ID 112621)",
+      "Goa National High School (Secondary, school ID 301975)",
+      "Goa Science High School (Secondary, school ID 305545)",
+      "Halawig-Gogon Elementary School (Elementary, school ID 112622)",
+      "Hiwacloy Central School (Elementary, school ID 112623)",
+      "Juan L. Filipino Memorial High School (Secondary, school ID 309741)",
+      "Laki-Laki Elementary School (Elementary, school ID 112624)",
+      "Lamon Elementary School (Elementary, school ID 112625)",
+      "Lamon National High School (Secondary, school ID 306052)",
+      "Lip-Ac Integrated School (Sitio Catagbacan) (Integrated (K-12), school ID 501283)",
+      "Matacla Elementary School (Elementary, school ID 112626)",
+      "Maymatan Central School (Elementary, school ID 112627)",
+      "Maysalay Elementary School (Elementary, school ID 112628)",
+      "Napawon Elementary School (Elementary, school ID 112629)",
+      "New Partido High School (Secondary, school ID 300496)",
+      "Payatan Elementary School (Elementary, school ID 112630)",
+      "Payatan National High School (Secondary, school ID 309738)",
+      "Philippine Science High School-Bicol Region Campus (Secondary, school ID 305777)",
+      "Pinaglabanan Elementary School (Elementary, school ID 112631)",
+      "Pinaglabanan National High School (Secondary, school ID 301976)",
+      "Rosita Narvaez-Saavedra National High School (Secondary, school ID 306376)",
+      "Salog Elementary School (Elementary, school ID 112632)",
+      "San Isidro Elementary School (Elementary, school ID 112633)",
+      "Tabgon Elementary School (Elementary, school ID 112634)",
+      "Tabgon High School (Secondary, school ID 302054)",
+      "Tagongtong Elementary School (Elementary, school ID 112635)",
+      "Tamban Elementary School (Elementary, school ID 112636)",
+      "Taytay Elementary School (Elementary, school ID 112637)",
+      "Visita De Salog High School (Secondary, school ID 309740)"
+    ],
+    "requirements": [],
+    "updatedAt": null,
+    "sources": [
+      {
+        "name": "TeacherPH Goa school directory (DepEd SY 2024-25 data; levels inferred from school names)",
+        "url": "https://www.teacherph.com/schools/camarines-sur/goa"
+      }
+    ],
+    "source": "community"
+  }
+]
