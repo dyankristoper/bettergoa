@@ -16,8 +16,8 @@ test.describe('Barangays Pages', () => {
     const cards = page.locator('a[href*="/government/barangays/"]');
     const count = await cards.count();
 
-    // Should have multiple barangays (Los Baños has 14 barangays)
-    expect(count).toBeGreaterThan(10);
+    // Should have multiple barangays (Goa has 34 barangays)
+    expect(count).toBeGreaterThan(30);
 
     // Check first card has proper structure
     const firstCard = cards.first();
@@ -34,7 +34,7 @@ test.describe('Barangays Pages', () => {
 
     // Search for a specific barangay
     const searchInput = page.locator('input[placeholder*="Search"]');
-    await searchInput.fill('Anos');
+    await searchInput.fill('Abucayan');
 
     // Wait for filtering to apply
     await page.waitForTimeout(300);

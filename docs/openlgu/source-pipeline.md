@@ -20,9 +20,9 @@ Website table rows use the PDF URL string as the primary source row identity whe
 
 Use separate website scrape sources per LGU page:
 
-- `losbanos_website_resolutions`
-- `losbanos_website_ordinances`
-- `losbanos_website_executive_orders`
+- `goa_website_resolutions`
+- `goa_website_ordinances`
+- `goa_website_executive_orders`
 
 Each page has a distinct table shape and should have independent source health, run counts, and missing-from-source thresholds.
 
@@ -30,9 +30,9 @@ A single cron trigger may start the whole website sync batch, but each active so
 
 ```text
 cron trigger
-  -> losbanos_website_resolutions scrape_run
-  -> losbanos_website_ordinances scrape_run
-  -> losbanos_website_executive_orders scrape_run
+  -> goa_website_resolutions scrape_run
+  -> goa_website_ordinances scrape_run
+  -> goa_website_executive_orders scrape_run
 ```
 
 This keeps failures, row counts, source health, and missing thresholds independent per page.
@@ -49,7 +49,7 @@ Each source is defined by a config entry with column mappings:
 {
   key: 'resolutions',
   label: 'Resolutions',
-  url: 'https://losbanos.gov.ph/municipal_resolutions',
+  url: 'https://goa-lgu-website.example/municipal_resolutions',
   table_selector: 'table#table1',
   fallback_selectors: ['table#dataTable', 'table.dataTable'],
   expected_columns: 4,
@@ -117,9 +117,9 @@ The collector emits one JSONL record per source row:
   "id": "src_<source_key>_<sha256(content_hash)>",
   "source_kind": "website_table_row",
   "source_key": "resolutions",
-  "source_url": "https://losbanos.gov.ph/municipal_resolutions",
+  "source_url": "https://goa-lgu-website.example/municipal_resolutions",
   "content_hash": "sha256:abcdef...",
-  "collector_version": "losbanos-website-collector-v1",
+  "collector_version": "goa-website-collector-v1",
   "raw_payload_json": {
     "number": "Resolution No. 2022-001",
     "title": "...",
@@ -173,8 +173,8 @@ Normalization before hashing:
   "finished_at": "ISO-8601",
   "duration_ms": 1234,
   "attempts": 2,
-  "source_url": "https://losbanos.gov.ph/municipal_resolutions",
-  "collector_version": "losbanos-website-collector-v1",
+  "source_url": "https://goa-lgu-website.example/municipal_resolutions",
+  "collector_version": "goa-website-collector-v1",
   "counts": {
     "rows_found": 2385,
     "rows_parsed": 2380,
@@ -313,9 +313,9 @@ Initial minimum row thresholds:
 
 | Source | Minimum rows |
 |---|---:|
-| `losbanos_website_resolutions` | 1000 |
-| `losbanos_website_ordinances` | 500 |
-| `losbanos_website_executive_orders` | 50 |
+| `goa_website_resolutions` | 1000 |
+| `goa_website_ordinances` | 500 |
+| `goa_website_executive_orders` | 50 |
 
 ## Table Shape and Row Validation
 
@@ -407,13 +407,13 @@ If the website keeps the same dead PDF URL, that is the same source row with a d
 
 ## PDF Mirrors
 
-Official LGU PDF URLs remain the canonical source link. BetterLB may store archived PDF mirrors separately, usually in R2, so review and OCR can continue when official links rot.
+Official LGU PDF URLs remain the canonical source link. BetterGoa may store archived PDF mirrors separately, usually in R2, so review and OCR can continue when official links rot.
 
 Recommended fields:
 
 - `pdf_url`: official LGU URL
 - `pdf_url_status`: `unchecked`, `reachable`, `dead`, `redirected`, or `missing`
-- `mirror_pdf_uri`: BetterLB-controlled archived copy
+- `mirror_pdf_uri`: BetterGoa-controlled archived copy
 - `mirror_status`: `archived`, `missing`, or `failed`
 
 Scheduled scrapes should not block on mirroring every PDF. Scrapes detect source row changes; a separate archive job downloads or refreshes mirrors.
@@ -625,9 +625,9 @@ The legacy `openlgu:collect-source-records` command (CSV-based) is deprecated. T
 The local website collector should write one source-record file per website source:
 
 ```text
-pipeline/openlgu/sources/losbanos_website_resolutions/source-records.jsonl
-pipeline/openlgu/sources/losbanos_website_ordinances/source-records.jsonl
-pipeline/openlgu/sources/losbanos_website_executive_orders/source-records.jsonl
+pipeline/openlgu/sources/goa_website_resolutions/source-records.jsonl
+pipeline/openlgu/sources/goa_website_ordinances/source-records.jsonl
+pipeline/openlgu/sources/goa_website_executive_orders/source-records.jsonl
 ```
 
 This mirrors future D1 source/run boundaries and allows source-specific debugging.
@@ -635,12 +635,12 @@ This mirrors future D1 source/run boundaries and allows source-specific debuggin
 Each local website source run should also write a per-source run manifest and validation output, even when no source records are emitted:
 
 ```text
-pipeline/openlgu/sources/losbanos_website_resolutions/run.json
-pipeline/openlgu/sources/losbanos_website_resolutions/validation-results.jsonl
-pipeline/openlgu/sources/losbanos_website_ordinances/run.json
-pipeline/openlgu/sources/losbanos_website_ordinances/validation-results.jsonl
-pipeline/openlgu/sources/losbanos_website_executive_orders/run.json
-pipeline/openlgu/sources/losbanos_website_executive_orders/validation-results.jsonl
+pipeline/openlgu/sources/goa_website_resolutions/run.json
+pipeline/openlgu/sources/goa_website_resolutions/validation-results.jsonl
+pipeline/openlgu/sources/goa_website_ordinances/run.json
+pipeline/openlgu/sources/goa_website_ordinances/validation-results.jsonl
+pipeline/openlgu/sources/goa_website_executive_orders/run.json
+pipeline/openlgu/sources/goa_website_executive_orders/validation-results.jsonl
 ```
 
 `run.json` should record:
@@ -671,11 +671,11 @@ The diff step should compare only source-record files from successful scrapes. A
 Successful local website runs should keep both a per-source `latest/` view and a bounded run history:
 
 ```text
-pipeline/openlgu/sources/losbanos_website_resolutions/latest/source-records.jsonl
-pipeline/openlgu/sources/losbanos_website_resolutions/latest/run.json
-pipeline/openlgu/sources/losbanos_website_resolutions/runs/2026-05-23T10-30-00/source-records.jsonl
-pipeline/openlgu/sources/losbanos_website_resolutions/runs/2026-05-23T10-30-00/run.json
-pipeline/openlgu/sources/losbanos_website_resolutions/runs/2026-05-23T10-30-00/validation-results.jsonl
+pipeline/openlgu/sources/goa_website_resolutions/latest/source-records.jsonl
+pipeline/openlgu/sources/goa_website_resolutions/latest/run.json
+pipeline/openlgu/sources/goa_website_resolutions/runs/2026-05-23T10-30-00/source-records.jsonl
+pipeline/openlgu/sources/goa_website_resolutions/runs/2026-05-23T10-30-00/run.json
+pipeline/openlgu/sources/goa_website_resolutions/runs/2026-05-23T10-30-00/validation-results.jsonl
 ```
 
 `latest/` is the default input for staging and diffing. `runs/` preserves replay/debug history. Local tooling may prune old successful run folders later, keeping a small bounded history such as the last 5 to 10 successful runs per source.
@@ -694,9 +694,9 @@ The small local duplication is preferable to symlink portability issues and poin
 Failed runs should also keep lightweight diagnostics without modifying `latest/`:
 
 ```text
-pipeline/openlgu/sources/losbanos_website_resolutions/last-failed-run.json
-pipeline/openlgu/sources/losbanos_website_resolutions/runs/2026-05-23T10-35-00/run.json
-pipeline/openlgu/sources/losbanos_website_resolutions/runs/2026-05-23T10-35-00/validation-results.jsonl
+pipeline/openlgu/sources/goa_website_resolutions/last-failed-run.json
+pipeline/openlgu/sources/goa_website_resolutions/runs/2026-05-23T10-35-00/run.json
+pipeline/openlgu/sources/goa_website_resolutions/runs/2026-05-23T10-35-00/validation-results.jsonl
 ```
 
 Failed run folders should not contain `source-records.jsonl`. Local tooling may prune failed run folders more aggressively, keeping a small bounded history such as the last 3 to 5 failed runs per source.
@@ -709,20 +709,20 @@ npm run openlgu:collect-website-source-records -- --save-html-dir pipeline/openl
 npm run openlgu:collect-website-source-records -- --html-dir pipeline/openlgu/fixtures/html
 ```
 
-Live fetch is the default path. Saved fixtures let parser changes be replayed without depending on losbanos.gov.ph availability or changing upstream content.
+Live fetch is the default path. Saved fixtures let parser changes be replayed without depending on goa.gov.ph availability or changing upstream content.
 
 Fixture filenames should be source-specific:
 
 ```text
-pipeline/openlgu/fixtures/html/losbanos_website_resolutions.html
-pipeline/openlgu/fixtures/html/losbanos_website_ordinances.html
-pipeline/openlgu/fixtures/html/losbanos_website_executive_orders.html
+pipeline/openlgu/fixtures/html/goa_website_resolutions.html
+pipeline/openlgu/fixtures/html/goa_website_ordinances.html
+pipeline/openlgu/fixtures/html/goa_website_executive_orders.html
 ```
 
 ## Flow
 
 ```text
-losbanos.gov.ph website tables
+goa.gov.ph website tables
   -> collect-website-source-records (per-source JSONL)
   -> combined source-records.jsonl
   -> diff-source-records (change detection)
@@ -1053,7 +1053,7 @@ Staged records and diff outputs should record interpretation versions:
 Parser and schema versions should be explicit constants in the collector/stager modules:
 
 ```js
-const SOURCE_COLLECTOR_VERSION = "losbanos-website-collector-v1";
+const SOURCE_COLLECTOR_VERSION = "goa-website-collector-v1";
 const STAGED_DOCUMENT_PARSER_VERSION = "website-table-to-staged-document-v1";
 const STAGED_DOCUMENT_SCHEMA_VERSION = "staged-document-v1";
 ```
@@ -1085,7 +1085,7 @@ npm run openlgu:stage-documents -- --replay-parser --force
 Parser versions should be per parser stage, not one global pipeline version:
 
 ```text
-losbanos-website-collector-v1
+goa-website-collector-v1
 website-table-to-staged-document-v1
 legacy-csv-to-source-record-v1
 legacy-csv-to-staged-document-v1
@@ -1193,7 +1193,7 @@ OCR may:
 
 Canonical updates from OCR must go through the same staged validation and review/promotion path as other source evidence. Early OCR-derived updates should require manual review.
 
-PDF mirroring should happen before OCR. OCR should read from a BetterLB-controlled mirror when available, not directly from official LGU URLs.
+PDF mirroring should happen before OCR. OCR should read from a BetterGoa-controlled mirror when available, not directly from official LGU URLs.
 
 ```text
 official pdf_url

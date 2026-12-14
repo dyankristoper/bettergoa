@@ -187,7 +187,7 @@ function fieldState(doc, field, projection) {
 function officialPdfUrl(pdfUrl) {
   if (!pdfUrl) return '';
   if (/^https?:\/\//i.test(pdfUrl)) return pdfUrl;
-  return `https://losbanos.gov.ph/${String(pdfUrl).replace(/^\/+/, '')}`;
+  return `https://goa-lgu-website.example/${String(pdfUrl).replace(/^\/+/, '')}`;
 }
 
 function localMirrorPath(pdfUrl) {

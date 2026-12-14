@@ -9,6 +9,7 @@ import { SearchIcon } from 'lucide-react';
 
 import mergedServicesData from '@/data/citizens-charter/merged-services.json';
 import { Badge, EmptyState } from '@/components/ui';
+import ServicesNotYetListed from '@/pages/services/components/ServicesNotYetListed';
 
 interface MergedService {
   slug: string;
@@ -87,6 +88,8 @@ const SearchPage: FC = () => {
       <h1 className='kapwa-heading-xl text-kapwa-text-strong font-extrabold'>
         Search
       </h1>
+
+      <ServicesNotYetListed className='mb-6' />
 
       <div className='mb-6'>
         <div className='relative'>

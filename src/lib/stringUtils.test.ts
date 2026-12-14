@@ -53,8 +53,8 @@ describe('formatGovName() - government name formatter', () => {
     });
 
     it('removes lowercase "barangay"', () => {
-      const result = formatGovName('barangay batong malake', 'barangay');
-      expect(result).toBe('Batong Malake');
+      const result = formatGovName('barangay san isidro', 'barangay');
+      expect(result).toBe('San Isidro');
     });
 
     it('capitalizes first word after prefix', () => {

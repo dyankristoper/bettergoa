@@ -66,11 +66,12 @@ docs/audits/*
 !docs/adr/
 
 # AI planning artifacts live in the workspace-level workbench, not in-repo
-# (../workbench/betterlb/) — see workbench/README.md
+# (../workbench/bettergoa/) — see workbench/README.md
 docs/superpowers/
 
 # AI artifacts
 .agents/
+.graphify_python
 .graphify_python/
 .codex/
 .aider*
@@ -83,3 +84,8 @@ graphify-out/
 context/transcripts/
 .memsearch/
 ide_state.json/
+
+# Local-only bulk data (never commit)
+/.backups/
+/remote_db.sql
+/raw_data/

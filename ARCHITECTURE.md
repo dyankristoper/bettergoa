@@ -1,6 +1,6 @@
-# BetterLB Architecture
+# BetterGoa Architecture
 
-High-level architecture overview for developers working on BetterLB.
+High-level architecture overview for developers working on BetterGoa.
 
 ---
 
@@ -125,17 +125,7 @@ functions/api/
 
 ## Data Pipeline
 
-Legislative documents are processed through Python scripts:
-
-```bash
-pipeline/
-├── 1_scrape.py         # Download PDFs
-├── 1.5_normalize.py    # Standardize filenames
-├── 3_parse.py          # Extract text/metadata
-└── 4_generate.py       # Create JSON for D1 import
-```
-
-See `pipeline/README.md` for details.
+Legislative documents are collected and staged by the OpenLGU scripts in `scripts/openlgu/` (see `docs/openlgu/source-pipeline.md`). The feature is disabled (`features.openLGU: false`) until Goa sources are configured. Generated output goes to `pipeline/` and is git-ignored.
 
 ---
 
@@ -172,11 +162,11 @@ Component testing for complex UI components.
 
 ## Deployment
 
-### Production (BetterLB)
+### Production (BetterGoa)
 - **Platform:** Cloudflare Pages
-- **Database:** D1 `betterlb-openlgu`
+- **Database:** D1 `bettergoa-openlgu`
 - **Search:** Self-hosted Meilisearch
-- **Domain:** betterlb.org
+- **Domain:** bettergoa.vercel.app
 - **Wrangler:** 4.155.0 (pinned for compatibility)
 
 ### For Other LGUs

@@ -1,6 +1,6 @@
 # API Integration Tests
 
-This directory contains integration tests for the BetterLB API endpoints (Cloudflare Pages Functions).
+This directory contains integration tests for the BetterGoa API endpoints (Cloudflare Pages Functions).
 
 ## Overview
 
@@ -116,7 +116,7 @@ import { createSampleDatabase } from './test/fixtures/sample-data';
 import { createMockEnv, MockD1Database } from './test/test-utils';
 
 const mockEnv = createMockEnv();
-const mockDb = mockEnv.BETTERLB_DB as MockD1Database;
+const mockDb = mockEnv.BETTERGOA_DB as MockD1Database;
 
 const sampleData = createSampleDatabase();
 Object.entries(sampleData).forEach(([table, rows]) => {

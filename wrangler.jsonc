@@ -11,7 +11,7 @@
 	],
 	"d1_databases": [
 		{
-			"binding": "BETTERLB_DB",
+			"binding": "BETTERGOA_DB",
 			"database_name": "bettergoa-openlgu",
 			"database_id": "00000000-0000-0000-0000-000000000000",
 			"migrations_dir": "db/migrations"

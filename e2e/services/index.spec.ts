@@ -1,5 +1,9 @@
 import { test, expect } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
+import {
+  CHARTER_NOTICE_TITLE,
+  isCharterCollected,
+} from '../utils/services-data';
 
 test.describe('Services Index Page', () => {
   test.beforeEach(async ({ page }) => {
@@ -15,6 +19,17 @@ test.describe('Services Index Page', () => {
 
     // Verify Kapwa semantic tokens are used
     await assertKapwaTokens(page);
+  });
+
+  test('shows the notice while the charter is missing', async ({ page }) => {
+    test.skip(isCharterCollected, 'the charter is collected');
+
+    await expect(
+      page.getByRole('heading', { name: CHARTER_NOTICE_TITLE })
+    ).toBeVisible();
+    await expect(
+      page.locator('[data-testid="service-card"]').first()
+    ).toBeVisible();
   });
 
   test('services index displays service cards', async ({ page }) => {
@@ -123,6 +138,8 @@ test.describe('Services Index Page', () => {
   });
 
   test('filter by office works', async ({ page }) => {
+    test.skip(!isCharterCollected, 'only charter services name an office');
+
     // Open filter bar
     const filterToggle = page.locator('[data-testid="filter-bar-toggle"]');
     await filterToggle.click();

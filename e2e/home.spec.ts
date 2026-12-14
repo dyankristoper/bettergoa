@@ -12,7 +12,7 @@ test.describe('Home Page', () => {
 
     // Search functionality works
     const searchInput = page.locator('input[placeholder*="Search"]');
-    await searchInput.fill('health');
+    await searchInput.fill('school');
     await page.waitForTimeout(300);
     await expect(page.locator('a[href*="/services/"]')).toHaveCount(1);
 
