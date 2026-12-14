@@ -12,8 +12,6 @@ import { cn } from '@/lib/utils';
 import { LANGUAGES } from '../../../i18n/languages';
 import { LanguageType } from '../../../types';
 
-const hotlinesUrl = `https://hotlines.bettergov.ph/?city=${encodeURIComponent(config.lgu.name)}&province=${encodeURIComponent(config.lgu.province)}`;
-
 const stripLinkClass =
   'inline-flex h-10 items-center whitespace-nowrap rounded-sm px-1 transition-colors hover:text-kapwa-orange-300 focus-visible:outline-2 focus-visible:outline-kapwa-orange-400';
 
@@ -61,12 +59,11 @@ export const HeaderStrip: FC = () => (
           About
         </Link>
         <a
-          href={hotlinesUrl}
-          target='_blank'
-          rel='noopener noreferrer'
-          className={stripLinkClass}
+          href='tel:911'
+          aria-label='Emergency: call 911'
+          className='inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-kapwa-bg-surface px-3 font-bold text-kapwa-red-700 transition-colors hover:bg-kapwa-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kapwa-orange-400 md:min-h-8'
         >
-          Hotlines
+          Emergency 911
         </a>
         <a
           href={config.lgu.officialWebsite}
