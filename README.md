@@ -54,7 +54,7 @@ BetterGoa is designed to be easily adapted for any Local Government Unit (LGU) i
 | `lgu.type` | LGU type | "municipality" or "city" |
 | `lgu.officialWebsite` | Official LGU website | "https://www.facebook.com/lgugoaofficial" |
 | `portal.name` | Portal name | "BetterGoa" |
-| `portal.baseUrl` | Portal base URL | "https://bettergoa.vercel.app" |
+| `portal.baseUrl` | Portal base URL | "https://www.bettergoa.org" |
 | `portal.tagline` | Portal tagline | "Community Powered Goa Portal" |
 
 **Note:** See [`FORKING.md`](./FORKING.md) for comprehensive forking instructions including database setup for legislative data.
@@ -231,7 +231,7 @@ The Sangguniang Bayan is the legislative body of Goa, composed of:
 - **Municipal Health Office**: Public health services
 - **Municipal Agriculture Office**: Agricultural programs
 
-See the [Government Directory](https://bettergoa.vercel.app/government) on the live site for complete department listings and contact information.
+See the [Government Directory](https://www.bettergoa.org/government) on the live site for complete department listings and contact information.
 
 ---
 
@@ -300,7 +300,7 @@ BetterGoa aggregates data from multiple sources:
 ## 📞 Contact and Support
 
 ### For Goa Residents
-- **Website**: https://bettergoa.vercel.app
+- **Website**: https://www.bettergoa.org
 - **GitHub Issues**: Report bugs or suggest features at [github.com/dyankristoper/bettergoa/issues](https://github.com/dyankristoper/bettergoa/issues)
 - **Community**: Join our community contributions via the "Contribute" page on the portal
 

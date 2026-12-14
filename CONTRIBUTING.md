@@ -246,7 +246,7 @@ Closes #123
 
 - **Issues:** [github.com/dyankristoper/bettergoa/issues](https://github.com/dyankristoper/bettergoa/issues)
 - **Discussions:** [github.com/dyankristoper/bettergoa/discussions](https://github.com/dyankristoper/bettergoa/discussions)
-- **Live Site:** [https://bettergoa.vercel.app](https://bettergoa.vercel.app)
+- **Live Site:** [https://www.bettergoa.org](https://www.bettergoa.org)
 
 ---
 

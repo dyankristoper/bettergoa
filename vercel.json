@@ -29,7 +29,7 @@
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "staging-bettergoa.vercel.app" }],
+      "has": [{ "type": "host", "value": "staging.bettergoa.org" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
