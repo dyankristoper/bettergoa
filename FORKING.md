@@ -66,6 +66,8 @@ Replace files in `public/logos/` with your own:
 - `svg/{slug}-icon-colored.svg` — Default logo
 - `png/{slug}-banner-colored.png` — Favicon
 - `png/{slug}-banner-inverted.png` — Apple touch icon
+- `svg/{slug}-wordmark.svg` and `svg/{slug}-wordmark-paper.svg` — Navbar and footer wordmark (set `wordmarkPath` / `wordmarkWhitePath` in `config/lgu.config.json`)
+- `png/{slug}-og.png` — Default social share image (1200×630)
 
 ### 4. SEO Metadata
 

@@ -45,9 +45,12 @@ const Brand: FC<{ onClick: () => void }> = ({ onClick }) => (
       className='mr-3 h-10 w-10 shrink-0 transition-transform group-hover:scale-105 md:h-12 md:w-12'
     />
     <span className='flex min-w-0 flex-col justify-center'>
-      <span className='text-lg leading-none font-black tracking-tighter text-kapwa-text-strong md:text-xl'>
-        {config.portal.name}
-      </span>
+      <img
+        src={config.portal.wordmarkPath}
+        alt={config.portal.name}
+        height={24}
+        className='h-6 w-auto self-start md:h-7'
+      />
       <span className='mt-0.5 line-clamp-2 text-kapwa-text-support kapwa-body-xs-default md:line-clamp-1'>
         {config.portal.navbarTagline} {config.lgu.fullName}
       </span>
