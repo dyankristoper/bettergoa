@@ -11,6 +11,7 @@ import { lazy, Suspense } from 'react';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v6';
 
 import { config } from '@/lib/lguConfig';
+import { CollaboratorsModal } from '@/components/layout/CollaboratorsModal';
 import { Footer } from '@/components/layout/Footer';
 // --- Layouts ---
 import { Navbar } from '@/components/layout/Navbar';
@@ -318,6 +319,7 @@ function AppContent() {
       </main>
 
       {!isAdminRoute && <Footer />}
+      <CollaboratorsModal />
     </div>
   );
 }
