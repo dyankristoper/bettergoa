@@ -16,25 +16,25 @@
  * are kept low-chroma so tints read as warm parchment, not pink or salmon.
  *
  * Contrast (WCAG 2.x):
- *   brand-600 on white 9.32:1, on brand-50 8.58:1
- *   white on brand-600 / 700 / 800: 9.32 / 11.42 / 13.53:1
- *   brand-950 on white 17.77:1
+ *   brand-600 on white 7.00:1, on brand-50 6.4:1
+ *   white on brand-600 / 700 / 800: 7.00 / 9.34 / 12.01:1
+ *   brand-950 on white 17.89:1
  *   orange-700 (text-accent-orange) on white 6.34:1, on orange-50 6.08:1
  *   white on orange-600 (accent/warning fill) 4.87:1
  */
 @theme {
-  /* Brand: maroon. 600 is the logo maroon #87201B. */
-  --color-kapwa-brand-50: #fcf4f0;
-  --color-kapwa-brand-100: #f8e6df;
-  --color-kapwa-brand-200: #efcfc7;
-  --color-kapwa-brand-300: #e2aea3;
-  --color-kapwa-brand-400: #cc7f73;
-  --color-kapwa-brand-500: #ac473b;
-  --color-kapwa-brand-600: #87201b;
-  --color-kapwa-brand-700: #701915;
-  --color-kapwa-brand-800: #5b1410;
-  --color-kapwa-brand-900: #48110c;
-  --color-kapwa-brand-950: #2f0d08;
+  /* Brand: crimson. 600 is the Goa crimson #A82828. */
+  --color-kapwa-brand-50: #fdf3f2;
+  --color-kapwa-brand-100: #f9e5e3;
+  --color-kapwa-brand-200: #efceca;
+  --color-kapwa-brand-300: #e2ada7;
+  --color-kapwa-brand-400: #cc7e77;
+  --color-kapwa-brand-500: #bb5750;
+  --color-kapwa-brand-600: #a82828;
+  --color-kapwa-brand-700: #891c1d;
+  --color-kapwa-brand-800: #6c1415;
+  --color-kapwa-brand-900: #530e0f;
+  --color-kapwa-brand-950: #320808;
 
   /*
    * Orange slot re-mapped to gold. 400 is the logo gold #F5BC31 (fills with
@@ -53,19 +53,19 @@
   --color-kapwa-orange-900: #5b3311;
   --color-kapwa-orange-950: #371e0b;
 
-  /* Legacy primary ramp follows the brand maroon. */
-  --color-primary-50: #fcf4f0;
-  --color-primary-100: #f8e6df;
-  --color-primary-200: #efcfc7;
-  --color-primary-300: #e2aea3;
-  --color-primary-400: #cc7f73;
-  --color-primary-500: #ac473b;
-  --color-primary-600: #87201b;
-  --color-primary-700: #701915;
-  --color-primary-800: #5b1410;
-  --color-primary-900: #48110c;
+  /* Legacy primary ramp follows the brand crimson. */
+  --color-primary-50: #fdf3f2;
+  --color-primary-100: #f9e5e3;
+  --color-primary-200: #efceca;
+  --color-primary-300: #e2ada7;
+  --color-primary-400: #cc7e77;
+  --color-primary-500: #bb5750;
+  --color-primary-600: #a82828;
+  --color-primary-700: #891c1d;
+  --color-primary-800: #6c1415;
+  --color-primary-900: #530e0f;
 
-  /* Links and focus follow the brand. brand-600 on white 9.32:1, 700 11.42:1. */
+  /* Links and focus follow the brand. brand-600 on white 7.00:1, 700 9.34:1. */
   --color-kapwa-text-link: var(--color-kapwa-brand-600);
   --color-kapwa-text-link-hover: var(--color-kapwa-brand-700);
   --color-kapwa-text-link-visited: var(--color-kapwa-brand-800);
