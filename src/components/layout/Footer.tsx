@@ -54,9 +54,12 @@ export const Footer: FC = () => {
                 className='mr-4 h-12 w-12'
               />
               <div>
-                <div className='text-xl font-black tracking-tighter'>
-                  {config.portal.footerBrandName}
-                </div>
+                <img
+                  src={config.portal.wordmarkWhitePath}
+                  alt={config.portal.footerBrandName}
+                  height={24}
+                  className='h-6 w-auto'
+                />
                 <div className='text-kapwa-text-inverse-subtle kapwa-body-xs-default'>
                   {config.portal.footerTagline}
                 </div>
