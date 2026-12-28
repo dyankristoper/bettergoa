@@ -9,9 +9,13 @@ const KEY =
   // client bundle); override with VITE_MEILISEARCH_API_KEY if it rotates.
   '307c9f43a066a443cc37d62b45fa47fde2b39f765139dd964ea151daed65f55c';
 
+// Without a limit, a request that is never answered loads forever.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 export const client = new MeiliSearch({
   host: HOST,
   apiKey: KEY,
+  timeout: REQUEST_TIMEOUT_MS,
 });
 
 export const INDICES = {
