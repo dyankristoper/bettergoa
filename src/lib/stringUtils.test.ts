@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Test code uses any for mock data which is acceptable in test context
 import { describe, it, expect } from 'vitest';
-import { formatGovName, toTitleCase } from './stringUtils';
+import { formatGovName, splitAtBreakpoints, toTitleCase } from './stringUtils';
 
 describe('formatGovName() - government name formatter', () => {
   describe('department type', () => {
@@ -143,5 +143,33 @@ describe('toTitleCase() - title case formatter', () => {
   it('handles acronym after minor word', () => {
     const result = toTitleCase('CITY OF BFP');
     expect(result).toBe('City of BFP');
+  });
+});
+
+describe('splitAtBreakpoints()', () => {
+  it('splits after slashes and hyphens, keeping them', () => {
+    expect(splitAtBreakpoints('REPAIR/REHAB OF MULTI-PURPOSE')).toEqual([
+      'REPAIR/',
+      'REHAB OF MULTI-',
+      'PURPOSE',
+    ]);
+  });
+
+  it('loses no characters', () => {
+    const text = 'K0488+177.80 - K0488 GOA/TINAMBAC-';
+
+    expect(splitAtBreakpoints(text).join('')).toBe(text);
+  });
+
+  it('holds a plus sign to the bracket after it', () => {
+    expect(splitAtBreakpoints('K0488+(165)').join('')).toBe(
+      'K0488+\u2060(165)'
+    );
+  });
+
+  it('leaves text without break points whole', () => {
+    expect(splitAtBreakpoints('GOA, CAMARINES SUR')).toEqual([
+      'GOA, CAMARINES SUR',
+    ]);
   });
 });
