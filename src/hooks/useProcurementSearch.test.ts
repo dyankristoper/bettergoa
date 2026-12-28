@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useProcurementSearch } from './useProcurementSearch';
+import { RESULT_LIMIT, useProcurementSearch } from './useProcurementSearch';
 
 const search = vi.hoisted(() => vi.fn());
 
@@ -51,6 +51,32 @@ describe('useProcurementSearch', () => {
 
     expect(result.current.records).toEqual([]);
     expect(result.current.loading).toBe(true);
+  });
+
+  it('asks for every match of the organization', async () => {
+    search.mockResolvedValue({ hits: [] });
+    renderHook(() => useProcurementSearch('road', 'filter'));
+    await wait();
+
+    expect(search).toHaveBeenCalledWith(
+      'road',
+      expect.objectContaining({ filter: 'filter', limit: RESULT_LIMIT })
+    );
+  });
+
+  it('shows no old error while a query is tried again', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    search.mockRejectedValue(new Error('offline'));
+    const { result, rerender } = renderHook(
+      query => useProcurementSearch(query, 'filter'),
+      { initialProps: 'road' }
+    );
+    await wait();
+    rerender('roads');
+    rerender('road');
+
+    expect(result.current.loading).toBe(true);
+    expect(result.current.error).toBe(false);
   });
 
   it('reports a failed request with no records', async () => {

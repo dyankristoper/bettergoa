@@ -14,7 +14,8 @@ interface SearchResult {
 const NO_RECORDS: PhilgepsDoc[] = [];
 
 /**
- * Every contract of an organization that matches the query, newest first.
+ * Every contract of an organization that matches the query: newest first with
+ * no query, otherwise by relevance and then date.
  * While loading, or after a failure, there are no records.
  */
 export function useProcurementSearch(
@@ -49,6 +50,8 @@ export function useProcurementSearch(
     return () => {
       cancelled = true;
       clearTimeout(timer);
+      // A failed query is tried again, so its error must not show meanwhile.
+      setResult(previous => (previous?.error ? null : previous));
     };
   }, [query, organizationFilter]);
 
