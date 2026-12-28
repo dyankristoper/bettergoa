@@ -49,8 +49,31 @@
       "externalDashboard": "https://transparency.bettergov.ph/organizations/"
     },
     "infrastructure": {
-      "searchString": "Goa",
-      "exactMatchTargets": ["goa"]
+      "exactMatchTargets": ["goa"],
+      "otherTowns": [
+        "Caramoan",
+        "Garchitorena",
+        "Lagonoy",
+        "Presentacion",
+        "Sagñay",
+        "San Jose",
+        "Siruma",
+        "Tigaon",
+        "Tinambac"
+      ],
+      "ambiguousBarangays": [
+        "Belen",
+        "La Purisima",
+        "San Benito",
+        "San Isidro",
+        "San Jose",
+        "San Juan Bautista",
+        "San Juan Evangelista",
+        "San Pedro",
+        "Tabgon",
+        "Tamban",
+        "Taytay"
+      ]
     }
   },
   "dataPaths": {
