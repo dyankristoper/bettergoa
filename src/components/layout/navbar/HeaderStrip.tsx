@@ -59,13 +59,6 @@ export const HeaderStrip: FC = () => (
           About
         </Link>
         <a
-          href='tel:911'
-          aria-label='Emergency: call 911'
-          className='inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-kapwa-bg-surface px-3 font-bold text-kapwa-red-700 transition-colors hover:bg-kapwa-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kapwa-orange-400 md:min-h-8'
-        >
-          Emergency 911
-        </a>
-        <a
           href={config.lgu.officialWebsite}
           target='_blank'
           rel='noopener noreferrer'
@@ -83,6 +76,13 @@ export const HeaderStrip: FC = () => (
           className={cn(stripLinkClass, 'hidden md:inline-flex')}
         >
           {config.lgu.province} Official Page
+        </a>
+        <a
+          href='tel:911'
+          aria-label='Emergency: call 911'
+          className='inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-kapwa-bg-surface px-4 font-bold text-kapwa-red-700 transition-colors hover:bg-kapwa-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kapwa-orange-400 md:min-h-8'
+        >
+          Emergency 911
         </a>
         <LanguageSelect />
       </div>
