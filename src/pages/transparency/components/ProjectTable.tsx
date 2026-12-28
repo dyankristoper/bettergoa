@@ -48,6 +48,18 @@ const getCategoryBadgeVariant = (
   return 'warning';
 };
 
+// Browsers would break "K0488+(-165)" between the plus sign and the bracket.
+const keepPlusBracket = (text: string) =>
+  text.split(/(\+\()/).map((piece, index) =>
+    index % 2 ? (
+      <span key={index} className='whitespace-nowrap'>
+        {piece}
+      </span>
+    ) : (
+      piece
+    )
+  );
+
 interface ProjectTableProps {
   /** Projects on the current page. */
   items: DPWHProject[];
@@ -132,7 +144,7 @@ export default function ProjectTable({
                         (part, index) => (
                           <Fragment key={index}>
                             {index > 0 && <wbr />}
-                            {part}
+                            {keepPlusBracket(part)}
                           </Fragment>
                         )
                       )}

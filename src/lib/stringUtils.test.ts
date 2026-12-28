@@ -156,15 +156,9 @@ describe('splitAtBreakpoints()', () => {
   });
 
   it('loses no characters', () => {
-    const text = 'K0488+177.80 - K0488 GOA/TINAMBAC-';
+    const text = 'K0488+(-818) - K0488+(-165) GOA/TINAMBAC-';
 
     expect(splitAtBreakpoints(text).join('')).toBe(text);
-  });
-
-  it('holds a plus sign to the bracket after it', () => {
-    expect(splitAtBreakpoints('K0488+(165)').join('')).toBe(
-      'K0488+\u2060(165)'
-    );
   });
 
   it('leaves text without break points whole', () => {

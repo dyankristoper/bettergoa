@@ -71,8 +71,7 @@ export function toTitleCase(text: string) {
 
 /**
  * Splits text after each "/" or "-", where a long compound may wrap onto the
- * next line. Join the parts with <wbr /> when rendering. Browsers would also
- * break between "+" and "(" ("K0488+(-165)"), so a word joiner holds those.
+ * next line. Join the parts with <wbr /> when rendering.
  */
 export const splitAtBreakpoints = (text: string): string[] =>
-  text.replace(/\+\(/g, '+\u2060(').split(/(?<=[/-])/);
+  text.split(/(?<=[/-])/);
