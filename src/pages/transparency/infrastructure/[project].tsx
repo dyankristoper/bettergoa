@@ -38,6 +38,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 import { formatPesoAdaptive } from '@/lib/format';
 import { config } from '@/lib/lguConfig';
+import { REQUEST_TIMEOUT_MS } from '@/lib/meilisearch';
 
 // --- Strict Types (Matched to API Response) ---
 interface ProjectComponent {
@@ -180,6 +181,11 @@ export default function InfrastructureDetail() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    // Without a limit, a request that is never answered loads forever.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
     const loadProjectDetail = async () => {
       if (!contractId) return;
       setLoading(true);
@@ -188,7 +194,8 @@ export default function InfrastructureDetail() {
       try {
         // USE API DIRECTLY FOR FULL DETAILS
         const response = await fetch(
-          `https://api.dpwh.bettergov.ph/projects/${contractId}`
+          `https://api.dpwh.bettergov.ph/projects/${contractId}`,
+          { signal: controller.signal }
         );
 
         if (!response.ok) {
@@ -196,16 +203,23 @@ export default function InfrastructureDetail() {
         }
 
         const result = await response.json();
-        setProject(result.data);
+        if (!cancelled) setProject(result.data);
       } catch (err) {
+        if (cancelled) return;
         console.error('Error loading project detail:', err);
         setError('Project not found or service unavailable.');
       } finally {
-        setLoading(false);
+        clearTimeout(timeout);
+        if (!cancelled) setLoading(false);
       }
     };
 
     loadProjectDetail();
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+      controller.abort();
+    };
   }, [contractId]);
 
   // --- Sub-components for Cleaner Render ---
