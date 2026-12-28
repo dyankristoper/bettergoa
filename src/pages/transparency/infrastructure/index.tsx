@@ -235,32 +235,38 @@ export default function InfrastructurePage() {
       {/* Stats Grid  */}
       <StatRow>
         <StatCard
+          loading={loading}
           label='Total Allocation'
-          value={formatPesoAdaptive(stats.totalBudget).fullString}
+          value={
+            error ? 'N/A' : formatPesoAdaptive(stats.totalBudget).fullString
+          }
           subtext='Current List'
           icon={Wallet}
           iconBg='bg-kapwa-green-50 text-kapwa-green-600'
         />
 
         <StatCard
+          loading={loading}
           label='Avg Progress'
-          value={`${stats.avgProgress.toFixed(1)}%`}
+          value={error ? 'N/A' : `${stats.avgProgress.toFixed(1)}%`}
           subtext='Completion Rate'
           icon={TrendingUp}
           iconBg='bg-kapwa-bg-brand-weak text-kapwa-text-brand'
         />
 
         <StatCard
+          loading={loading}
           label='Project Count'
-          value={stats.count}
+          value={error ? 'N/A' : stats.count}
           subtext='Projects Found'
           icon={FileText}
           iconBg='bg-kapwa-bg-surface-raised text-kapwa-text-strong'
         />
 
         <StatCard
+          loading={loading}
           label='Fiscal Year'
-          value={stats.infraYear || 'N/A'}
+          value={error ? 'N/A' : stats.infraYear || 'N/A'}
           subtext='Most Recent'
           icon={CalendarCheck}
           iconBg='bg-kapwa-orange-50 text-kapwa-orange-600'
