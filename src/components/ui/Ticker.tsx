@@ -49,8 +49,13 @@ const loadForex = async () => {
 };
 
 const WeatherReading: FC<{ reading: WeatherData }> = ({ reading }) => (
-  <Link to='/data/weather' className={tickerLinkClass}>
-    <span className='text-kapwa-brand-200'>{reading.location}</span>
+  <Link
+    to='/data/weather'
+    className={cn(tickerLinkClass, 'hidden min-[360px]:inline-flex')}
+  >
+    <span className='sr-only text-kapwa-brand-200 min-[400px]:not-sr-only'>
+      {reading.location}
+    </span>
     <span className='kapwa-body-xs-strong'>{reading.temperature}°C</span>
   </Link>
 );

@@ -95,7 +95,7 @@ export const Navbar: FC = () => {
       <HeaderStrip />
 
       <nav aria-label='Main' className='container mx-auto px-4'>
-        <div className='flex h-16 items-center justify-between lg:h-18'>
+        <div className='flex h-18 items-center justify-between md:h-16 lg:h-18'>
           <Brand onClick={closeAll} />
 
           <div className='hidden items-center gap-1 lg:flex xl:gap-3'>

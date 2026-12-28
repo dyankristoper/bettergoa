@@ -40,9 +40,9 @@ const LanguageSelect: FC = () => {
 
 export const HeaderStrip: FC = () => (
   <div className='bg-kapwa-brand-950 text-kapwa-text-inverse'>
-    <div className='container mx-auto flex h-10 items-center justify-between gap-4 px-4'>
+    <div className='container mx-auto flex h-11 items-center justify-between gap-2 px-4 md:h-10 md:gap-4'>
       <Ticker />
-      <div className='flex shrink-0 items-center gap-3 kapwa-body-xs-default md:gap-5'>
+      <div className='flex shrink-0 items-center gap-2 kapwa-body-xs-default md:gap-5'>
         <Link
           to='/join-us'
           className={cn(
@@ -80,9 +80,11 @@ export const HeaderStrip: FC = () => (
         <a
           href='tel:911'
           aria-label='Emergency: call 911'
-          className='inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-kapwa-bg-surface px-4 font-bold text-kapwa-red-700 transition-colors hover:bg-kapwa-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kapwa-orange-400 md:min-h-8'
+          className='group inline-flex min-h-11 items-center rounded-full focus-visible:outline-hidden md:min-h-8'
         >
-          Emergency 911
+          <span className='inline-flex h-7 items-center whitespace-nowrap rounded-full bg-kapwa-bg-surface px-2.5 font-bold text-kapwa-red-700 transition-colors group-hover:bg-kapwa-red-50 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-kapwa-orange-400 md:h-8 md:px-4'>
+            Emergency 911
+          </span>
         </a>
         <LanguageSelect />
       </div>
