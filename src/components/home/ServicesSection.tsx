@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent, CardGrid } from '@/components/ui/Card';
 import { getCategoryIcon } from '@/lib/serviceIcons';
+import { getServicesCountByCategory } from '@/lib/services';
 
 import serviceCategories from '../../data/service_categories.json';
 
@@ -16,16 +17,14 @@ interface Category {
   description: string;
 }
 
-interface ServiceCategory extends Category {
-  services?: unknown[];
-}
-
 const CategoryCard = memo(function CategoryCard({
   category,
   linkLabel,
+  emptyLabel,
 }: {
-  category: Category;
+  category: Category & { serviceCount: number };
   linkLabel: string;
+  emptyLabel: string;
 }) {
   const Icon = getCategoryIcon(category.name);
   return (
@@ -46,13 +45,19 @@ const CategoryCard = memo(function CategoryCard({
             {category.description}
           </p>
 
-          <div className='text-kapwa-text-brand group-hover:text-kapwa-text-brand-bold flex items-center text-sm font-medium group-hover:underline'>
-            {linkLabel}
-            <ArrowRightIcon
-              aria-hidden='true'
-              className='ml-1 h-4 w-4 transition-transform group-hover:translate-x-1'
-            />
-          </div>
+          {category.serviceCount > 0 ? (
+            <div className='text-kapwa-text-brand group-hover:text-kapwa-text-brand-bold flex items-center text-sm font-medium group-hover:underline'>
+              {linkLabel}
+              <ArrowRightIcon
+                aria-hidden='true'
+                className='ml-1 h-4 w-4 transition-transform group-hover:translate-x-1'
+              />
+            </div>
+          ) : (
+            <div className='text-kapwa-text-support text-sm font-medium'>
+              {emptyLabel}
+            </div>
+          )}
         </CardContent>
       </Card>
     </Link>
@@ -65,11 +70,12 @@ const ServicesSection: FC = () => {
   // Cast JSON data to new Interface
   const categories = serviceCategories.categories as Category[];
 
-  // Calculate service count per category
+  // Calculate service count per category from the services data
   const categoriesWithCount = useMemo(() => {
-    return categories.map((cat: ServiceCategory) => ({
+    const counts = getServicesCountByCategory();
+    return categories.map(cat => ({
       ...cat,
-      serviceCount: cat.services?.length || 0,
+      serviceCount: counts[cat.slug] ?? 0,
     }));
   }, [categories]);
 
@@ -95,6 +101,7 @@ const ServicesSection: FC = () => {
               key={category.slug}
               category={category}
               linkLabel={t('services.viewAllCategory')}
+              emptyLabel={t('services.notYetListed')}
             />
           ))}
         </CardGrid>

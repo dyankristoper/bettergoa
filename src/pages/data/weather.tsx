@@ -1,6 +1,7 @@
 import { FC, useEffect, useState } from 'react';
 
 import { weatherIcons } from '@/lib/dataIcons';
+import { config } from '@/lib/lguConfig';
 
 import {
   WEATHER_UNAVAILABLE_MESSAGE,
@@ -239,12 +240,8 @@ const WeatherPage: FC = () => {
             About Weather Data
           </h2>
           <p className='text-kapwa-text-support mb-4'>
-            The weather data displayed on this page is sourced from the
-            Philippine Atmospheric, Geophysical and Astronomical Services
-            Administration (PAGASA) and other reliable weather services. The
-            information is updated regularly to provide you with the most
-            accurate and current weather conditions across major Philippine
-            cities.
+            The current conditions on this page are for {config.lgu.name} and
+            come from OpenWeather.
           </p>
           <div className='mt-6 grid grid-cols-1 gap-6 md:grid-cols-2'>
             <div className='border-kapwa-border-brand border-l-4 pl-4'>
@@ -253,8 +250,7 @@ const WeatherPage: FC = () => {
               </h3>
               <p className='text-kapwa-text-strong'>
                 Temperature is displayed in Celsius (°C). Weather conditions are
-                categorized based on current atmospheric observations. The
-                forecast provides a 5-day outlook to help you plan ahead.
+                categorized based on current atmospheric observations.
               </p>
             </div>
             <div className='border-kapwa-border-brand border-l-4 pl-4'>

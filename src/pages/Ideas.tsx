@@ -24,8 +24,6 @@ interface ProjectIdea {
   icon: ReactNode;
   priority: 'high' | 'medium' | 'low';
   complexity: 'simple' | 'moderate' | 'complex';
-  upvotes: number;
-  downvotes: number;
 }
 
 const initialProjectIdeas: ProjectIdea[] = [
@@ -38,8 +36,6 @@ const initialProjectIdeas: ProjectIdea[] = [
     icon: <TrendingUpIcon className='h-6 w-6' />,
     priority: 'high',
     complexity: 'complex',
-    upvotes: 42,
-    downvotes: 3,
   },
   {
     id: '2',
@@ -50,8 +46,6 @@ const initialProjectIdeas: ProjectIdea[] = [
     icon: <StarIcon className='h-6 w-6' />,
     priority: 'high',
     complexity: 'moderate',
-    upvotes: 38,
-    downvotes: 7,
   },
   {
     id: '3',
@@ -61,8 +55,6 @@ const initialProjectIdeas: ProjectIdea[] = [
     icon: <LightbulbIcon className='h-6 w-6' />,
     priority: 'medium',
     complexity: 'simple',
-    upvotes: 25,
-    downvotes: 2,
   },
   {
     id: '4',
@@ -73,8 +65,6 @@ const initialProjectIdeas: ProjectIdea[] = [
     icon: <UsersIcon className='h-6 w-6' />,
     priority: 'high',
     complexity: 'moderate',
-    upvotes: 56,
-    downvotes: 12,
   },
 ];
 
@@ -150,7 +140,7 @@ const Ideas: FC = () => {
         </header>
 
         {/* Stats */}
-        <div className='mb-8 grid grid-cols-2 gap-4 md:mb-12 md:grid-cols-5'>
+        <div className='mb-8 grid grid-cols-2 gap-4 md:mb-12 md:grid-cols-4'>
           <div className='bg-kapwa-bg-surface rounded-lg p-4 text-center shadow-xs'>
             <div className='text-kapwa-text-brand text-2xl font-bold'>
               {projectIdeas.length}
@@ -176,12 +166,6 @@ const Ideas: FC = () => {
             <div className='text-kapwa-text-support text-sm'>
               Simple Projects
             </div>
-          </div>
-          <div className='bg-kapwa-bg-surface rounded-lg p-4 text-center shadow-xs'>
-            <div className='text-kapwa-text-accent-purple text-2xl font-bold'>
-              {projectIdeas.reduce((sum, idea) => sum + idea.upvotes, 0)}
-            </div>
-            <div className='text-kapwa-text-support text-sm'>Total Votes</div>
           </div>
         </div>
 
@@ -211,60 +195,56 @@ const Ideas: FC = () => {
             All Project Ideas
           </h2>
           <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
-            {projectIdeas
-              .sort(
-                (a, b) => b.upvotes - b.downvotes - (a.upvotes - a.downvotes)
-              )
-              .map(idea => (
-                <Card
-                  key={idea.id}
-                  hoverable
-                  className='bg-kapwa-bg-surface h-full'
-                >
-                  <CardContent className='p-6'>
-                    <div className='mb-4 flex items-start justify-between'>
-                      <div className='flex flex-1 items-center'>
-                        <div className='bg-kapwa-bg-surface text-kapwa-text-brand mr-3 rounded-lg p-2'>
-                          {idea.icon}
-                        </div>
-                        <div className='flex-1'>
-                          <h3 className='text-kapwa-text-strong mb-1 text-xl font-semibold'>
-                            {idea.title}
-                          </h3>
-                          <span className='bg-kapwa-bg-hover text-kapwa-text-support inline-block rounded-sm px-2 py-1 text-xs font-medium'>
-                            {idea.category}
-                          </span>
-                        </div>
+            {projectIdeas.map(idea => (
+              <Card
+                key={idea.id}
+                hoverable
+                className='bg-kapwa-bg-surface h-full'
+              >
+                <CardContent className='p-6'>
+                  <div className='mb-4 flex items-start justify-between'>
+                    <div className='flex flex-1 items-center'>
+                      <div className='bg-kapwa-bg-surface text-kapwa-text-brand mr-3 rounded-lg p-2'>
+                        {idea.icon}
+                      </div>
+                      <div className='flex-1'>
+                        <h3 className='text-kapwa-text-strong mb-1 text-xl font-semibold'>
+                          {idea.title}
+                        </h3>
+                        <span className='bg-kapwa-bg-hover text-kapwa-text-support inline-block rounded-sm px-2 py-1 text-xs font-medium'>
+                          {idea.category}
+                        </span>
                       </div>
                     </div>
+                  </div>
 
-                    <p className='text-kapwa-text-support mb-4 leading-relaxed'>
-                      {idea.description}
-                    </p>
+                  <p className='text-kapwa-text-support mb-4 leading-relaxed'>
+                    {idea.description}
+                  </p>
 
-                    <div className='mb-3 flex flex-wrap gap-2'>
-                      <span
-                        className={`inline-block rounded px-2 py-1 text-xs font-medium ${getPriorityColor(
-                          idea.priority
-                        )}`}
-                      >
-                        {idea.priority.charAt(0).toUpperCase() +
-                          idea.priority.slice(1)}{' '}
-                        Priority
-                      </span>
-                      <span
-                        className={`inline-block rounded px-2 py-1 text-xs font-medium ${getComplexityColor(
-                          idea.complexity
-                        )}`}
-                      >
-                        {idea.complexity.charAt(0).toUpperCase() +
-                          idea.complexity.slice(1)}{' '}
-                        Complexity
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+                  <div className='mb-3 flex flex-wrap gap-2'>
+                    <span
+                      className={`inline-block rounded px-2 py-1 text-xs font-medium ${getPriorityColor(
+                        idea.priority
+                      )}`}
+                    >
+                      {idea.priority.charAt(0).toUpperCase() +
+                        idea.priority.slice(1)}{' '}
+                      Priority
+                    </span>
+                    <span
+                      className={`inline-block rounded px-2 py-1 text-xs font-medium ${getComplexityColor(
+                        idea.complexity
+                      )}`}
+                    >
+                      {idea.complexity.charAt(0).toUpperCase() +
+                        idea.complexity.slice(1)}{' '}
+                      Complexity
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </main>
 
