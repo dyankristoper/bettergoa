@@ -23,6 +23,7 @@ import {
   type DpwhLocationGroup,
   classifyDpwhLocation,
 } from '@/lib/dpwhLocation';
+import { formatPesoAdaptive } from '@/lib/format';
 import { config } from '@/lib/lguConfig';
 import { lguLabels } from '@/lib/lguLabels';
 import { DPWHProject, INDICES, client } from '@/lib/meilisearch';
@@ -184,6 +185,24 @@ export default function InfrastructurePage() {
     };
   }, [query, selectedStatuses]);
 
+  // What to say when nothing is confirmed to be in the town.
+  const getEmptyState = () => {
+    if (unclearProjects.length > 0) {
+      return {
+        title: 'No Confirmed Projects',
+        message: `No projects are confirmed in ${lguLabels.name} for this search. See the projects with an unclear or shared location below.`,
+      };
+    }
+    if (selectedStatuses[0] === 'On-Going') {
+      return {
+        title: 'No Active Projects',
+        message: 'There are no reported on-going DPWH projects in this area.',
+      };
+    }
+    return { title: 'No Records Found', message: 'Try adjusting your search.' };
+  };
+  const emptyState = getEmptyState();
+
   return (
     <div className='animate-in fade-in mx-auto max-w-full space-y-8 px-4 pb-20 duration-500 md:px-8'>
       {/* Header + Search + Status Toggle  */}
@@ -192,7 +211,7 @@ export default function InfrastructurePage() {
         title='Infrastructure Projects'
         description={`Monitoring of national DPWH infrastructure projects within ${lguLabels.name}.`}
       >
-        <div className='flex w-full flex-col items-center gap-4 md:w-auto md:flex-row'>
+        <div className='flex w-full flex-col items-center gap-4 md:w-auto lg:flex-row'>
           <SearchInput
             value={query}
             onChangeValue={setQuery}
@@ -206,7 +225,7 @@ export default function InfrastructurePage() {
               setSelectedStatuses(selected.map(opt => opt.value))
             }
             placeholder='Select status...'
-            className='md:w-56'
+            className='md:w-72 lg:w-56'
             searchable={false}
             clearable={true}
           />
@@ -217,7 +236,7 @@ export default function InfrastructurePage() {
       <CardGrid columns={4}>
         <StatCard
           label='Total Allocation'
-          value={stats.totalBudget}
+          value={formatPesoAdaptive(stats.totalBudget).fullString}
           subtext='Current List'
           icon={Wallet}
           iconBg='bg-kapwa-green-50 text-kapwa-green-600'
@@ -267,19 +286,7 @@ export default function InfrastructurePage() {
       ) : (
         <>
           {localProjects.length === 0 ? (
-            <EmptyState
-              title={
-                selectedStatuses[0] === 'On-Going'
-                  ? 'No Active Projects'
-                  : 'No Records Found'
-              }
-              message={
-                selectedStatuses[0] === 'On-Going'
-                  ? 'There are no reported on-going DPWH projects in this area.'
-                  : 'Try adjusting your search.'
-              }
-              icon={HardHat}
-            />
+            <EmptyState {...emptyState} icon={HardHat} />
           ) : (
             <ProjectTable
               {...localPages}
