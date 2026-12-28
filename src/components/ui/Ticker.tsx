@@ -49,8 +49,13 @@ const loadForex = async () => {
 };
 
 const WeatherReading: FC<{ reading: WeatherData }> = ({ reading }) => (
-  <Link to='/data/weather' className={tickerLinkClass}>
-    <span className='text-kapwa-brand-200'>{reading.location}</span>
+  <Link
+    to='/data/weather'
+    className={cn(tickerLinkClass, 'hidden min-[360px]:inline-flex')}
+  >
+    <span className='sr-only text-kapwa-brand-200 min-[400px]:not-sr-only'>
+      {reading.location}
+    </span>
     <span className='kapwa-body-xs-strong'>{reading.temperature}°C</span>
   </Link>
 );
@@ -58,7 +63,10 @@ const WeatherReading: FC<{ reading: WeatherData }> = ({ reading }) => (
 const ForexReadings: FC<{ rates: ForexRate[] }> = ({ rates }) => (
   <Link
     to='/data/forex'
-    className={cn(tickerLinkClass, 'hidden sm:inline-flex')}
+    className={cn(
+      tickerLinkClass,
+      'hidden sm:inline-flex md:hidden lg:inline-flex'
+    )}
   >
     <span className='sr-only'>Exchange rates:</span>
     {rates.map(rate => (
@@ -86,7 +94,7 @@ const Ticker: FC = () => {
       {reading && rates.length > 0 && (
         <span
           aria-hidden='true'
-          className='hidden h-4 w-px bg-kapwa-brand-700 sm:block'
+          className='hidden h-4 w-px bg-kapwa-brand-700 sm:block md:hidden lg:block'
         />
       )}
       {rates.length > 0 && <ForexReadings rates={rates} />}
