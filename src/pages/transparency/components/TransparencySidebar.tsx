@@ -4,6 +4,7 @@ import {
   SidebarContainer,
   SidebarItem,
 } from '@/components/navigation/SidebarNavigation';
+import { showFinancialReports } from '@/lib/dataAvailability';
 
 const sections = [
   {
@@ -26,14 +27,16 @@ const sections = [
 export default function TransparencySidebar() {
   return (
     <SidebarContainer title='Transparency'>
-      {sections.map(section => (
-        <SidebarItem
-          key={section.slug}
-          label={section.name}
-          icon={section.icon}
-          path={`${section.slug}`}
-        />
-      ))}
+      {sections
+        .filter(s => s.slug !== 'financial' || showFinancialReports())
+        .map(section => (
+          <SidebarItem
+            key={section.slug}
+            label={section.name}
+            icon={section.icon}
+            path={`${section.slug}`}
+          />
+        ))}
     </SidebarContainer>
   );
 }

@@ -8,6 +8,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import { hasFinancialData } from '../src/lib/dataChecks.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -15,6 +17,14 @@ const lguConfig = JSON.parse(
   fs.readFileSync(path.join(__dirname, '../config/lgu.config.json'), 'utf8')
 );
 const siteUrl = lguConfig.portal.baseUrl.replace(/\/$/, '');
+const showFinancialReports = hasFinancialData(
+  JSON.parse(
+    fs.readFileSync(
+      path.join(__dirname, '../src/data/transparency/sre.json'),
+      'utf8'
+    )
+  )
+);
 
 // Import data paths
 const serviceCategoriesPath = path.join(
@@ -56,7 +66,14 @@ const mainNavigation = [
           label: 'Transparency',
           href: '/transparency',
           children: [
-            { label: 'Financial Reports', href: '/transparency/financial' },
+            ...(showFinancialReports
+              ? [
+                  {
+                    label: 'Financial Reports',
+                    href: '/transparency/financial',
+                  },
+                ]
+              : []),
             { label: 'Procurement', href: '/transparency/procurement' },
             { label: 'DPWH Projects', href: '/transparency/infrastructure' },
           ],
@@ -234,7 +251,7 @@ ${siteName} is an open-source platform that centralizes the government informati
 ## Key Features
 - Government directory (Elected Officials, Departments, Barangays)
 - Real-time data widgets (weather, forex rates)
-- Transparency pages (financial reports, procurement, DPWH projects)
+- Transparency pages (${showFinancialReports ? 'financial reports, ' : ''}procurement, DPWH projects)
 - Multi-language support (English, Filipino)
 - Service categories and search (most services are not yet listed)
 

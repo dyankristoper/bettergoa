@@ -68,18 +68,12 @@ test.describe('Elected Officials Pages', () => {
     }
   });
 
-  test('committees link navigates to committees page', async ({ page }) => {
-    // The index now links to /government/elected-officials/committees
-    const committeesLink = page.locator(
-      'a[href*="/government/elected-officials/committees"]'
-    );
-    await expect(committeesLink).toBeVisible();
-
-    await committeesLink.click();
-    await page.waitForURL(/\/government\/elected-officials\/committees/);
-
-    const heading = page.locator('h1').first();
-    await expect(heading).toBeVisible();
+  // No standing committees are published yet (legislative.json)
+  test('does not link to the committees page', async ({ page }) => {
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(
+      page.locator('a[href*="/government/elected-officials/committees"]')
+    ).toHaveCount(0);
   });
 
   test('committees page uses semantic tokens', async ({ page }) => {
@@ -88,21 +82,11 @@ test.describe('Elected Officials Pages', () => {
     await assertKapwaTokens(page);
   });
 
-  test('committees page has search functionality', async ({ page }) => {
+  test('committees page says the list is not published', async ({ page }) => {
     await page.goto('/government/elected-officials/committees');
 
-    const searchInput = page
-      .locator('input[placeholder*="Search"]')
-      .or(page.locator('input[type="search"]'));
-    await expect(searchInput).toBeVisible();
-
-    await searchInput.fill('finance');
-    await page.waitForTimeout(300);
-
-    // Results should filter
-    const results = page.locator('[class*="card"], article');
-    const count = await results.count();
-    expect(count).toBeGreaterThan(0);
+    await expect(page.getByText('Not published yet')).toBeVisible();
+    await expect(page.getByText(/committees matching/)).toHaveCount(0);
   });
 
   test('elected officials page uses proper semantic HTML', async ({ page }) => {

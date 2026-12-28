@@ -14,6 +14,10 @@ import {
 
 import { SEO } from '@/components/layout/SEO';
 import serviceCategories from '@/data/service_categories.json';
+import {
+  showFinancialReports,
+  showStandingCommittees,
+} from '@/lib/dataAvailability';
 import { config } from '@/lib/lguConfig';
 
 interface SitemapSection {
@@ -66,7 +70,7 @@ function buildSitemapSections(): SitemapSection[] {
         {
           title: 'Search',
           url: '/search',
-          description: 'Search the entire site',
+          description: 'Search municipal services',
         },
       ],
     },
@@ -79,11 +83,15 @@ function buildSitemapSections(): SitemapSection[] {
           url: '/government/elected-officials',
           description: `Elected officials of ${config.lgu.fullName}`,
         },
-        {
-          title: 'Municipal Committees',
-          url: '/government/elected-officials/committees',
-          description: 'Sangguniang Bayan committees',
-        },
+        ...(showStandingCommittees()
+          ? [
+              {
+                title: 'Municipal Committees',
+                url: '/government/elected-officials/committees',
+                description: 'Sangguniang Bayan committees',
+              },
+            ]
+          : []),
         {
           title: 'Departments',
           url: '/government/departments',
@@ -93,11 +101,6 @@ function buildSitemapSections(): SitemapSection[] {
           title: 'Barangays',
           url: '/government/barangays',
           description: 'Barangay directory',
-        },
-        {
-          title: 'Reference Implementation',
-          url: '/government/reference-implementation',
-          description: 'Reference data for local government directories',
         },
       ],
     },
@@ -123,7 +126,7 @@ function buildSitemapSections(): SitemapSection[] {
         {
           title: 'Weather',
           url: '/data/weather',
-          description: 'Current weather and forecast',
+          description: 'Current weather conditions',
         },
         {
           title: 'Foreign Exchange Rates',
@@ -140,7 +143,9 @@ function buildSitemapSections(): SitemapSection[] {
       icon: <FileCheck className='w-5 h-5' />,
       links: [
         { title: 'Transparency Portal', url: '/transparency' },
-        { title: 'Financial Reports', url: '/transparency/financial' },
+        ...(showFinancialReports()
+          ? [{ title: 'Financial Reports', url: '/transparency/financial' }]
+          : []),
         { title: 'Procurement', url: '/transparency/procurement' },
         { title: 'DPWH Projects', url: '/transparency/infrastructure' },
       ],

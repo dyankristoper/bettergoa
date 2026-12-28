@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import SearchInput from '@/components/ui/SearchInput';
 
+import { showStandingCommittees } from '@/lib/dataAvailability';
 import { toTitleCase } from '@/lib/stringUtils';
 
 import type { LegislativeBody } from '@/types/directoryTypes';
@@ -23,6 +24,9 @@ export default function MunicipalCommitteesPage() {
   const sbData = legislativeData.find(
     item => item.slug === 'sangguniang-bayan'
   );
+
+  const isPublished = showStandingCommittees();
+  const chamber = sbData?.chamber ?? 'Sangguniang Bayan';
 
   const committees = useMemo(
     () => sbData?.permanent_committees ?? [],
@@ -44,7 +48,7 @@ export default function MunicipalCommitteesPage() {
     <>
       <PageHero
         title='Standing Committees'
-        description={`Active committees of the ${sbData?.chamber ?? 'Sangguniang Bayan'}.`}
+        description={`Standing committees of the ${chamber}.`}
         breadcrumb={[
           { label: 'Government', href: '/government' },
           { label: 'Elected Officials', href: '/government/elected-officials' },
@@ -74,7 +78,13 @@ export default function MunicipalCommitteesPage() {
         </Link>
       </div>
 
-      {filteredCommittees.length === 0 ? (
+      {!isPublished ? (
+        <EmptyState
+          icon={BookOpenIcon}
+          title='Not published yet'
+          message={`We have not yet published the standing committees of the ${chamber}.`}
+        />
+      ) : filteredCommittees.length === 0 ? (
         <EmptyState
           icon={BookOpenIcon}
           title='No Committees Found'

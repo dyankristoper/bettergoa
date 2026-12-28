@@ -11,6 +11,8 @@
     "noResults": "No matching services.",
     "financialReports": "Financial Reports",
     "financialReportsDesc": "Budget & income statements",
+    "procurement": "Procurement",
+    "procurementDesc": "Bids and awarded contracts",
     "infrastructure": "Infrastructure",
     "infrastructureDesc": "Track municipal projects",
     "legislation": "Legislation",
@@ -23,9 +25,10 @@
   "services": {
     "title": "Popular Services",
     "governmentServices": "Government Services",
-    "description": "Access official government services quickly and easily. Find what you need for citizenship, business, education, and more.",
+    "description": "Browse government services by category.",
     "viewAll": "View All Services",
-    "viewAllCategory": "View Services"
+    "viewAllCategory": "View Services",
+    "notYetListed": "Not yet listed"
   },
   "weather": {
     "title": "Weather Updates"
@@ -102,7 +105,7 @@
     "electedofficialsDescription": "The elected leadership of the Executive and Legislative branches, responsible for policy implementation and law-making.",
     "learnMore": "Learn More",
     "directoryTitle": "Official Directory",
-    "directoryDescription": "Find contact information for government officials, agencies, and offices at national and local levels.",
+    "directoryDescription": "Browse Goa's elected officials, municipal departments and barangays.",
     "viewDirectory": "View Directory"
   },
   "collaboratorsModal": {

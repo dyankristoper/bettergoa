@@ -4,6 +4,11 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import {
+  hasFinancialData,
+  hasStandingCommittees,
+} from '../src/lib/dataChecks.js';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
 
@@ -60,13 +65,26 @@ function slugPaths(dataPath, basePath) {
     .map(entry => `${basePath}/${encodeURIComponent(entry.slug)}`);
 }
 
+// Pages that stay out of the sitemap until they have data to show.
+function emptyPaths(config) {
+  const paths = new Set();
+  if (!hasFinancialData(readJson('src/data/transparency/sre.json'))) {
+    paths.add('/transparency/financial');
+  }
+  if (!hasStandingCommittees(readJson(config.dataPaths.legislative))) {
+    paths.add('/government/elected-officials/committees');
+  }
+  return paths;
+}
+
 function collectPaths(config) {
+  const empty = emptyPaths(config);
   return [
     ...STATIC_PATHS,
     ...featurePaths(config.features),
     ...slugPaths(config.dataPaths.departments, '/government/departments'),
     ...slugPaths(config.dataPaths.barangays, '/government/barangays'),
-  ];
+  ].filter(urlPath => !empty.has(urlPath));
 }
 
 function escapeXml(value) {

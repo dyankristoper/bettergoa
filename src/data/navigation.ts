@@ -1,3 +1,4 @@
+import { showFinancialReports } from '../lib/dataAvailability';
 import { config } from '../lib/lguConfig';
 import { lguLabels } from '../lib/lguLabels';
 import { NavigationItem } from '../types';
@@ -53,7 +54,9 @@ export const mainNavigation: NavigationItem[] = [
     label: 'Transparency',
     href: '/transparency',
     children: [
-      { label: 'Financial Reports', href: '/transparency/financial' },
+      ...(showFinancialReports()
+        ? [{ label: 'Financial Reports', href: '/transparency/financial' }]
+        : []),
       {
         label: 'Procurement',
         href: '/transparency/procurement',

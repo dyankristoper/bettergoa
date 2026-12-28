@@ -5,6 +5,7 @@ import {
   SidebarGroup,
   SidebarItem,
 } from '@/components/navigation/SidebarNavigation';
+import { showStandingCommittees } from '@/lib/dataAvailability';
 
 export default function ElectedOfficialsSidebar() {
   const groups = [
@@ -18,16 +19,20 @@ export default function ElectedOfficialsSidebar() {
         },
       ],
     },
-    {
-      title: 'Legislative',
-      items: [
-        {
-          label: 'Standing Committees',
-          icon: BookOpenIcon,
-          path: '/government/elected-officials/committees',
-        },
-      ],
-    },
+    ...(showStandingCommittees()
+      ? [
+          {
+            title: 'Legislative',
+            items: [
+              {
+                label: 'Standing Committees',
+                icon: BookOpenIcon,
+                path: '/government/elected-officials/committees',
+              },
+            ],
+          },
+        ]
+      : []),
   ];
 
   return (

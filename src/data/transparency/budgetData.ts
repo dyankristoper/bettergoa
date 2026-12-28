@@ -14,9 +14,9 @@ import {
   emptySocialServices,
 } from '@/types/budgetTypes';
 
-import raw from './sre.json';
+import { isReportedQuarter } from '@/lib/dataChecks.js';
 
-const isReportedQuarter = (q: RawFinancialQuarter) => q.period.trim() !== '';
+import raw from './sre.json';
 
 // 1. Cast raw JSON to the Raw interface
 const rawData = (raw as unknown as RawFinancialQuarter[]).filter(
