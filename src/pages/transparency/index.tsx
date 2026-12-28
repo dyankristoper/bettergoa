@@ -40,8 +40,7 @@ export default function TransparencyIndex() {
     },
     {
       title: 'Procurement',
-      description:
-        'Audit of municipal bidding and awarded contracts to ensure fair and open competition.',
+      description: 'Bids and awarded contracts of the municipality.',
       icon: ShoppingBag,
       href: '/transparency/procurement',
       color: 'blue',
@@ -158,7 +157,7 @@ export default function TransparencyIndex() {
         >
           <div className='flex h-full flex-col justify-between'>
             <p className='text-kapwa-text-support mb-6 text-[11px] font-medium italic'>
-              We mirror and verify data from the following platforms:
+              We display records from these BetterGov.ph data sources:
             </p>
             <div className='flex flex-col gap-3'>
               <a

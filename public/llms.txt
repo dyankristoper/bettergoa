@@ -7,7 +7,7 @@ BetterGoa is an open-source platform that centralizes the government information
 
 ## Key Features
 - Government directory (Elected Officials, Departments, Barangays)
-- Real-time data widgets (weather, forex rates)
+- Weather and foreign exchange rate widgets
 - Transparency pages (procurement, DPWH projects)
 - Multi-language support (English, Filipino)
 - Service categories and search (most services are not yet listed)
@@ -55,7 +55,7 @@ Most services are not yet listed: we have not yet collected the Municipality of 
 - Barangays and local districts
 
 ### Data and APIs
-- Real-time weather data
+- Current weather conditions for Goa
 - Foreign exchange rates
 
 ## Sitemap

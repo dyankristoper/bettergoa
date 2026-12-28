@@ -250,7 +250,7 @@ ${siteName} is an open-source platform that centralizes the government informati
 
 ## Key Features
 - Government directory (Elected Officials, Departments, Barangays)
-- Real-time data widgets (weather, forex rates)
+- Weather and foreign exchange rate widgets
 - Transparency pages (${showFinancialReports ? 'financial reports, ' : ''}procurement, DPWH projects)
 - Multi-language support (English, Filipino)
 - Service categories and search (most services are not yet listed)
@@ -271,7 +271,7 @@ ${servicesDirectory.join('\n')}
 - Barangays and local districts
 
 ### Data and APIs
-- Real-time weather data
+- Current weather conditions for ${lguConfig.lgu.name}
 - Foreign exchange rates
 
 ## Sitemap

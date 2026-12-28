@@ -91,7 +91,7 @@
   },
   "/transparency": {
     "title": "Transparency | {{portal.name}}",
-    "description": "Financial reports, procurement and infrastructure projects of {{lgu.fullName}}."
+    "description": "Procurement and infrastructure projects of {{lgu.fullName}}."
   },
   "/transparency/financial": {
     "title": "Financial Reports | {{portal.name}}",
