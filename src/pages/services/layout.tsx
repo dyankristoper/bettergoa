@@ -1,13 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
-import { Outlet, useLocation, useSearchParams } from 'react-router-dom';
+import {
+  Outlet,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from 'react-router-dom';
 
 import { useQueryState } from 'nuqs';
 
 import { PageHeader } from '@/components/layout';
 import { SidebarLayout } from '@/components/layout/SidebarLayout';
 import SearchInput from '@/components/ui/SearchInput';
-import { isCharterCollected } from '@/lib/services';
+import { isCharterCollected, normalizeCategorySlug } from '@/lib/services';
+
+import serviceCategories from '@/data/service_categories.json';
 
 import ServicesSidebar from './components/ServicesSidebar';
 
@@ -28,26 +35,28 @@ export interface ServicesOutletContext {
 
 export default function ServicesLayout() {
   const location = useLocation();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const isIndexPage =
     location.pathname === '/services' || location.pathname === '/services/';
 
-  const initialCategory = searchParams.get('category') || 'all';
-  const [selectedCategorySlug, setSelectedCategorySlug] =
-    useState(initialCategory);
+  // The URL is the only source of the selected category. A missing or unknown
+  // value shows all services; legacy slugs resolve to their current category.
+  const categoryFromUrl = normalizeCategorySlug(
+    searchParams.get('category') ?? ''
+  );
+  const selectedCategorySlug = serviceCategories.categories.some(
+    category => category.slug === categoryFromUrl
+  )
+    ? categoryFromUrl
+    : 'all';
 
   const handleCategoryChange = (slug: string) => {
-    setSelectedCategorySlug(slug);
-    setSearchParams({ category: slug });
+    // Always the list: from a service page, only changing the query would
+    // leave that service on screen.
+    navigate(`/services?category=${slug}`);
   };
-
-  useEffect(() => {
-    const categoryFromUrl = searchParams.get('category');
-    if (categoryFromUrl && categoryFromUrl !== selectedCategorySlug) {
-      setSelectedCategorySlug(categoryFromUrl);
-    }
-  }, [searchParams, selectedCategorySlug]);
 
   const [searchQuery, setSearchQuery] = useQueryState('search', {
     defaultValue: '',
