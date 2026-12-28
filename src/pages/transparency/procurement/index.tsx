@@ -20,6 +20,8 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { PaginationControls } from '@/components/ui/Pagination';
 import SearchInput from '@/components/ui/SearchInput';
 
+import { useAwardDateRange } from '@/hooks/useAwardDateRange';
+
 import { formatPesoAdaptive } from '@/lib/format';
 import { config } from '@/lib/lguConfig';
 import { lguLabels } from '@/lib/lguLabels';
@@ -58,6 +60,7 @@ export default function ProcurementPage() {
   const ORG_NAME = config.transparency.procurement.organizationName;
   const ORG_FILTER = `organization_name = "${ORG_NAME}"`;
   const orgDashboardUrl = `${config.transparency.procurement.externalDashboard}${encodeURIComponent(ORG_NAME)}`;
+  const awardDateRange = useAwardDateRange(ORG_FILTER);
 
   // Helper function to get badge variant based on award status
   const getAwardStatusBadgeVariant = (
@@ -243,7 +246,13 @@ export default function ProcurementPage() {
       <ModuleHeader
         titleAs='h1'
         title='Procurement Transparency'
-        description={`Real-time database of bids and awards from the ${lguLabels.fullName}.`}
+        description={[
+          `Bids and awards of the ${lguLabels.fullName}.`,
+          awardDateRange && `Records cover awards from ${awardDateRange}.`,
+          'Source: PhilGEPS records via BetterGov.ph.',
+        ]
+          .filter(Boolean)
+          .join(' ')}
       >
         <div className='flex w-full flex-col items-center gap-4 md:w-auto md:flex-row'>
           <SearchInput

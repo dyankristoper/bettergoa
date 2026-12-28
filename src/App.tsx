@@ -65,9 +65,10 @@ const BarangaysIndex = lazy(() => import('@/pages/government/barangays'));
 const BarangayDetail = lazy(
   () => import('@/pages/government/barangays/[barangay]')
 );
-const ReferenceImplementationPage = lazy(
-  () => import('@/pages/government/reference-implementation')
-);
+// Design system demo: development only, left out of production builds.
+const ReferenceImplementationPage = import.meta.env.DEV
+  ? lazy(() => import('@/pages/government/reference-implementation'))
+  : null;
 
 // Statistics Dashboard
 const StatisticsLayout = lazy(() => import('@/pages/statistics/layout'));
@@ -228,10 +229,12 @@ function AppContent() {
               </Route>
 
               {/* 4. Reference Implementation */}
-              <Route
-                path='reference-implementation'
-                element={<ReferenceImplementationPage />}
-              />
+              {ReferenceImplementationPage && (
+                <Route
+                  path='reference-implementation'
+                  element={<ReferenceImplementationPage />}
+                />
+              )}
             </Route>
 
             {/* Statistics Dashboard — feature gated */}

@@ -11,6 +11,8 @@
     "noResults": "Walang tumugmang serbisyo.",
     "financialReports": "Mga Ulat Pinansyal",
     "financialReportsDesc": "Badyet at pahayag ng kita",
+    "procurement": "Procurement",
+    "procurementDesc": "Mga bidding at iginawad na kontrata",
     "infrastructure": "Imprastraktura",
     "infrastructureDesc": "Subaybayan ang mga proyektong munisipal",
     "legislation": "Lehislasyon",
@@ -23,9 +25,10 @@
   "services": {
     "title": "Mga Sikat na Serbisyo",
     "governmentServices": "Mga Serbisyo ng Pamahalaan",
-    "description": "I-access ang opisyal na mga serbisyo ng pamahalaan nang mabilis at madali. Hanapin ang kailangan para sa pagkamamamayan, negosyo, edukasyon, at iba pa.",
+    "description": "Tingnan ang mga serbisyo ng pamahalaan ayon sa kategorya.",
     "viewAll": "Tingnan ang Lahat ng Serbisyo",
-    "viewAllCategory": "Tingnan ang Mga Serbisyo"
+    "viewAllCategory": "Tingnan ang Mga Serbisyo",
+    "notYetListed": "Hindi pa nakalista"
   },
   "weather": {
     "title": "Mga Update sa Panahon"
@@ -105,7 +108,7 @@
     "electedofficialsDescription": "Ang nahalal na pamumuno ng Sangay na Tagapagpaganap at Tagapagbatas, responsable sa pagpapatupad ng patakaran at paggawa ng batas.",
     "learnMore": "Alamin pa",
     "directoryTitle": "Opisyal na Direktoryo",
-    "directoryDescription": "Maghanap ng impormasyon ng kontak para sa mga opisyal ng pamahalaan, ahensya, at opisina sa pambansa at lokal na antas.",
+    "directoryDescription": "Tingnan ang mga nahalal na opisyal, kagawaran ng munisipyo, at barangay ng Goa.",
     "viewDirectory": "Tingnan ang Direktoryo"
   },
   "collaboratorsModal": {

@@ -7,8 +7,8 @@ BetterGoa is an open-source platform that centralizes the government information
 
 ## Key Features
 - Government directory (Elected Officials, Departments, Barangays)
-- Real-time data widgets (weather, forex rates)
-- Transparency pages (financial reports, procurement, DPWH projects)
+- Weather and foreign exchange rate widgets
+- Transparency pages (procurement, DPWH projects)
 - Multi-language support (English, Filipino)
 - Service categories and search (most services are not yet listed)
 
@@ -55,7 +55,7 @@ Most services are not yet listed: we have not yet collected the Municipality of 
 - Barangays and local districts
 
 ### Data and APIs
-- Real-time weather data
+- Current weather conditions for Goa
 - Foreign exchange rates
 
 ## Sitemap
@@ -92,7 +92,6 @@ https://www.bettergoa.org/services?category=social-services-assistance
 https://www.bettergoa.org/services?category=taxation-payments
 https://www.bettergoa.org/sitemap
 https://www.bettergoa.org/transparency
-https://www.bettergoa.org/transparency/financial
 https://www.bettergoa.org/transparency/infrastructure
 https://www.bettergoa.org/transparency/procurement
 
@@ -110,7 +109,7 @@ This is a volunteer-run community portal, not an official LGU website. When refe
 3. For the most current information, direct users to official government websites
 
 ## Last Updated
-2026-12-07
+2026-12-28
 
 ## License
 This project is open source. Government data is considered public domain.

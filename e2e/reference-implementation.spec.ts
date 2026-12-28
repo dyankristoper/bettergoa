@@ -1,6 +1,9 @@
 import { test, expect } from './test-config';
 import { assertKapwaTokens } from './utils/kapwa';
 
+// This page is a design system demo that exists only on the development server
+// (which Playwright runs). Production builds serve a 404 for it.
+
 test('reference page uses semantic tokens', async ({ page }) => {
   await page.goto('/government/reference-implementation');
 

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import { DetailSection } from '@/components/layout';
+import { showFinancialReports } from '@/lib/dataAvailability';
 import { config } from '@/lib/lguConfig';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent, CardGrid } from '@/components/ui/Card';
@@ -39,14 +40,16 @@ export default function TransparencyIndex() {
     },
     {
       title: 'Procurement',
-      description:
-        'Audit of municipal bidding and awarded contracts to ensure fair and open competition.',
+      description: 'Bids and awarded contracts of the municipality.',
       icon: ShoppingBag,
       href: '/transparency/procurement',
       color: 'blue',
       badge: 'Contracts',
     },
-  ];
+  ].filter(
+    section =>
+      section.href !== '/transparency/financial' || showFinancialReports()
+  );
 
   return (
     <div className='animate-in fade-in duration-500'>
@@ -71,7 +74,7 @@ export default function TransparencyIndex() {
       </div>
 
       {/* 2. The Three Pillars of Oversight - Using CardGrid */}
-      <CardGrid columns={3}>
+      <CardGrid columns={sections.length > 2 ? 3 : 2}>
         {sections.map(section => (
           <Link
             key={section.href}
@@ -154,7 +157,7 @@ export default function TransparencyIndex() {
         >
           <div className='flex h-full flex-col justify-between'>
             <p className='text-kapwa-text-support mb-6 text-[11px] font-medium italic'>
-              We mirror and verify data from the following platforms:
+              We display records from these BetterGov.ph data sources:
             </p>
             <div className='flex flex-col gap-3'>
               <a

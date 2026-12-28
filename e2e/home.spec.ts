@@ -18,11 +18,15 @@ test.describe('Home Page', () => {
 
     // Clear search and verify quick access cards
     await searchInput.fill('');
+    // Procurement stands in for Financial Reports until there are figures
+    const quickAccess = page.getByRole('region', { name: 'Quick Access' });
+    await expect(quickAccess.getByRole('link')).toHaveCount(3);
     await expect(
-      page.locator(
-        'a[href="/transparency/financial"], a[href="/transparency/infrastructure"], a[href="/openlgu"], a[href="/statistics"]'
-      )
-    ).toHaveCount(4);
+      quickAccess.locator('a[href="/transparency/procurement"]')
+    ).toBeVisible();
+    await expect(page.locator('a[href="/transparency/financial"]')).toHaveCount(
+      0
+    );
   });
 
   test('All main sections are displayed', async ({ page }) => {
@@ -56,7 +60,7 @@ test.describe('Home Page', () => {
     // Test multiple navigation paths in one test
     const links = [
       '/services',
-      '/transparency/financial',
+      '/transparency/procurement',
       '/government/elected-officials',
     ];
 

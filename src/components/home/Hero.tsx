@@ -9,11 +9,13 @@ import {
   FileTextIcon,
   GavelIcon,
   LucideIcon,
+  ShoppingBagIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import SearchInput from '@/components/ui/SearchInput';
 
+import { showFinancialReports } from '@/lib/dataAvailability';
 import { config } from '@/lib/lguConfig';
 
 import {
@@ -58,13 +60,23 @@ function useQuickAccessCards(): QuickAccessCard[] {
         ]
       : [];
 
+    // Procurement stands in until there are financial figures to report.
+    const funds: QuickAccessCard = showFinancialReports()
+      ? {
+          title: t('hero.financialReports'),
+          description: t('hero.financialReportsDesc'),
+          to: '/transparency/financial',
+          icon: DollarSignIcon,
+        }
+      : {
+          title: t('hero.procurement'),
+          description: t('hero.procurementDesc'),
+          to: '/transparency/procurement',
+          icon: ShoppingBagIcon,
+        };
+
     return [
-      {
-        title: t('hero.financialReports'),
-        description: t('hero.financialReportsDesc'),
-        to: '/transparency/financial',
-        icon: DollarSignIcon,
-      },
+      funds,
       {
         title: t('hero.infrastructure'),
         description: t('hero.infrastructureDesc'),
