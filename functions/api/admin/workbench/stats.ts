@@ -14,7 +14,7 @@ export async function handleGetStats(context: {
   auth: AuthContext;
 }) {
   const { env } = context;
-  const stats = await queryStats(env.BETTERLB_DB);
+  const stats = await queryStats(env.BETTERGOA_DB);
   return Response.json(stats);
 }
 

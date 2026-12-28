@@ -1,6 +1,6 @@
-# Comment Standards for Better LB
+# Comment Standards for BetterGoa
 
-This document outlines the standardized comment format used throughout the Better LB codebase.
+This document outlines the standardized comment format used throughout the BetterGoa codebase.
 
 ## Table of Contents
 - [General Principles](#general-principles)

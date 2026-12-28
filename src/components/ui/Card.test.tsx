@@ -203,10 +203,10 @@ describe('Card Component', () => {
     it('renders phone when provided', () => {
       render(
         <Card>
-          <CardContactInfo contact={{ phone: '(049) 123-4567' }} />
+          <CardContactInfo contact={{ phone: '(054) 123-4567' }} />
         </Card>
       );
-      expect(screen.getByText('(049) 123-4567')).toBeInTheDocument();
+      expect(screen.getByText('(054) 123-4567')).toBeInTheDocument();
     });
 
     it('renders email link when provided', () => {
@@ -255,11 +255,11 @@ describe('Card Component', () => {
       render(
         <Card>
           <CardContactInfo
-            contact={{ phone: ['(049) 123-4567', '(049) 765-4321'] }}
+            contact={{ phone: ['(054) 123-4567', '(054) 765-4321'] }}
           />
         </Card>
       );
-      expect(screen.getByText('(049) 123-4567')).toBeInTheDocument();
+      expect(screen.getByText('(054) 123-4567')).toBeInTheDocument();
     });
 
     it('renders as address element', () => {

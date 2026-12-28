@@ -1,12 +1,12 @@
 # Deploying BetterGoa
 
-BetterGoa runs on Vercel at https://bettergoa.vercel.app. Vercel builds and
+BetterGoa runs on Vercel at https://www.bettergoa.org. Vercel builds and
 deploys every push through its Git integration. GitHub Actions only run checks.
 
-| Environment | Branch    | URL                                       | Access  |
-| ----------- | --------- | ----------------------------------------- | ------- |
-| Production  | `main`    | https://bettergoa.vercel.app              | Public  |
-| Staging     | `staging` | https://staging-bettergoa.vercel.app      | Public (noindex) |
+| Environment | Branch    | URL                           | Access           |
+| ----------- | --------- | ----------------------------- | ---------------- |
+| Production  | `main`    | https://www.bettergoa.org     | Public           |
+| Staging     | `staging` | https://staging.bettergoa.org | Public (noindex) |
 
 ## Vercel project settings
 
@@ -32,7 +32,7 @@ Set it for Production and Preview in Project Settings, then redeploy.
 ## Staging
 
 The `staging` branch deploys to the Vercel domain
-`staging-bettergoa.vercel.app`. It is public on purpose, so reviews can be
+`staging.bettergoa.org`. It is public on purpose, so reviews can be
 shared with volunteers and the LGU. A host-scoped header rule in `vercel.json`
 sends `X-Robots-Tag: noindex, nofollow` on that domain only, so search engines
 skip it while production stays indexable. Don't put unreviewed sensitive data on

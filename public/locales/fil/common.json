@@ -107,5 +107,22 @@
     "directoryTitle": "Opisyal na Direktoryo",
     "directoryDescription": "Maghanap ng impormasyon ng kontak para sa mga opisyal ng pamahalaan, ahensya, at opisina sa pambansa at lokal na antas.",
     "viewDirectory": "Tingnan ang Direktoryo"
+  },
+  "collaboratorsModal": {
+    "pill": "BETTERGOA.ORG · GASTOS NG RESIDENTE = ₱0",
+    "title": "Maging bahagi ng isang dakilang layunin",
+    "pitch": "Karapat-dapat ang Goa, Camarines Sur sa isang malinaw na gabay ng komunidad. Tulungan kaming panatilihing tama ang mga pahina para sa bawat residente.",
+    "intro": "Malugod naming tinatanggap ang mga taga-Goa at karatig-bayan na nais tumulong gamit ang kanilang husay:",
+    "skills": {
+      "writers": "Mga manunulat ng komunidad",
+      "design": "Visual design",
+      "research": "Pananaliksik sa mga pampublikong talaan",
+      "translation": "Pagsasalin sa Bikol / Filipino",
+      "serviceGuides": "Pag-update ng gabay sa serbisyo",
+      "outreach": "Outreach sa barangay"
+    },
+    "contribute": "Mag-ambag sa GitHub",
+    "readAbout": "Basahin ang Tungkol Dito",
+    "maybeLater": "Sa susunod na lang"
   }
 }

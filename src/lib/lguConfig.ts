@@ -25,6 +25,8 @@ export interface LGUConfig {
     footerTagline: string;
     logoWhitePath: string;
     navbarLogoPath: string;
+    wordmarkPath: string;
+    wordmarkWhitePath: string;
     defaultOgImagePath: string;
     faviconPath: string;
     faviconSvgPath: string;

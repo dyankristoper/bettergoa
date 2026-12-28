@@ -97,12 +97,29 @@
     "barangaysTitle": "Barangays",
     "barangaysDescription": "Local government units within the municipality, led by elected officials who manage community-level services and programs.",
     "departmentsTitle": "Municipal Departments",
-    "departmentsDescription" : "Municipal departments and agencies responsible for specific areas of governance.",
+    "departmentsDescription": "Municipal departments and agencies responsible for specific areas of governance.",
     "electedofficialsTitle": "Elected Officials",
     "electedofficialsDescription": "The elected leadership of the Executive and Legislative branches, responsible for policy implementation and law-making.",
     "learnMore": "Learn More",
     "directoryTitle": "Official Directory",
     "directoryDescription": "Find contact information for government officials, agencies, and offices at national and local levels.",
     "viewDirectory": "View Directory"
+  },
+  "collaboratorsModal": {
+    "pill": "BETTERGOA.ORG · COST TO RESIDENTS = ₱0",
+    "title": "Be part of something great",
+    "pitch": "Goa, Camarines Sur deserves a clear community guide. Help keep local pages accurate for every resident.",
+    "intro": "We welcome people from Goa and nearby towns who want to help through their skills:",
+    "skills": {
+      "writers": "Community writers",
+      "design": "Visual design",
+      "research": "Public records research",
+      "translation": "Bikol / Filipino translation",
+      "serviceGuides": "Service guide updates",
+      "outreach": "Barangay outreach"
+    },
+    "contribute": "Contribute on GitHub",
+    "readAbout": "Read About",
+    "maybeLater": "Maybe later"
   }
 }

@@ -54,7 +54,7 @@ function wranglerCommand(sql, isRemote) {
   const tempFile = path.join(ROOT, `.wrangler-temp-${Date.now()}.sql`);
   fs.writeFileSync(tempFile, sql);
   try {
-    const cmd = `npx wrangler d1 execute BETTERLB_DB ${flag} --file="${tempFile}"`;
+    const cmd = `npx wrangler d1 execute BETTERGOA_DB ${flag} --file="${tempFile}"`;
     console.log(`  Executing batch...`);
     execSync(cmd, { cwd: ROOT, stdio: 'inherit' });
   } finally {
@@ -79,7 +79,7 @@ function loadSourceRecords(isRemote) {
     const scrapeSourcesSql = sourceKeys
       .map(key => {
         const id = `scrape_${key}`;
-        return `INSERT OR IGNORE INTO scrape_sources (id, name, source_type, base_url) VALUES ('${id}', '${key}', 'lgu_website', 'https://losbanos.gov.ph');`;
+        return `INSERT OR IGNORE INTO scrape_sources (id, name, source_type, base_url) VALUES ('${id}', '${key}', 'lgu_website', 'https://goa-lgu-website.example');`;
       })
       .join('\n');
     console.log(`  Loading ${sourceKeys.length} scrape_sources...`);

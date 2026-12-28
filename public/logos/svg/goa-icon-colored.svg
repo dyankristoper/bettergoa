@@ -1,12 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BetterGoa">
-  <title>BetterGoa</title>
-  <defs>
-    <mask id="goa-sun-cut-c" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-      <rect width="64" height="64" fill="#fff"/>
-      <path d="M3 47Q13 40 24 17L29 21L34 16Q47 40 61 47Z" stroke="#000" stroke-width="8.5" stroke-linejoin="round"/>
-    </mask>
-  </defs>
-  <circle cx="43" cy="19" r="11" fill="#F5BC31" mask="url(#goa-sun-cut-c)"/>
-  <path d="M3 47Q13 40 24 17L29 21L34 16Q47 40 61 47Z" fill="#87201B" stroke="#87201B" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M2 52H27.5L24 59H2ZM30.5 52H62V59H34Z" fill="#195A27"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 30 224 206" role="img" aria-labelledby="t"><title id="t">BetterGoa badge: Mount Isarog, sun and rice fields</title><defs>
+<clipPath id="bc"><circle cx="120" cy="132" r="100"/></clipPath>
+<clipPath id="ba"><path d="M-10,172 C70,160 150,185 250,210 L250,-20 L-10,-20 Z"/></clipPath>
+<clipPath id="bs"><path clip-rule="evenodd" d="M-20,-20 H280 V300 H-20 Z M0,148 L38,124 L60,106 L78,92 L86,95 L96,78 L104,81 L112,66 L122,60 L130,67 L138,64 L146,75 L160,87 L172,93 L182,99 L192,107 L206,117 L222,124 L250,136 L250,260 L-10,260 Z"/></clipPath>
+</defs>
+<g clip-path="url(#bs)" fill="#E6A700"><circle cx="176" cy="88" r="22"/><path d="M173.60,63.12 L176.00,41.00 L178.40,63.12Z M183.85,64.26 L190.16,53.82 L187.23,65.67Z M191.90,68.71 L209.23,54.77 L195.29,72.10Z M198.33,76.77 L210.18,73.84 L199.74,80.15Z M200.88,85.60 L223.00,88.00 L200.88,90.40Z M199.74,95.85 L210.18,102.16 L198.33,99.23Z M195.29,103.90 L209.23,121.23 L191.90,107.29Z M187.23,110.33 L190.16,122.18 L183.85,111.74Z M178.40,112.88 L176.00,135.00 L173.60,112.88Z M168.15,111.74 L161.84,122.18 L164.77,110.33Z M160.10,107.29 L142.77,121.23 L156.71,103.90Z M153.67,99.23 L141.82,102.16 L152.26,95.85Z M151.12,90.40 L129.00,88.00 L151.12,85.60Z M152.26,80.15 L141.82,73.84 L153.67,76.77Z M156.71,72.10 L142.77,54.77 L160.10,68.71Z M164.77,65.67 L161.84,53.82 L168.15,64.26Z"/></g>
+<g clip-path="url(#bc)">
+<g clip-path="url(#ba)"><path d="M0,154 L38,130 L60,112 L78,98 L86,101 L96,84 L104,87 L112,72 L122,66 L130,73 L138,70 L146,81 L160,93 L172,99 L182,105 L192,113 L206,123 L222,130 L250,142 L250,260 L-10,260 Z" fill="#2E7D32"/></g>
+<path d="M-10,177 C70,165 150,190 250,215 L250,233 C150,207 70,183 -10,193 Z" fill="#E6A700"/><path d="M-10,198 C70,188 150,212 250,238 L250,300 L-10,300 Z" fill="#A82828"/>
+</g></svg>

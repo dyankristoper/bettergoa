@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the `main` branch, which is what https://bettergoa.vercel.app serves, receives security fixes. Older releases and tags are not patched.
+Only the `main` branch, which is what https://www.bettergoa.org serves, receives security fixes. Older releases and tags are not patched.
 
 | Version         | Supported |
 | --------------- | --------- |
