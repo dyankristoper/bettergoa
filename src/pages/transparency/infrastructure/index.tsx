@@ -14,7 +14,6 @@ import {
 
 import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHeader } from '@/components/layout/PageLayouts';
-import { CardGrid } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import SearchInput from '@/components/ui/SearchInput';
 import SelectPicker from '@/components/ui/SelectPicker';
@@ -29,6 +28,7 @@ import { lguLabels } from '@/lib/lguLabels';
 import { DPWHProject, INDICES, client } from '@/lib/meilisearch';
 
 import ProjectTable from '../components/ProjectTable';
+import StatRow from '../components/StatRow';
 import { usePagination } from '../components/usePagination';
 
 // Above the district's record count (about 1,100 in 2026).
@@ -233,15 +233,13 @@ export default function InfrastructurePage() {
       </ModuleHeader>
 
       {/* Stats Grid  */}
-      <CardGrid columns={4} className='lg:grid-cols-2 xl:grid-cols-4'>
+      <StatRow>
         <StatCard
           label='Total Allocation'
           value={formatPesoAdaptive(stats.totalBudget).fullString}
           subtext='Current List'
           icon={Wallet}
           iconBg='bg-kapwa-green-50 text-kapwa-green-600'
-          // No trend here: free the room its hidden figure holds.
-          className='[&_.invisible]:hidden'
         />
 
         <StatCard
@@ -267,7 +265,7 @@ export default function InfrastructurePage() {
           icon={CalendarCheck}
           iconBg='bg-kapwa-orange-50 text-kapwa-orange-600'
         />
-      </CardGrid>
+      </StatRow>
 
       {/*  Table List  */}
       {loading ? (

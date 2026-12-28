@@ -32,6 +32,7 @@ import { config } from '@/lib/lguConfig';
 import { lguLabels } from '@/lib/lguLabels';
 import { buildContractsCsv, summarizeContracts } from '@/lib/procurement';
 
+import StatRow from '../components/StatRow';
 import { usePagination } from '../components/usePagination';
 
 export default function ProcurementPage() {
@@ -144,7 +145,7 @@ export default function ProcurementPage() {
       </ModuleHeader>
 
       {/* --- STATS GRID --- */}
-      <div className='grid grid-cols-2 gap-4 lg:grid-cols-4'>
+      <StatRow>
         <StatCard
           loading={loading}
           icon={Tags}
@@ -184,7 +185,7 @@ export default function ProcurementPage() {
           subtext='Total Contracts'
           iconBg='bg-kapwa-bg-surface-raised text-kapwa-text-strong'
         />
-      </div>
+      </StatRow>
 
       {/* --- RESULTS TABLE --- */}
       {loading ? (
@@ -263,7 +264,7 @@ export default function ProcurementPage() {
                         )}
                       </div>
                     </td>
-                    <td className='text-kapwa-text-strong px-3 py-3 text-right font-mono font-bold sm:px-6 sm:py-4'>
+                    <td className='text-kapwa-text-strong px-3 py-3 text-right font-mono font-bold whitespace-nowrap sm:px-6 sm:py-4'>
                       {formatPesoAdaptive(row.contract_amount).fullString}
                     </td>
                     <td className='text-kapwa-text-support hidden px-3 py-3 text-xs whitespace-nowrap md:table-cell md:px-6 md:py-4'>
