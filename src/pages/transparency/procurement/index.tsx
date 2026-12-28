@@ -222,7 +222,7 @@ export default function ProcurementPage() {
               <thead className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-support border-b text-xs font-bold tracking-wider uppercase'>
                 <tr>
                   <th className='px-3 py-3 sm:px-6 sm:py-4'>Contract Title</th>
-                  <th className='px-3 py-3 text-right sm:px-6 sm:py-4'>
+                  <th className='hidden px-3 py-3 text-right md:table-cell md:px-6 md:py-4'>
                     Amount
                   </th>
                   <th className='hidden px-3 py-3 md:table-cell md:px-6 md:py-4'>
@@ -263,8 +263,11 @@ export default function ProcurementPage() {
                           </span>
                         )}
                       </div>
+                      <p className='text-kapwa-text-strong mt-2 font-mono font-bold whitespace-nowrap md:hidden'>
+                        {formatPesoAdaptive(row.contract_amount).fullString}
+                      </p>
                     </td>
-                    <td className='text-kapwa-text-strong px-3 py-3 text-right font-mono font-bold whitespace-nowrap sm:px-6 sm:py-4'>
+                    <td className='text-kapwa-text-strong hidden px-3 py-3 text-right font-mono font-bold whitespace-nowrap md:table-cell md:px-6 md:py-4'>
                       {formatPesoAdaptive(row.contract_amount).fullString}
                     </td>
                     <td className='text-kapwa-text-support hidden px-3 py-3 text-xs whitespace-nowrap md:table-cell md:px-6 md:py-4'>
