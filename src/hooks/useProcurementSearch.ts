@@ -32,6 +32,8 @@ export function useProcurementSearch(
         const { hits } = await client.index(INDICES.PHILGEPS).search(query, {
           filter: organizationFilter,
           sort: ['award_date:desc'],
+          // Every word must match, or unrelated contracts join the totals.
+          matchingStrategy: 'all',
           limit: RESULT_LIMIT,
         });
         if (!cancelled) {

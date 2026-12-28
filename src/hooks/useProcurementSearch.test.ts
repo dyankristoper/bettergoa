@@ -60,7 +60,11 @@ describe('useProcurementSearch', () => {
 
     expect(search).toHaveBeenCalledWith(
       'road',
-      expect.objectContaining({ filter: 'filter', limit: RESULT_LIMIT })
+      expect.objectContaining({
+        filter: 'filter',
+        limit: RESULT_LIMIT,
+        matchingStrategy: 'all',
+      })
     );
   });
 

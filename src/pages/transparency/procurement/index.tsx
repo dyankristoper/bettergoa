@@ -220,9 +220,6 @@ export default function ProcurementPage() {
             <table className='w-full text-left text-sm'>
               <thead className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-support border-b text-xs font-bold tracking-wider uppercase'>
                 <tr>
-                  <th className='hidden w-32 px-3 py-3 md:table-cell md:px-6 md:py-4'>
-                    Ref ID
-                  </th>
                   <th className='px-3 py-3 sm:px-6 sm:py-4'>Contract Title</th>
                   <th className='px-3 py-3 text-right sm:px-6 sm:py-4'>
                     Amount
@@ -238,9 +235,6 @@ export default function ProcurementPage() {
                     key={row.id}
                     className='group hover:bg-kapwa-bg-surface-raised/50 transition-colors'
                   >
-                    <td className='group-hover:text-kapwa-text-brand text-kapwa-text-support hidden px-3 py-3 font-mono text-xs transition-colors md:table-cell md:px-6 md:py-4'>
-                      {row.reference_id}
-                    </td>
                     <td className='px-3 py-3 sm:px-6 sm:py-4'>
                       <p
                         className='text-kapwa-text-strong line-clamp-2 leading-snug font-bold'
