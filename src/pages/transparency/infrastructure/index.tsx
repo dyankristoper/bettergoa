@@ -233,13 +233,15 @@ export default function InfrastructurePage() {
       </ModuleHeader>
 
       {/* Stats Grid  */}
-      <CardGrid columns={4}>
+      <CardGrid columns={4} className='lg:grid-cols-2 xl:grid-cols-4'>
         <StatCard
           label='Total Allocation'
           value={formatPesoAdaptive(stats.totalBudget).fullString}
           subtext='Current List'
           icon={Wallet}
           iconBg='bg-kapwa-green-50 text-kapwa-green-600'
+          // No trend here: free the room its hidden figure holds.
+          className='[&_.invisible]:hidden'
         />
 
         <StatCard
