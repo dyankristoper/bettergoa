@@ -46,8 +46,9 @@ export interface LGUConfig {
       externalDashboard: string;
     };
     infrastructure: {
-      searchString: string;
       exactMatchTargets: string[];
+      otherTowns?: string[];
+      ambiguousBarangays?: string[];
     };
   };
   dataPaths: Record<string, string>;

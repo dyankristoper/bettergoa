@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { useNavigate } from 'react-router-dom';
-
 import {
   AlertCircle,
   BarChart3,
@@ -10,28 +8,43 @@ import {
   FileText,
   HardHat,
   Layers,
-  MapPin,
   TrendingUp,
   Wallet,
 } from 'lucide-react';
 
 import { StatCard } from '@/components/ui/StatCard';
 import { ModuleHeader } from '@/components/layout/PageLayouts';
-import { Badge } from '@/components/ui/Badge';
 import { CardGrid } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { PaginationControls } from '@/components/ui/Pagination';
 import SearchInput from '@/components/ui/SearchInput';
 import SelectPicker from '@/components/ui/SelectPicker';
 
+import {
+  type DpwhLocationGroup,
+  classifyDpwhLocation,
+} from '@/lib/dpwhLocation';
 import { formatPesoAdaptive } from '@/lib/format';
 import { config } from '@/lib/lguConfig';
 import { lguLabels } from '@/lib/lguLabels';
 import { DPWHProject, INDICES, client } from '@/lib/meilisearch';
 
-export default function InfrastructurePage() {
-  const navigate = useNavigate();
+import ProjectTable from '../components/ProjectTable';
+import { usePagination } from '../components/usePagination';
 
+// Above the district's record count (about 1,100 in 2026).
+const RESULT_LIMIT = 5000;
+const RESULT_FIELDS = [
+  'contractId',
+  'description',
+  'category',
+  'status',
+  'budget',
+  'progress',
+  'infraYear',
+  'location',
+];
+
+export default function InfrastructurePage() {
   // External URLs constructed from config
   const dpwhDashboardUrl = useMemo(
     () =>
@@ -60,49 +73,30 @@ export default function InfrastructurePage() {
     { label: 'Terminated', value: 'Terminated' },
   ];
 
-  // Helper function to get badge variant based on status
-  const getStatusBadgeVariant = (
-    status: string | undefined
-  ): 'success' | 'warning' | 'error' | 'slate' | 'primary' | 'yellow' => {
-    switch (status) {
-      case 'Completed':
-        return 'success';
-      case 'On-Going':
-        return 'primary';
-      case 'For Procurement':
-        return 'yellow';
-      case 'Not Yet Started':
-        return 'slate';
-      case 'Terminated':
-        return 'error';
-      default:
-        return 'slate';
-    }
-  };
+  const { localProjects, unclearProjects } = useMemo(() => {
+    const groups: Record<DpwhLocationGroup, DPWHProject[]> = {
+      local: [],
+      unclear: [],
+      elsewhere: [],
+    };
+    results.forEach(item => groups[classifyDpwhLocation(item)].push(item));
+    return { localProjects: groups.local, unclearProjects: groups.unclear };
+  }, [results]);
 
-  // Helper function to get badge variant based on category
-  const getCategoryBadgeVariant = (
-    category: string
-  ): 'primary' | 'secondary' | 'warning' | 'success' => {
-    const cat = category.toLowerCase();
-    if (cat.includes('road') || cat.includes('bridge') || cat.includes('flood'))
-      return 'primary';
-    if (
-      cat.includes('building') ||
-      cat.includes('school') ||
-      cat.includes('health')
-    )
-      return 'secondary';
-    if (cat.includes('water') || cat.includes('drainage')) return 'success';
-    return 'warning';
-  };
+  const localPages = usePagination(localProjects);
+  const unclearPages = usePagination(unclearProjects);
 
   // Reset to page 1 when filters change
-  useEffect(() => setCurrentPage(1), [query, selectedStatuses]);
+  const resetLocalPage = localPages.onPageChange;
+  const resetUnclearPage = unclearPages.onPageChange;
+  useEffect(() => {
+    resetLocalPage(1);
+    resetUnclearPage(1);
+  }, [query, selectedStatuses, resetLocalPage, resetUnclearPage]);
 
   //  Compute Stats
   const stats = useMemo(() => {
-    if (results.length === 0) {
+    if (localProjects.length === 0) {
       return {
         totalBudget: 0,
         avgProgress: 0,
@@ -112,90 +106,102 @@ export default function InfrastructurePage() {
     }
 
     // Total budget
-    const totalBudget = results.reduce(
+    const totalBudget = localProjects.reduce(
       (sum, item) => sum + (Number(item.budget) || 0),
       0
     );
 
     // Average progress
     const avgProgress =
-      results.reduce((sum, item) => sum + (Number(item.progress) || 0), 0) /
-      results.length;
+      localProjects.reduce(
+        (sum, item) => sum + (Number(item.progress) || 0),
+        0
+      ) / localProjects.length;
 
     // Most recent year
     const infraYear = Math.max(
-      ...results.map(item => Number(item.infraYear) || 0)
+      ...localProjects.map(item => Number(item.infraYear) || 0)
     );
 
     return {
       totalBudget,
       avgProgress,
-      count: results.length,
+      count: localProjects.length,
       infraYear,
     };
-  }, [results]);
+  }, [localProjects]);
 
   //  Fetch Data
   useEffect(() => {
+    let cancelled = false;
+
     const fetchData = async () => {
       setLoading(true);
       setError(false);
       try {
         const index = client.index(INDICES.DPWH);
 
-        const provinceFilter = config.lgu.districtEngineeringOffice
-          ? `location.province = "${config.lgu.districtEngineeringOffice}" OR location.province = "${config.lgu.province}"`
-          : `location.province = "${config.lgu.province}"`;
+        const provinces = [
+          config.lgu.districtEngineeringOffice,
+          config.lgu.province,
+        ]
+          .filter(Boolean)
+          .map(province => `location.province = "${province}"`)
+          .join(' OR ');
 
         const filterConditions: string[] = [
           `location.region = "${config.lgu.region}"`,
-          provinceFilter,
+          `(${provinces})`,
           selectedStatuses.length > 0
             ? `(${selectedStatuses.map(s => `status = "${s}"`).join(' OR ')})`
             : '',
         ].filter(Boolean);
 
-        let searchString = config.transparency.infrastructure.searchString;
-        if (query) searchString += ` ${query}`;
-
-        const response = await index.search(searchString, {
+        // Every record in the district is fetched and matched here: searching
+        // for the town name misses records such as "BUILDINGGOA".
+        const response = await index.search(query, {
           filter: filterConditions.join(' AND '),
           sort: ['infraYear:desc', 'budget:desc'],
-          limit: 200,
+          matchingStrategy: 'all',
+          attributesToRetrieve: RESULT_FIELDS,
+          limit: RESULT_LIMIT,
         });
 
-        const hits = response.hits as unknown as DPWHProject[];
-        const exactMatches = hits.filter(h => {
-          const mun = h.location.municipality?.toLowerCase() || '';
-          const desc = h.description?.toLowerCase() || '';
-          const target = config.transparency.infrastructure.exactMatchTargets;
-          return target.some(
-            (t: string) => mun.includes(t) || desc.includes(t)
-          );
-        });
-
-        setResults(exactMatches);
+        if (!cancelled) {
+          setResults(response.hits as unknown as DPWHProject[]);
+        }
       } catch (err) {
         console.error('Search Error:', err);
-        setError(true);
+        if (!cancelled) setError(true);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     const timer = setTimeout(fetchData, 400);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [query, selectedStatuses]);
 
-  //  Pagination helpers
-  const [resultsPerPage, setResultsPerPage] = useState(10);
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const totalPages = Math.ceil(results.length / resultsPerPage);
-  const paginatedResults = results.slice(
-    (currentPage - 1) * resultsPerPage,
-    (currentPage - 1) * resultsPerPage + resultsPerPage
-  );
+  // What to say when nothing is confirmed to be in the town.
+  const getEmptyState = () => {
+    if (unclearProjects.length > 0) {
+      return {
+        title: 'No Confirmed Projects',
+        message: `No projects are confirmed in ${lguLabels.name} for this search. See the projects with an unclear or shared location below.`,
+      };
+    }
+    if (selectedStatuses[0] === 'On-Going') {
+      return {
+        title: 'No Active Projects',
+        message: 'There are no reported on-going DPWH projects in this area.',
+      };
+    }
+    return { title: 'No Records Found', message: 'Try adjusting your search.' };
+  };
+  const emptyState = getEmptyState();
 
   return (
     <div className='animate-in fade-in mx-auto max-w-full space-y-8 px-4 pb-20 duration-500 md:px-8'>
@@ -205,7 +211,7 @@ export default function InfrastructurePage() {
         title='Infrastructure Projects'
         description={`Monitoring of national DPWH infrastructure projects within ${lguLabels.name}.`}
       >
-        <div className='flex w-full flex-col items-center gap-4 md:w-auto md:flex-row'>
+        <div className='flex w-full flex-col items-center gap-4 md:w-auto lg:flex-row'>
           <SearchInput
             value={query}
             onChangeValue={setQuery}
@@ -219,7 +225,7 @@ export default function InfrastructurePage() {
               setSelectedStatuses(selected.map(opt => opt.value))
             }
             placeholder='Select status...'
-            className='md:w-56'
+            className='md:w-72 lg:w-56'
             searchable={false}
             clearable={true}
           />
@@ -227,13 +233,15 @@ export default function InfrastructurePage() {
       </ModuleHeader>
 
       {/* Stats Grid  */}
-      <CardGrid columns={4}>
+      <CardGrid columns={4} className='lg:grid-cols-2 xl:grid-cols-4'>
         <StatCard
           label='Total Allocation'
-          value={stats.totalBudget}
+          value={formatPesoAdaptive(stats.totalBudget).fullString}
           subtext='Current List'
           icon={Wallet}
           iconBg='bg-kapwa-green-50 text-kapwa-green-600'
+          // No trend here: free the room its hidden figure holds.
+          className='[&_.invisible]:hidden'
         />
 
         <StatCard
@@ -277,129 +285,61 @@ export default function InfrastructurePage() {
           message='Could not connect to transparency engine.'
           icon={AlertCircle}
         />
-      ) : results.length === 0 ? (
-        <EmptyState
-          title={
-            selectedStatuses[0] === 'On-Going'
-              ? 'No Active Projects'
-              : 'No Records Found'
-          }
-          message={
-            selectedStatuses[0] === 'On-Going'
-              ? 'There are no reported on-going DPWH projects in this area.'
-              : 'Try adjusting your search.'
-          }
-          icon={HardHat}
-        />
       ) : (
-        <div className='border-kapwa-border-weak bg-kapwa-bg-surface overflow-hidden rounded-xl border shadow-sm'>
-          <div className='overflow-x-auto'>
-            <table className='w-full text-left text-sm'>
-              <thead className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-support border-b text-xs font-bold tracking-wider uppercase'>
-                <tr>
-                  <th className='hidden w-32 px-3 py-3 md:table-cell md:px-6 md:py-4'>
-                    Contract ID
-                  </th>
-                  <th className='px-3 py-3 sm:px-6 sm:py-4'>Description</th>
-                  <th className='px-3 py-3 text-right sm:px-6 sm:py-4'>
-                    Budget
-                  </th>
-                  <th className='hidden px-3 py-3 text-center md:table-cell md:px-6 md:py-4'>
-                    Progress
-                  </th>
-                  <th className='px-3 py-3 text-center sm:px-6 sm:py-4'>
-                    Status
-                  </th>
-                </tr>
-              </thead>
-              <tbody className='divide-y divide-kapwa-border-weak'>
-                {paginatedResults.map(item => (
-                  <tr
-                    key={item.contractId}
-                    onClick={() =>
-                      navigate(
-                        `/transparency/infrastructure/${item.contractId}`
-                      )
-                    }
-                    className='group hover:bg-kapwa-bg-surface-raised/50 cursor-pointer transition-colors'
-                  >
-                    <td className='group-hover:text-kapwa-text-brand text-kapwa-text-support hidden px-3 py-3 font-mono text-xs transition-colors md:table-cell md:px-6 md:py-4'>
-                      {item.contractId}
-                    </td>
-                    <td className='px-3 py-3 sm:px-6 sm:py-4'>
-                      <p className='group-hover:text-kapwa-text-brand text-kapwa-text-strong mb-1 line-clamp-2 leading-snug font-bold transition-colors'>
-                        {item.description}
-                      </p>
-                      <div className='flex flex-wrap items-center gap-2'>
-                        <Badge
-                          variant={getCategoryBadgeVariant(item.category)}
-                          className='max-w-full text-xs sm:h-4 sm:px-1.5 sm:py-0'
-                        >
-                          <span className='truncate max-w-[100px] sm:max-w-[150px]'>
-                            {item.category}
-                          </span>
-                        </Badge>
-                        <span className='text-kapwa-text-support flex items-center gap-1 text-xs'>
-                          <MapPin className='text-kapwa-text-support h-3 w-3 shrink-0' />
-                          <span className='truncate'>
-                            {item.location.barangay
-                              ? `${item.location.barangay}, `
-                              : ''}
-                            {item.location.municipality || lguLabels.name}
-                          </span>
-                        </span>
-                      </div>
-                    </td>
-                    <td className='text-kapwa-text-strong px-3 py-3 text-right font-mono font-bold sm:px-6 sm:py-4'>
-                      {formatPesoAdaptive(item.budget).fullString}
-                    </td>
-                    <td className='hidden w-32 px-3 py-3 text-center md:table-cell md:px-6 md:py-4'>
-                      <div className='flex flex-col items-center'>
-                        <span className='text-kapwa-text-support mb-1 text-xs font-bold'>
-                          {item.progress.toFixed(1)}%
-                        </span>
-                        <div className='bg-kapwa-bg-hover h-1.5 w-full overflow-hidden rounded-xl'>
-                          <div
-                            className={`h-full ${item.progress >= 100 ? 'bg-kapwa-bg-success-weak' : 'bg-kapwa-bg-brand-weak'}`}
-                            style={{
-                              width: `${Math.min(item.progress, 100)}%`,
-                            }}
-                          />
-                        </div>
-                      </div>
-                    </td>
-                    <td className='px-3 py-4 text-center sm:px-6'>
-                      <Badge
-                        variant={getStatusBadgeVariant(
-                          item.status ||
-                            (item.progress >= 100 ? 'Completed' : 'On-Going')
-                        )}
-                        className='max-w-full text-[10px]'
-                      >
-                        <span className='truncate max-w-[80px] sm:max-w-[120px] inline-block align-bottom'>
-                          {item.status ||
-                            (item.progress >= 100 ? 'Completed' : 'On-Going')}
-                        </span>
-                      </Badge>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <PaginationControls
-            currentPage={currentPage}
-            totalPages={totalPages}
-            resultsPerPage={resultsPerPage}
-            totalItems={results.length}
-            onPageChange={setCurrentPage}
-            onResultsPerPageChange={limit => {
-              setResultsPerPage(limit);
-              setCurrentPage(1);
-            }}
-          />
-        </div>
+        <>
+          {localProjects.length === 0 ? (
+            <EmptyState {...emptyState} icon={HardHat} />
+          ) : (
+            <ProjectTable
+              {...localPages}
+              locationFallback={lguLabels.name}
+              totalItems={localProjects.length}
+            />
+          )}
+
+          {unclearProjects.length > 0 && (
+            <section
+              aria-labelledby='unclear-projects-heading'
+              className='space-y-3'
+            >
+              <div>
+                <h2
+                  id='unclear-projects-heading'
+                  className='text-kapwa-text-strong text-lg font-bold'
+                >
+                  Location unclear or shared with another town (
+                  {unclearProjects.length})
+                </h2>
+                <p className='text-kapwa-text-support text-sm'>
+                  These may or may not be in {lguLabels.name}. They are not
+                  included in the totals above.
+                </p>
+              </div>
+              <ProjectTable
+                {...unclearPages}
+                locationFallback='Location not confirmed'
+                totalItems={unclearProjects.length}
+              />
+            </section>
+          )}
+        </>
       )}
+
+      <aside className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-support rounded-xl border p-4 text-sm leading-relaxed'>
+        <h2 className='text-kapwa-text-strong mb-1 font-bold'>
+          How projects are matched
+        </h2>
+        <p>
+          These DPWH records do not name a municipality, so we read each project
+          description. A project counts for {lguLabels.name} when its
+          description names {lguLabels.name} or one of its barangays and no
+          other town. Road names are ignored, because a highway can carry the
+          name of {lguLabels.name} far outside it. Projects with an unclear
+          location, or shared with another town, are listed separately and left
+          out of the totals. This automatic matching can get some projects
+          wrong.
+        </p>
+      </aside>
 
       {/*  External Links Footer  */}
       <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>

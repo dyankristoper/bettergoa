@@ -130,11 +130,6 @@ async function main() {
     'PhilGEPS organization name for procurement',
     fullName.toUpperCase()
   );
-  const infraSearch = await question(
-    rl,
-    'DPWH infrastructure search string',
-    lguName
-  );
 
   rl.close();
 
@@ -179,7 +174,6 @@ async function main() {
     transparency: {
       procurement: { organizationName: orgName },
       infrastructure: {
-        searchString: infraSearch,
         exactMatchTargets: [lguName.toLowerCase()],
       },
     },

@@ -68,3 +68,10 @@ export function toTitleCase(text: string) {
     })
     .join(' ');
 }
+
+/**
+ * Splits text after each "/" or "-", where a long compound may wrap onto the
+ * next line. Join the parts with <wbr /> when rendering.
+ */
+export const splitAtBreakpoints = (text: string): string[] =>
+  text.split(/(?<=[/-])/);
