@@ -100,7 +100,7 @@ export default function ProjectTable({
                   {item.contractId}
                 </td>
                 <td className='px-3 py-3 sm:px-6 sm:py-4'>
-                  <p className='group-hover:text-kapwa-text-brand text-kapwa-text-strong mb-1 line-clamp-2 leading-snug font-bold transition-colors'>
+                  <p className='group-hover:text-kapwa-text-brand text-kapwa-text-strong mb-1 line-clamp-2 leading-snug font-bold wrap-anywhere transition-colors'>
                     {item.description}
                   </p>
                   <div className='flex flex-wrap items-center gap-2'>
@@ -114,7 +114,7 @@ export default function ProjectTable({
                     </Badge>
                     <span className='text-kapwa-text-support flex items-center gap-1 text-xs'>
                       <MapPin className='text-kapwa-text-support h-3 w-3 shrink-0' />
-                      <span className='truncate'>
+                      <span>
                         {item.location.barangay
                           ? `${item.location.barangay}, `
                           : ''}
