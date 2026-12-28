@@ -266,7 +266,8 @@ export default function InfrastructurePage() {
         <StatCard
           loading={loading}
           label='Fiscal Year'
-          value={error ? 'N/A' : stats.infraYear || 'N/A'}
+          // A string, because StatCard adds thousands separators to numbers.
+          value={error || !stats.infraYear ? 'N/A' : String(stats.infraYear)}
           subtext='Most Recent'
           icon={CalendarCheck}
           iconBg='bg-kapwa-orange-50 text-kapwa-orange-600'

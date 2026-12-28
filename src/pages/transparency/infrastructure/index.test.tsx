@@ -58,13 +58,7 @@ const renderPage = () =>
   );
 
 const unavailable = ['N/A', 'N/A', 'N/A', 'N/A'];
-// The year is a number, which StatCard may group as 2,025.
-const loaded = [
-  '\u20b12.00 M',
-  '100.0%',
-  '1',
-  expect.stringMatching(/^2,?025$/),
-];
+const loaded = ['\u20b12.00 M', '100.0%', '1', '2025'];
 
 describe('InfrastructurePage totals', () => {
   beforeEach(() => {
