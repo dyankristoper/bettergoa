@@ -42,19 +42,19 @@ export const HeaderStrip: FC = () => (
   <div className='bg-kapwa-brand-950 text-kapwa-text-inverse'>
     <div className='container mx-auto flex h-11 items-center justify-between gap-2 px-4 md:h-10 md:gap-4'>
       <Ticker />
-      <div className='flex shrink-0 items-center gap-2 kapwa-body-xs-default md:gap-5'>
+      <div className='flex shrink-0 items-center gap-2 kapwa-body-xs-default md:gap-5 lg:gap-4 xl:gap-5'>
         <Link
           to='/join-us'
           className={cn(
             stripLinkClass,
-            'hidden text-kapwa-orange-300 hover:text-kapwa-orange-200 md:inline-flex'
+            'hidden text-kapwa-orange-300 hover:text-kapwa-orange-200 lg:inline-flex'
           )}
         >
           Join Us
         </Link>
         <Link
           to='/about'
-          className={cn(stripLinkClass, 'hidden md:inline-flex')}
+          className={cn(stripLinkClass, 'hidden lg:inline-flex')}
         >
           About
         </Link>

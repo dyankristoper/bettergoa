@@ -63,7 +63,10 @@ const WeatherReading: FC<{ reading: WeatherData }> = ({ reading }) => (
 const ForexReadings: FC<{ rates: ForexRate[] }> = ({ rates }) => (
   <Link
     to='/data/forex'
-    className={cn(tickerLinkClass, 'hidden sm:inline-flex')}
+    className={cn(
+      tickerLinkClass,
+      'hidden sm:inline-flex md:hidden lg:inline-flex'
+    )}
   >
     <span className='sr-only'>Exchange rates:</span>
     {rates.map(rate => (
@@ -91,7 +94,7 @@ const Ticker: FC = () => {
       {reading && rates.length > 0 && (
         <span
           aria-hidden='true'
-          className='hidden h-4 w-px bg-kapwa-brand-700 sm:block'
+          className='hidden h-4 w-px bg-kapwa-brand-700 sm:block md:hidden lg:block'
         />
       )}
       {rates.length > 0 && <ForexReadings rates={rates} />}
